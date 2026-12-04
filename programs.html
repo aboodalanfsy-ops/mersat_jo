@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البرامج | مرساة لحاضنات الأعمال والتدريب</title>
+<meta name="description" content="استكشف البرامج والدبلومات التدريبية في مرساة لحاضنات الأعمال والتدريب، وابحث وصفِّ حسب المجال والنوع.">
+
+<!-- تطبيق الوضع المحفوظ قبل أول رسم لتجنب وميض الألوان -->
+<script>
+try{ if(localStorage.getItem('mersah_theme')==='dark'){ document.documentElement.setAttribute('data-theme','dark'); } }catch(e){}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   المتغيرات والهوية البصرية (مطابقة لـ index.html و about.html)
+   ===================================================== */
+:root{
+  --blue:#075A91; --green:#159B65; --turq:#35B8B0;
+  --light-blue:#EAF5FC; --light-green:#F0F8F3; --white:#FFFFFF; --text:#263746;
+  --head:#075A91;
+  --muted:#566776; --border:#d4e4ee; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:rgba(255,255,255,.94);
+  --radius:18px; --shadow:0 6px 22px rgba(7,90,145,.09); --shadow-hover:0 12px 30px rgba(7,90,145,.15);
+  --fs:100%; --font-head:'Cairo',sans-serif; --font-body:'IBM Plex Sans Arabic',sans-serif;
+}
+html[lang="en"]{ --font-head:'Inter',sans-serif; --font-body:'Inter',sans-serif; }
+html[data-theme="dark"]{
+  --light-blue:#0f2a3d; --light-green:#0f2b22; --text:#e5eef5; --head:#7cc7f2;
+  --muted:#a8bbc9; --border:#25445a; --bg:#0a1a26; --card:#112b3d; --header-bg:rgba(10,26,38,.94);
+  --shadow:0 6px 22px rgba(0,0,0,.35); --shadow-hover:0 12px 30px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+body.hc{
+  --blue:#003A63; --green:#006B3F; --turq:#007A74; --head:#003A63;
+  --light-blue:#FFFFFF; --light-green:#FFFFFF; --text:#000000; --muted:#000000;
+  --border:#000000; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:#FFFFFF; --shadow:none; --shadow-hover:none;
+}
+body.hc a{ text-decoration:underline; }
+body.hc .hero{ background:#fff; }
+body.hc .btn-primary,body.hc .site-footer,body.hc .cta,body.hc .pg-card-head{ background:#000 !important; color:#fff !important; }
+body.hc .cta *,body.hc .pg-card-head *{ color:#fff !important; }
+body.hc .pg-card,body.hc .pg-cat,body.hc .pg-panel,body.hc .a11y-panel,body.hc .logo-core,body.hc .pg-dialog,body.hc .pg-why-item,body.hc .pg-faq details{ border:2px solid #000; }
+
+/* =====================================================
+   الأساسيات
+   ===================================================== */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ font-size:var(--fs); scroll-behavior:smooth; }
+body{ margin:0; font-family:var(--font-body); color:var(--text); background:var(--bg); line-height:1.8; transition:background .3s,color .3s; }
+h1,h2,h3,h4{ font-family:var(--font-head); line-height:1.35; margin:0 0 .6em; color:var(--head); }
+p{ margin:0 0 1em; }
+a{ color:var(--head); }
+img,svg{ max-width:100%; }
+.container{ width:min(1180px,92%); margin-inline:auto; }
+.icon{ width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+:focus-visible{ outline:3px solid var(--turq); outline-offset:3px; border-radius:6px; }
+body.hc :focus-visible{ outline:4px solid #000; }
+.skip-link{ position:absolute; inset-inline-start:12px; top:-60px; background:var(--blue); color:#fff; padding:10px 18px; border-radius:8px; z-index:300; text-decoration:none; }
+.skip-link:focus{ top:12px; }
+
+.btn{ display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1.6rem; border-radius:999px; font-family:var(--font-head); font-weight:700; font-size:1rem; text-decoration:none; border:2px solid transparent; cursor:pointer; transition:transform .2s, box-shadow .2s, background .2s; }
+.btn:hover{ transform:translateY(-2px); box-shadow:var(--shadow-hover); }
+.btn-primary{ background:var(--blue); color:#fff; }
+.btn-green{ background:var(--green); color:#fff; }
+.btn-outline{ background:transparent; color:var(--head); border-color:var(--head); }
+.btn-light{ background:#fff; color:#075A91; }
+.btn .icon{ width:20px; height:20px; }
+button.btn{ font-family:var(--font-head); }
+
+/* =====================================================
+   الترويسة
+   ===================================================== */
+.site-header{ position:sticky; top:0; z-index:200; background:var(--header-bg); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+body.hc .site-header{ border-bottom:2px solid #000; }
+.nav-wrap{ display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:76px; }
+.brand{ display:flex; align-items:center; text-decoration:none; }
+.brand-logo{ display:flex; align-items:center; background:#fff; border-radius:14px; padding:5px 10px; box-shadow:0 2px 10px rgba(7,90,145,.12); transition:transform .3s, box-shadow .3s; animation:fadeDown .7s ease both; }
+.brand:hover .brand-logo{ transform:scale(1.04); box-shadow:0 6px 18px rgba(7,90,145,.22); }
+.brand-logo img{ display:block; height:50px; width:auto; object-fit:contain; }
+.brand-fallback{ display:none; font:800 1.1rem var(--font-head); color:#075A91; padding:.3rem .4rem; }
+.brand-logo.no-img img{ display:none; }
+.brand-logo.no-img .brand-fallback{ display:block; }
+
+.nav-menu{ display:flex; align-items:center; gap:.1rem; list-style:none; margin:0; padding:0; }
+.nav-menu a,.nav-menu button.nav-more{ display:block; padding:.5rem .8rem; border-radius:10px; text-decoration:none; color:var(--text); font:500 .94rem var(--font-body); background:none; border:0; cursor:pointer; }
+.nav-menu a:hover,.nav-more:hover,.nav-menu a[aria-current="page"]{ background:var(--light-blue); color:var(--head); }
+.nav-menu a[aria-current="page"]{ font-weight:700; box-shadow:inset 0 -3px 0 var(--green); }
+.has-sub{ position:relative; }
+.submenu{ display:none; position:absolute; inset-inline-start:0; top:100%; min-width:210px; background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:.5rem; list-style:none; margin:0; }
+.has-sub.open .submenu{ display:block; }
+
+.nav-tools{ display:flex; align-items:center; gap:.5rem; }
+.tool-btn{ border:1.5px solid var(--border); background:var(--card); color:var(--head); border-radius:999px; padding:.45rem .9rem; font:600 .9rem var(--font-body); cursor:pointer; display:inline-flex; align-items:center; gap:.4rem; transition:background .2s; }
+.tool-btn:hover{ background:var(--light-blue); }
+.tool-btn[aria-pressed="true"]{ background:var(--blue); color:#fff; border-color:var(--blue); }
+.tool-btn .icon{ width:18px; height:18px; }
+.menu-toggle{ display:none; }
+.theme-btn .i-sun{ display:none; }
+html[data-theme="dark"] .theme-btn .i-sun{ display:block; }
+html[data-theme="dark"] .theme-btn .i-moon{ display:none; }
+
+/* =====================================================
+   الواجهة الرئيسية
+   ===================================================== */
+.hero{ position:relative; overflow:hidden; padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(3rem,6vw,5rem); background:linear-gradient(160deg,var(--light-blue) 0%,var(--bg) 52%,var(--light-green) 100%); }
+.hero-grid{ position:relative; z-index:1; display:grid; grid-template-columns:1.1fr .9fr; gap:2.5rem; align-items:center; }
+.hero-text > *{ animation:rise .8s ease both; }
+.hero-text > :nth-child(2){ animation-delay:.1s; } .hero-text > :nth-child(3){ animation-delay:.2s; } .hero-text > :nth-child(4){ animation-delay:.3s; } .hero-text > :nth-child(5){ animation-delay:.4s; }
+.crumbs{ font-size:.9rem; color:var(--muted); margin-bottom:.8rem; }
+.crumbs a{ text-decoration:none; } .crumbs a:hover{ text-decoration:underline; }
+.eyebrow{ display:inline-block; background:var(--card); border:1px solid var(--border); color:var(--green); font-weight:600; padding:.3rem 1rem; border-radius:999px; font-size:.9rem; margin-bottom:1rem; }
+.hero h1{ font-size:clamp(1.9rem,4vw,2.9rem); font-weight:800; }
+.hero h1 .accent{ display:block; background:linear-gradient(90deg,var(--green),var(--turq)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero p.lead{ font-size:1.08rem; color:var(--muted); max-width:600px; }
+.hero-actions{ display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.4rem; }
+
+.stage{ position:relative; width:min(380px,100%); aspect-ratio:1; margin-inline:auto; display:grid; place-items:center; animation:fadeIn 1.1s ease both; }
+.glow{ position:absolute; inset:12%; border-radius:50%; background:radial-gradient(circle,rgba(53,184,176,.45),rgba(21,155,101,.18) 45%,transparent 70%); animation:pulse 5s ease-in-out infinite; }
+.ring{ position:absolute; border-radius:50%; border:1.5px dashed var(--turq); opacity:.55; }
+.ring.r1{ inset:6%; animation:spin 60s linear infinite; }
+.ring.r2{ inset:-2%; border-style:solid; border-color:rgba(7,90,145,.22); animation:spin 90s linear infinite reverse; }
+.ring.r3{ inset:19%; border-color:var(--green); opacity:.4; animation:spin 45s linear infinite; }
+.orbit{ position:absolute; inset:6%; border-radius:50%; animation:spin 28s linear infinite; }
+.orbit i{ position:absolute; top:-7px; inset-inline-start:calc(50% - 7px); width:14px; height:14px; border-radius:50%; background:var(--green); box-shadow:0 0 14px 3px rgba(21,155,101,.55); }
+.orbit.o2{ inset:19%; animation-duration:19s; animation-direction:reverse; }
+.orbit.o2 i{ background:var(--turq); box-shadow:0 0 14px 3px rgba(53,184,176,.6); width:11px; height:11px; }
+.logo-core{ position:relative; z-index:2; width:56%; background:#fff; border-radius:30px; padding:1.3rem; display:grid; place-items:center; box-shadow:0 0 0 8px rgba(255,255,255,.55), 0 18px 50px rgba(7,90,145,.28), 0 0 60px rgba(53,184,176,.35); animation:float 6s ease-in-out infinite; transition:box-shadow .4s; }
+.logo-core:hover{ box-shadow:0 0 0 8px rgba(255,255,255,.7), 0 22px 60px rgba(7,90,145,.34), 0 0 80px rgba(53,184,176,.55); }
+.logo-core img{ display:block; width:100%; height:auto; object-fit:contain; }
+.logo-core .brand-fallback{ font-size:1.6rem; }
+.logo-core.no-img img{ display:none; } .logo-core.no-img .brand-fallback{ display:block; }
+.chip{ position:absolute; z-index:3; display:inline-flex; align-items:center; gap:.4rem; background:var(--card); color:var(--head); border:1px solid var(--border); border-radius:999px; padding:.35rem .85rem; font:600 .85rem var(--font-body); box-shadow:var(--shadow); animation:float 7s ease-in-out infinite; }
+.chip .icon{ width:16px; height:16px; color:var(--green); }
+.chip.c1{ top:4%; inset-inline-start:2%; } .chip.c2{ top:14%; inset-inline-end:-2%; animation-delay:-2s; }
+.chip.c3{ bottom:6%; inset-inline-start:0; animation-delay:-4s; }
+
+/* =====================================================
+   الأقسام العامة
+   ===================================================== */
+section{ padding:clamp(3rem,6vw,5rem) 0; }
+.section-alt{ background:var(--light-blue); }
+.section-head{ max-width:720px; margin:0 auto 2.4rem; text-align:center; }
+.h2{ font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; }
+.section-head p{ color:var(--muted); }
+.kicker{ color:var(--green); font-weight:700; font-size:.95rem; display:block; margin-bottom:.3rem; }
+.pg-intro{ max-width:820px; margin-inline:auto; text-align:center; }
+.pg-intro p{ color:var(--muted); font-size:1.05rem; }
+.pg-intro a{ font-weight:700; }
+
+/* بطاقات التصنيفات */
+.pg-cats{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+.pg-cat{ position:relative; text-align:start; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; box-shadow:var(--shadow); font:inherit; color:inherit; display:block; width:100%; transition:transform .25s, box-shadow .25s, border-color .25s; }
+button.pg-cat{ cursor:pointer; }
+button.pg-cat:hover{ transform:translateY(-5px); box-shadow:var(--shadow-hover); border-color:var(--turq); }
+button.pg-cat[aria-pressed="true"]{ border-color:var(--green); box-shadow:0 0 0 3px rgba(21,155,101,.25); }
+.pg-cat .ico{ width:54px; height:54px; border-radius:16px; display:grid; place-items:center; background:var(--light-blue); color:var(--head); margin-bottom:1rem; }
+.pg-cat:nth-child(even) .ico{ background:var(--light-green); color:var(--green); }
+.pg-cat h3{ font-size:1.1rem; margin-bottom:.1rem; }
+.pg-cat .en{ display:block; font-size:.82rem; color:var(--muted); margin-bottom:.5rem; font-family:'Inter',sans-serif; }
+.pg-cat p{ color:var(--muted); font-size:.93rem; margin:0; line-height:1.65; }
+.pg-cat .go{ display:inline-flex; align-items:center; gap:.3rem; margin-top:.8rem; font-weight:700; color:var(--green); font-size:.9rem; }
+.pg-cat .go .icon{ width:16px; height:16px; }
+html[dir="rtl"] .pg-cat .go .icon{ transform:scaleX(-1); }
+
+/* لوحة البحث والفلترة */
+.pg-panel{ background:var(--card); border:1px solid var(--border); border-radius:24px; padding:1.4rem; box-shadow:var(--shadow); margin-bottom:1.6rem; display:grid; gap:1rem; }
+.pg-panel[hidden]{ display:none; }
+.pg-search{ position:relative; }
+.pg-search .icon{ position:absolute; top:50%; inset-inline-start:1rem; transform:translateY(-50%); width:20px; height:20px; color:var(--muted); pointer-events:none; }
+.pg-search input{ width:100%; font:inherit; color:var(--text); background:var(--bg); border:2px solid var(--border); border-radius:999px; padding:.75rem 1.2rem; padding-inline-start:2.8rem; transition:border-color .2s, box-shadow .2s; }
+.pg-search input:focus{ outline:none; border-color:var(--turq); box-shadow:0 0 0 4px rgba(53,184,176,.25); }
+.pg-label{ display:block; font-weight:700; font-size:.88rem; color:var(--green); margin-bottom:.4rem; }
+.pg-chips{ display:flex; flex-wrap:wrap; gap:.5rem; }
+.pg-chip{ font:600 .88rem var(--font-body); color:var(--head); background:var(--bg); border:1.5px solid var(--border); border-radius:999px; padding:.35rem .9rem; cursor:pointer; transition:background .2s, border-color .2s; }
+.pg-chip:hover{ background:var(--light-blue); }
+.pg-chip[aria-pressed="true"]{ background:var(--blue); border-color:var(--blue); color:#fff; }
+.pg-bar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.8rem; padding-top:.8rem; border-top:1px dashed var(--border); }
+.pg-count{ margin:0; font-weight:600; color:var(--head); }
+
+/* شريط وضع البيانات التجريبية (للتطوير فقط) */
+
+/* بطاقات البرامج */
+.pg-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; }
+
+/* حالات: لا بيانات / لا نتائج */
+.pg-state{ text-align:center; background:var(--card); border:2px dashed var(--turq); border-radius:24px; padding:2.4rem 1.4rem; }
+.pg-state[hidden]{ display:none; }
+.pg-state .big{ width:64px; height:64px; border-radius:50%; display:grid; place-items:center; margin:0 auto 1rem; background:var(--light-blue); color:var(--head); }
+.pg-state .big .icon{ width:32px; height:32px; }
+.pg-state h3{ margin-bottom:.4rem; }
+.pg-state p{ color:var(--muted); max-width:520px; margin:0 auto 1rem; }
+.pg-state .hero-actions{ justify-content:center; margin-top:.8rem; }
+
+/* النافذة المنبثقة */
+.pg-dialog{ width:min(860px,94vw); max-height:92vh; overflow:auto; padding:0; border:1px solid var(--border); border-radius:26px; background:var(--card); color:var(--text); box-shadow:0 28px 80px rgba(0,0,0,.4); overscroll-behavior:contain; }
+.pg-dialog::backdrop{ background:rgba(6,30,48,.62); backdrop-filter:blur(3px); }
+.pg-dialog[open]{ animation:fadeIn .3s ease both; }
+.pg-dialog-head{ position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; padding:1.5rem 1.6rem 1.2rem; color:#fff; background:linear-gradient(135deg,#075A91 0%,#0b7a8f 55%,#159B65 100%); }
+.pg-dialog-head h2{ font-size:1.45rem; margin:.5rem 0 0; color:#fff; line-height:1.4; }
+.pg-dialog-head .sub{ color:rgba(255,255,255,.85); font-size:.92rem; margin:.15rem 0 0; direction:ltr; text-align:start; }
+html[dir="rtl"] .pg-dialog-head .sub{ text-align:right; direction:ltr; }
+.pg-dh-top{ display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+.pg-dh-num{ background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.45); border-radius:999px; padding:.15rem .8rem; font-family:var(--font-head); font-weight:800; font-size:.88rem; }
+.pg-dh-badge{ background:#fff; color:#0d6b47; border-radius:999px; padding:.15rem .85rem; font-weight:700; font-size:.82rem; }
+.pg-close{ flex:none; width:42px; height:42px; border-radius:50%; border:1.5px solid rgba(255,255,255,.55); background:rgba(255,255,255,.16); color:#fff; cursor:pointer; display:grid; place-items:center; }
+.pg-close:hover{ background:rgba(255,255,255,.3); }
+.pg-dialog-body{ padding:1.4rem 1.6rem 1.2rem; display:grid; gap:1.35rem; }
+.pg-dialog-body p{ margin:0; }
+.pg-dialog-body section{ padding:0; margin:0; }
+.pg-dlead{ font-size:1.12rem; font-weight:600; color:var(--head); line-height:1.8; }
+.pg-facts{ display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; }
+.pg-fact{ background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:.85rem 1rem; }
+.pg-fact span{ display:block; font-size:.8rem; font-weight:700; color:var(--green); margin-bottom:.2rem; }
+.pg-fact b{ font-weight:700; color:var(--head); line-height:1.5; }
+.pg-sec h3{ display:flex; align-items:center; gap:.6rem; font-size:1.1rem; margin:0 0 .75rem; color:var(--head); }
+.pg-sec h3::before{ content:""; width:6px; height:22px; border-radius:4px; background:linear-gradient(var(--blue),var(--green)); flex:none; }
+.pg-sec p{ color:var(--text); line-height:1.9; }
+.pg-topics{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:.65rem; counter-reset:tp; }
+.pg-topics li{ counter-increment:tp; display:flex; gap:.7rem; align-items:flex-start; background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:.7rem .85rem; line-height:1.7; }
+.pg-topics li::before{ content:counter(tp); flex:none; width:28px; height:28px; border-radius:50%; background:var(--blue); color:#fff; display:grid; place-items:center; font-family:var(--font-head); font-weight:800; font-size:.85rem; margin-top:.1rem; }
+.pg-aud{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:.6rem; }
+.pg-aud li{ display:flex; gap:.65rem; align-items:flex-start; line-height:1.7; padding:.1rem 0; }
+.pg-aud svg{ flex:none; width:22px; height:22px; color:var(--green); margin-top:.15rem; }
+.pg-incub{ border-radius:20px; padding:1.2rem 1.3rem; background:var(--light-green); border:1.5px solid rgba(21,155,101,.4); }
+.pg-incub h3{ margin:0 0 .15rem; display:flex; align-items:center; gap:.6rem; font-size:1.12rem; color:var(--green); }
+.pg-incub h3 .icon{ width:24px; height:24px; }
+.pg-incub .isub{ font-size:.85rem; color:var(--muted); margin:0 0 .6rem; }
+.pg-incub p{ line-height:1.9; color:var(--text); }
+html[data-theme="dark"] .pg-incub h3{ color:#7ce0b5; }
+.pg-arnote{ font-size:.85rem; color:var(--muted); background:var(--light-blue); border-radius:12px; padding:.5rem .85rem; }
+.pg-dfoot{ display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; justify-content:space-between; padding:1rem 1.6rem 1.4rem; border-top:1px solid var(--border); background:var(--bg); }
+.pg-dfoot .meta{ color:var(--muted); font-size:.88rem; }
+.pg-dfoot .acts{ display:flex; flex-wrap:wrap; gap:.6rem; }
+body.hc .pg-dialog-head{ background:#000; }
+body.hc .pg-fact,body.hc .pg-topics li,body.hc .pg-incub{ border:2px solid #000; }
+@media (max-width:640px){
+  .pg-facts,.pg-topics,.pg-aud{ grid-template-columns:1fr; }
+  .pg-dialog{ width:100vw; max-width:100vw; max-height:100vh; border-radius:0; }
+  .pg-dialog-head{ padding:1.1rem 1rem; } .pg-dialog-body{ padding:1.1rem 1rem; } .pg-dfoot{ padding:.9rem 1rem 1.2rem; }
+}
+
+/* لماذا برامج مرساة */
+.pg-why{ display:grid; grid-template-columns:repeat(5,1fr); gap:1rem; }
+.pg-why-item{ text-align:center; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.3rem 1rem; transition:transform .25s, box-shadow .25s; }
+.pg-why-item:hover{ transform:translateY(-4px); box-shadow:var(--shadow-hover); }
+.pg-why-item .ico{ width:56px; height:56px; border-radius:50%; display:grid; place-items:center; margin:0 auto .7rem; background:linear-gradient(135deg,var(--light-blue),var(--light-green)); color:var(--green); border:2px solid var(--turq); }
+.pg-why-item h3{ font-size:1rem; margin-bottom:.2rem; }
+.pg-why-item p{ font-size:.86rem; color:var(--muted); margin:0; line-height:1.6; }
+
+/* الأسئلة الشائعة */
+.pg-faq{ max-width:820px; margin-inline:auto; display:grid; gap:.8rem; }
+.pg-faq details{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:0 1.2rem; transition:border-color .2s; }
+.pg-faq details[open]{ border-color:var(--turq); }
+.pg-faq summary{ cursor:pointer; list-style:none; padding:1rem 0; font:700 1rem var(--font-head); color:var(--head); display:flex; justify-content:space-between; gap:1rem; align-items:center; }
+.pg-faq summary::-webkit-details-marker{ display:none; }
+.pg-faq summary::after{ content:"+"; font-size:1.4rem; line-height:1; color:var(--green); flex:none; }
+.pg-faq details[open] summary::after{ content:"−"; }
+.pg-faq details p{ color:var(--muted); padding-bottom:1rem; margin:0; }
+
+.cta{ background:linear-gradient(120deg,var(--blue),var(--green)); color:#fff; text-align:center; border-radius:30px; padding:clamp(2rem,5vw,3.5rem); }
+.cta h2{ color:#fff; font-size:clamp(1.5rem,3vw,2.1rem); }
+.cta p{ max-width:560px; margin-inline:auto; }
+.cta .hero-actions{ justify-content:center; }
+
+/* =====================================================
+   التذييل
+   ===================================================== */
+.site-footer{ background:#06334f; color:#dbe9f3; padding:3.5rem 0 1.5rem; }
+html[data-theme="dark"] .site-footer{ background:#06121b; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:2rem; }
+.site-footer h3{ color:#fff; font-size:1.05rem; }
+.site-footer a{ color:#dbe9f3; text-decoration:none; }
+.site-footer a:hover{ color:#fff; text-decoration:underline; }
+.site-footer ul{ list-style:none; margin:0; padding:0; display:grid; gap:.4rem; }
+.footer-contact li{ display:flex; gap:.6rem; align-items:flex-start; }
+.footer-contact .icon{ width:20px; height:20px; margin-top:.3rem; color:var(--turq); }
+.footer-bottom{ border-top:1px solid rgba(255,255,255,.15); margin-top:2.5rem; padding-top:1.2rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; font-size:.9rem; }
+
+/* لوحة إمكانية الوصول */
+.a11y-fab{ position:fixed; inset-inline-start:18px; bottom:18px; z-index:250; width:54px; height:54px; border-radius:50%; border:0; background:var(--blue); color:#fff; cursor:pointer; box-shadow:0 8px 22px rgba(0,0,0,.28); display:grid; place-items:center; }
+.a11y-panel{ position:fixed; inset-inline-start:18px; bottom:84px; z-index:250; width:min(320px,calc(100vw - 36px)); background:var(--card); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow-hover); padding:1.2rem; display:none; }
+.a11y-panel.open{ display:block; }
+.a11y-panel h2{ font-size:1.05rem; }
+.a11y-row{ display:flex; gap:.5rem; margin-bottom:.8rem; flex-wrap:wrap; }
+.a11y-row .tool-btn{ flex:1; justify-content:center; }
+.a11y-link{ font-weight:600; }
+
+/* الحركة */
+.reveal{ opacity:0; transform:translateY(20px); transition:opacity .7s, transform .7s; }
+.reveal.in{ opacity:1; transform:none; }
+@keyframes rise{ from{ opacity:0; transform:translateY(22px); } to{ opacity:1; transform:none; } }
+@keyframes fadeIn{ from{ opacity:0; transform:scale(.94); } to{ opacity:1; transform:none; } }
+@keyframes fadeDown{ from{ opacity:0; transform:translateY(-14px); } to{ opacity:1; transform:none; } }
+@keyframes float{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-14px); } }
+@keyframes pulse{ 0%,100%{ transform:scale(1); opacity:.85; } 50%{ transform:scale(1.1); opacity:1; } }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+body.rm *,body.rm *::before,body.rm *::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+body.rm .reveal{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1; transform:none; }
+}
+
+/* =====================================================
+   التجاوب
+   ===================================================== */
+@media (max-width:1060px){
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .nav-menu a,.nav-menu button.nav-more{ padding:.5rem .55rem; font-size:.88rem; }
+  .pg-why{ grid-template-columns:repeat(3,1fr); }
+  .pg-grid{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:900px){
+  .menu-toggle{ display:inline-flex; }
+  .nav-menu{ display:none; position:absolute; inset-inline:0; top:100%; background:var(--card); flex-direction:column; align-items:stretch; padding:1rem 4%; border-bottom:1px solid var(--border); box-shadow:var(--shadow); max-height:75vh; overflow:auto; }
+  .nav-menu.open{ display:flex; }
+  .submenu{ position:static; box-shadow:none; border:0; padding-inline-start:1rem; }
+  .hero-grid{ grid-template-columns:1fr; gap:2.2rem; }
+  .stage{ width:min(320px,100%); order:-1; }
+  .pg-cats{ grid-template-columns:1fr 1fr; }
+  .pg-selects{ grid-template-columns:1fr; }
+}
+@media (max-width:640px){
+  .footer-grid{ grid-template-columns:1fr; }
+  .brand-logo img{ height:42px; }
+  .chip{ font-size:.75rem; padding:.25rem .65rem; }
+  .pg-cats,.pg-grid{ grid-template-columns:1fr; }
+  .pg-why{ grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">تخطي إلى المحتوى الرئيسي</a>
+
+<!-- رموز SVG المشتركة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6M9 11h6"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21 19"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 4-2 5 1 0 3.7-.5 5-2"/><path d="M12 15l-3-3a14 14 0 0 1 5-8 14 14 0 0 1 6-1 14 14 0 0 1-1 6 14 14 0 0 1-8 5z"/><circle cx="15.5" cy="8.5" r="1.3"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20z"/><path d="M7 12h3l1.5-2.5 2 5L15 12h2"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c2-5 5-8 9-10"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 4L3 11l7 2.5L12.5 21 21 4z"/><path d="M10 13.5L21 4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0l-3.5 6M12 14l3.5 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- ============ الترويسة (مطابقة للصفحات السابقة، «البرامج» هي الصفحة النشطة) ============ -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="مرساة — الصفحة الرئيسية" data-i18n-aria="brandAria">
+      <span class="brand-logo" id="brandLogo">
+        <img src="images/logo_mersah.png" alt="شعار مرساة لحاضنات الأعمال والتدريب" data-i18n-alt="logoAlt">
+        <span class="brand-fallback" data-i18n="brand">مرساة</span>
+      </span>
+    </a>
+
+    <nav aria-label="القائمة الرئيسية" data-i18n-aria="navLabel" style="display:contents">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+        <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+        <li><a href="programs.html" aria-current="page" data-i18n="nav_programs">البرامج</a></li>
+        <li><a href="incubator.html" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+        <li><a href="tasks.html" data-i18n="nav_tasks">المهام الدراسية</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
+        <li class="has-sub" id="moreItem">
+          <button type="button" class="nav-more" id="moreBtn" aria-expanded="false" aria-haspopup="true" data-i18n="nav_more">المزيد ▾</button>
+          <ul class="submenu">
+            <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+            <li><a href="team.html" data-i18n="nav_team">فريق العمل</a></li>
+            <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+            <li><a href="accessibility.html" data-i18n="nav_access">إمكانية الوصول</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-tools">
+      <button type="button" class="tool-btn theme-btn" id="themeBtn" aria-label="تفعيل الوضع الداكن">
+        <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button type="button" class="tool-btn" id="langBtn" aria-label="تغيير اللغة">
+        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+        <span id="langLabel">English</span>
+      </button>
+      <button type="button" class="tool-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu" data-i18n-aria="menuAria" aria-label="القائمة">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ 1) الواجهة الرئيسية ============ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <nav class="crumbs" aria-label="مسار التنقل" data-i18n-aria="crumbsLabel"><a href="index.html" data-i18n="nav_home">الرئيسية</a> / <span data-i18n="nav_programs">البرامج</span></nav>
+        <span class="eyebrow" data-i18n="hero_eyebrow">البرامج والدبلومات</span>
+        <h1 id="heroTitle"><span data-i18n="hero_title_a">اكتشف البرنامج</span> <span class="accent" data-i18n="hero_title_b">الذي يفتح لك آفاقاً جديدة</span></h1>
+        <p class="lead" data-i18n="hero_lead">برامج تدريبية ودبلومات معتمدة من الجامعات الأردنية، صُمّمت لتنمية المعرفة والمهارات والتأهيل المهني، في مجالات متنوعة تجمع بين التخصص والتطبيق العملي.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#programsSection"><span data-i18n="hero_btn1">استكشف البرامج</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline" href="contact.html" data-i18n="hero_btn2">تواصل معنا</a>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="ring r2" aria-hidden="true"></div>
+        <div class="ring r1" aria-hidden="true"></div>
+        <div class="ring r3" aria-hidden="true"></div>
+        <div class="orbit" aria-hidden="true"><i></i></div>
+        <div class="orbit o2" aria-hidden="true"><i></i></div>
+        <div class="logo-core" id="heroLogo">
+          <img src="images/logo_mersah.png" alt="شعار مرساة لحاضنات الأعمال والتدريب" data-i18n-alt="logoAlt">
+          <span class="brand-fallback" data-i18n="brand">مرساة</span>
+        </div>
+        <span class="chip c1"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg><span data-i18n="chip_1">دبلومات</span></span>
+        <span class="chip c2"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="chip_2">برامج تدريبية</span></span>
+        <span class="chip c3"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span data-i18n="chip_3">مهارات</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2) مقدمة ============ -->
+  <section aria-labelledby="introTitle">
+    <div class="container pg-intro reveal">
+      <span class="kicker" data-i18n="intro_kicker">لماذا البرامج والدبلومات؟</span>
+      <h2 class="h2" id="introTitle" data-i18n="intro_title">معرفة تتحول إلى مهارة، ومهارة تتحول إلى مسار مهني</h2>
+      <p data-i18n="intro_p1">تساعد البرامج والدبلومات التدريبية على تنمية المعرفة وبناء المهارات والتأهيل لسوق العمل، وتمنح المتدرب أساساً يمكن البناء عليه في مساره المهني. وتقدّم مرساة دبلومات معتمدة من الجامعات الأردنية.</p>
+      <p><span data-i18n="intro_p2">للاطلاع على دليل الدبلومات، يمكنك زيارة الموقع الرسمي الحالي للشركة:</span> <a href="https://mersatjo.com/" target="_blank" rel="noopener noreferrer">mersatjo.com</a></p>
+    </div>
+  </section>
+
+  <!-- ============ 3) تصنيفات البرامج ============ -->
+  <section class="section-alt" aria-labelledby="catsTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="cats_kicker">المجالات</span>
+        <h2 class="h2" id="catsTitle" data-i18n="cats_title">مجالات البرامج والدبلومات</h2>
+        <p id="catsSub" data-i18n="cats_sub">ست مجالات رئيسية. اختر مجالاً لعرض البرامج المرتبطة به.</p>
+      </div>
+      <div class="pg-cats" id="catsGrid"><!-- تُبنى من JavaScript اعتماداً على CATEGORIES --></div>
+    </div>
+  </section>
+
+  <!-- ============ 4 و5) البحث والفلترة + عرض المسارات الـ 6 والـ 22 برنامجاً ============ -->
+  <section id="programsSection" tabindex="-1" aria-labelledby="listTitle">
+    <style>
+      #programsSection .pg-tracks{ display:grid; gap:2rem; }
+      #programsSection .pg-track{ background:var(--card); border:1px solid var(--border); border-radius:24px; padding:1.5rem; box-shadow:var(--shadow); transition:border-color .25s; }
+      #programsSection .pg-track-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.8rem; padding-bottom:1rem; margin-bottom:1.25rem; border-bottom:2px solid var(--border); }
+      #programsSection .pg-track-title{ display:flex; align-items:center; gap:.85rem; }
+      #programsSection .pg-track-ico{ width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:var(--light-blue); color:var(--head); flex:none; }
+      #programsSection .pg-track:nth-child(even) .pg-track-ico{ background:var(--light-green); color:var(--green); }
+      #programsSection .pg-track-head h3{ margin:0; font-size:1.2rem; }
+      #programsSection .pg-track-count{ background:var(--light-blue); color:var(--head); font-weight:700; font-size:.85rem; padding:.25rem .85rem; border-radius:999px; border:1px solid var(--border); }
+
+      #programsSection .pg-prog-card{ position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:.9rem; width:100%; text-align:start; font:inherit; color:var(--text); background:var(--bg); border:1.5px solid var(--border); border-radius:18px; padding:1.15rem; cursor:pointer; transition:transform .22s, box-shadow .22s, border-color .22s, background .22s; }
+      #programsSection .pg-prog-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-hover); border-color:var(--turq); background:var(--card); }
+      #programsSection .pg-prog-card:active{ transform:translateY(-1px); }
+
+      #programsSection .pg-prog-top{ display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+      #programsSection .pg-prog-num{ display:inline-flex; align-items:center; justify-content:center; min-width:34px; height:28px; padding:0 .65rem; border-radius:999px; background:var(--blue); color:#fff; font-family:var(--font-head); font-weight:800; font-size:.86rem; }
+      #programsSection .pg-track:nth-child(even) .pg-prog-num{ background:var(--green); }
+      #programsSection .pg-prog-page{ display:inline-flex; align-items:center; background:var(--light-green); color:var(--green); border:1px solid rgba(21,155,101,.28); border-radius:999px; padding:.15rem .75rem; font-size:.82rem; font-weight:700; }
+      html[data-theme="dark"] #programsSection .pg-prog-page{ color:#7ce0b5; }
+
+      #programsSection .pg-prog-title{ margin:.15rem 0 0; font-size:1.05rem; font-weight:700; color:var(--head); line-height:1.45; }
+      #programsSection .pg-prog-foot{ display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding-top:.75rem; border-top:1px dashed var(--border); font-size:.88rem; font-weight:700; color:var(--green); }
+      #programsSection .pg-prog-foot .icon{ width:17px; height:17px; transition:transform .2s; }
+      html[dir="rtl"] #programsSection .pg-prog-foot .icon{ transform:scaleX(-1); }
+      #programsSection .pg-prog-card:hover .pg-prog-foot .icon{ transform:translateX(-4px); }
+      html[dir="ltr"] #programsSection .pg-prog-card:hover .pg-prog-foot .icon{ transform:translateX(4px); }
+
+      body.hc #programsSection .pg-track,
+      body.hc #programsSection .pg-prog-card{ border:2px solid #000; }
+      body.hc #programsSection .pg-prog-num{ background:#000 !important; color:#fff !important; }
+    </style>
+
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="list_kicker">قائمة البرامج</span>
+        <h2 class="h2" id="listTitle" data-i18n="list_title">استعرض البرامج والدبلومات</h2>
+        <p data-i18n="list_sub">ابحث بالاسم أو بالكلمات المفتاحية، وصفِّ النتائج حسب المجال والنوع.</p>
+      </div>
+
+      <div class="pg-panel" id="mersahFilterPanel" role="search">
+        <div class="pg-search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="sr-only" for="mersahSearchInput" data-i18n="search_label">ابحث عن برنامج أو دبلوم</label>
+          <input type="search" id="mersahSearchInput" autocomplete="off" placeholder="ابحث عن برنامج أو دبلوم" data-i18n-ph="search_ph">
+        </div>
+        <div>
+          <span class="pg-label" id="mersahCatLbl" data-i18n="f_cat">المجال</span>
+          <div class="pg-chips" id="mersahTrackChips" role="group" aria-labelledby="mersahCatLbl"></div>
+        </div>
+        <div class="pg-bar">
+          <p class="pg-count" id="mersahResultCount" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-outline" id="mersahResetBtn" style="padding:.5rem 1.2rem;font-size:.92rem" data-i18n="f_reset">إعادة تعيين</button>
+        </div>
+      </div>
+
+      <div class="pg-tracks" id="mersahTracksGrid"></div>
+
+      <div class="pg-state" id="mersahStateBox" hidden>
+        <div class="big"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg></div>
+        <h3 id="mersahStateTitle"></h3>
+        <p id="mersahStateText"></p>
+        <div class="hero-actions" id="mersahStateActions"></div>
+      </div>
+    </div>
+
+    <script>
+    (function(){
+      'use strict';
+
+      var TRACKS = [
+        { key:'management',     icon:'i-brief', ar:'مسار الإدارة والأعمال والريادة',               en:'Management, Business & Entrepreneurship Track' },
+        { key:'health',         icon:'i-heart', ar:'مسار الصحة والرعاية الطبية',                    en:'Health & Medical Care Track' },
+        { key:'tech',           icon:'i-cpu',   ar:'مسار التكنولوجيا والذكاء الاصطناعي والأمن',     en:'Technology, AI & Security Track' },
+        { key:'engineering',    icon:'i-ruler', ar:'مسار الهندسة والتصميم وبيئات العمل',             en:'Engineering, Design & Work Environments Track' },
+        { key:'sustainability', icon:'i-leaf',  ar:'مسار الاستدامة والبيئة والطاقة',                 en:'Sustainability, Environment & Energy Track' },
+        { key:'tourism',        icon:'i-plane', ar:'مسار السياحة والخدمات والتقنيات التخصصية',     en:'Tourism, Services & Specialized Technologies Track' }
+      ];
+
+      var PROGRAMS = [
+        /* مسار الإدارة والأعمال والريادة (4) */
+        { id:'prog-1',  num:1,  page:6,  track:'management', ar:'دبلوم إدارة الأعمال والريادة',           en:'Diploma in Business Administration & Entrepreneurship' },
+        { id:'prog-10', num:10, page:15, track:'management', ar:'دبلوم الإدارة والتنمية المستدامة',       en:'Diploma in Management & Sustainable Development' },
+        { id:'prog-20', num:20, page:25, track:'management', ar:'دبلوم التسويق التطبيقي المتكامل',       en:'Diploma in Integrated Applied Marketing' },
+        { id:'prog-22', num:22, page:27, track:'management', ar:'دبلوم الإدارة المالية والمحاسبة',        en:'Diploma in Financial Management & Accounting' },
+
+        /* مسار الصحة والرعاية الطبية (5) */
+        { id:'prog-2',  num:2,  page:7,  track:'health', ar:'دبلوم الرعاية الصحية',                       en:'Diploma in Healthcare' },
+        { id:'prog-4',  num:4,  page:9,  track:'health', ar:'دبلوم إدارة المستشفيات والسجلات الطبية',    en:'Diploma in Hospital & Medical Records Management' },
+        { id:'prog-5',  num:5,  page:10, track:'health', ar:'دبلوم التأهيل الرياضي',                      en:'Diploma in Sports Rehabilitation' },
+        { id:'prog-6',  num:6,  page:11, track:'health', ar:'دبلوم التغذية السريرية والحميات',            en:'Diploma in Clinical Nutrition & Dietetics' },
+        { id:'prog-16', num:16, page:21, track:'health', ar:'دبلوم إدارة عيادات ومراكز الأسنان',         en:'Diploma in Dental Clinics & Centers Management' },
+
+        /* مسار التكنولوجيا والذكاء الاصطناعي والأمن (3) */
+        { id:'prog-7',  num:7,  page:12, track:'tech', ar:'دبلوم الأمن السيبراني',                        en:'Diploma in Cybersecurity' },
+        { id:'prog-8',  num:8,  page:13, track:'tech', ar:'دبلوم الذكاء الاصطناعي والروبوتكس',            en:'Diploma in Artificial Intelligence & Robotics' },
+        { id:'prog-18', num:18, page:23, track:'tech', ar:'دبلوم صناعة المحتوى والإعلام الرقمي',         en:'Diploma in Content Creation & Digital Media' },
+
+        /* مسار الهندسة والتصميم وبيئات العمل (3) */
+        { id:'prog-9',  num:9,  page:14, track:'engineering', ar:'دبلوم الهندسة البشرية (Ergonomics)',      en:'Diploma in Ergonomics' },
+        { id:'prog-13', num:13, page:18, track:'engineering', ar:'دبلوم تصميم بيئات العمل',                en:'Diploma in Work Environment Design' },
+        { id:'prog-17', num:17, page:22, track:'engineering', ar:'دبلوم التصميم الشامل (Universal Design)',  en:'Diploma in Universal Design' },
+
+        /* مسار الاستدامة والبيئة والطاقة (2) */
+        { id:'prog-11', num:11, page:16, track:'sustainability', ar:'دبلوم التنمية الاجتماعية',             en:'Diploma in Social Development' },
+        { id:'prog-12', num:12, page:17, track:'sustainability', ar:'دبلوم الطاقة المتجددة والاستدامة',     en:'Diploma in Renewable Energy & Sustainability' },
+
+        /* مسار السياحة والخدمات والتقنيات التخصصية (5) */
+        { id:'prog-3',  num:3,  page:8,  track:'tourism', ar:'دبلوم إدارة المطارات والمكاتب السياحية',      en:'Diploma in Airport & Travel Agency Management' },
+        { id:'prog-14', num:14, page:19, track:'tourism', ar:'دبلوم الخدمات اللوجستية وسلاسل الإمداد',      en:'Diploma in Logistics & Supply Chain Services' },
+        { id:'prog-15', num:15, page:20, track:'tourism', ar:'دبلوم المساعد القانوني',                     en:'Diploma in Paralegal / Legal Assistant' },
+        { id:'prog-19', num:19, page:24, track:'tourism', ar:'دبلوم إدارة الفنادق والمنتجعات السياحية',     en:'Diploma in Hotel & Resort Management' },
+        { id:'prog-21', num:21, page:26, track:'tourism', ar:'دبلوم صيانة سيارات الهايبرد والكهربائية',     en:'Diploma in Hybrid & Electric Vehicle Maintenance' }
+      ];
+
+      var filterState = { q:'', track:'all' };
+
+      function getLang(){ return document.documentElement.lang === 'en' ? 'en' : 'ar'; }
+      function norm(s){
+        return String(s||'').toLowerCase()
+          .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+          .replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+          .replace(/\s+/g,' ').trim();
+      }
+      function svgIcon(id){
+        var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        s.setAttribute('class','icon'); s.setAttribute('aria-hidden','true');
+        var u=document.createElementNS('http://www.w3.org/2000/svg','use');
+        u.setAttribute('href','#'+id); s.appendChild(u); return s;
+      }
+
+      function renderChips(){
+        var lang = getLang();
+        var wrap = document.getElementById('mersahTrackChips');
+        wrap.textContent = '';
+
+        function makeChip(key, label){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pg-chip';
+          b.setAttribute('data-track', key);
+          b.setAttribute('aria-pressed', String(filterState.track === key));
+          b.textContent = label;
+          wrap.appendChild(b);
+        }
+
+        makeChip('all', lang === 'en' ? 'All (22)' : 'الكل (22)');
+        TRACKS.forEach(function(tr){
+          var cnt = PROGRAMS.filter(function(p){ return p.track === tr.key; }).length;
+          makeChip(tr.key, (lang === 'en' ? tr.en : tr.ar) + ' (' + cnt + ')');
+        });
+      }
+
+      function render(){
+        var lang = getLang();
+        renderChips();
+
+        var grid = document.getElementById('mersahTracksGrid');
+        var stateBox = document.getElementById('mersahStateBox');
+        var countEl = document.getElementById('mersahResultCount');
+        var q = norm(filterState.q);
+
+        var filtered = PROGRAMS.filter(function(p){
+          if(filterState.track !== 'all' && p.track !== filterState.track) return false;
+          if(!q) return true;
+          var tr = TRACKS.find(function(t){ return t.key === p.track; });
+          var hay = norm([p.ar, p.en, p.num, p.page, tr ? tr.ar : '', tr ? tr.en : ''].join(' '));
+          return hay.indexOf(q) !== -1;
+        });
+
+        countEl.textContent = lang === 'en'
+          ? ('Showing ' + filtered.length + ' of ' + PROGRAMS.length + ' programs')
+          : ('عرض ' + filtered.length + ' من أصل ' + PROGRAMS.length + ' برنامجاً');
+
+        grid.textContent = '';
+
+        if(!filtered.length){
+          stateBox.hidden = false;
+          document.getElementById('mersahStateTitle').textContent = lang === 'en' ? 'No matching programs' : 'لا توجد برامج مطابقة';
+          document.getElementById('mersahStateText').textContent = lang === 'en'
+            ? 'Try changing your search keyword or resetting the track filter.'
+            : 'جرّب تغيير كلمة البحث أو إعادة تعيين فلتر المسار.';
+          var act = document.getElementById('mersahStateActions');
+          act.textContent = '';
+          var btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'btn btn-primary';
+          btn.textContent = lang === 'en' ? 'Reset filters' : 'إعادة تعيين الفلاتر';
+          btn.addEventListener('click', resetFilters);
+          act.appendChild(btn);
+          return;
+        }
+
+        stateBox.hidden = true;
+
+        TRACKS.forEach(function(tr){
+          var items = filtered.filter(function(p){ return p.track === tr.key; });
+          if(!items.length) return;
+
+          var sec = document.createElement('article');
+          sec.className = 'pg-track';
+          sec.setAttribute('data-track-section', tr.key);
+
+          var head = document.createElement('div');
+          head.className = 'pg-track-head';
+
+          var titleWrap = document.createElement('div');
+          titleWrap.className = 'pg-track-title';
+          var ico = document.createElement('span');
+          ico.className = 'pg-track-ico';
+          ico.appendChild(svgIcon(tr.icon));
+          var h3 = document.createElement('h3');
+          h3.textContent = lang === 'en' ? tr.en : tr.ar;
+          titleWrap.appendChild(ico);
+          titleWrap.appendChild(h3);
+
+          var badge = document.createElement('span');
+          badge.className = 'pg-track-count';
+          badge.textContent = lang === 'en'
+            ? (items.length + (items.length === 1 ? ' program' : ' programs'))
+            : (items.length === 2 ? 'برنامجان' : (items.length + ' برامج'));
+
+          head.appendChild(titleWrap);
+          head.appendChild(badge);
+          sec.appendChild(head);
+
+          var cardsGrid = document.createElement('div');
+          cardsGrid.className = 'pg-grid';
+
+          items.forEach(function(p){
+            var title = lang === 'en' ? p.en : p.ar;
+            var pageTxt = lang === 'en' ? ('p. ' + p.page) : ('ص ' + p.page);
+
+            var card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'pg-prog-card';
+            card.setAttribute('data-program-id', p.id);
+            card.setAttribute('data-program-num', p.num);
+            card.setAttribute('data-program-page', p.page);
+            card.setAttribute('data-track-key', p.track);
+            card.setAttribute('aria-label', title + ' — ' + pageTxt);
+
+            var top = document.createElement('div');
+            top.className = 'pg-prog-top';
+            var numEl = document.createElement('span');
+            numEl.className = 'pg-prog-num';
+            numEl.textContent = '#' + p.num;
+            var pageEl = document.createElement('span');
+            pageEl.className = 'pg-prog-page';
+            pageEl.textContent = pageTxt;
+            top.appendChild(numEl);
+            top.appendChild(pageEl);
+
+            var h4 = document.createElement('h4');
+            h4.className = 'pg-prog-title';
+            h4.textContent = title;
+
+            var foot = document.createElement('div');
+            foot.className = 'pg-prog-foot';
+            var footLbl = document.createElement('span');
+            footLbl.textContent = lang === 'en' ? 'View program details' : 'عرض تفاصيل البرنامج';
+            foot.appendChild(footLbl);
+            foot.appendChild(svgIcon('i-arrow'));
+
+            card.appendChild(top);
+            card.appendChild(h4);
+            card.appendChild(foot);
+
+            card.addEventListener('click', function(){
+              document.dispatchEvent(new CustomEvent('mersah:program-select', {
+                detail: { program: p, track: tr, lang: lang, trigger: card }
+              }));
+            });
+
+            cardsGrid.appendChild(card);
+          });
+
+          sec.appendChild(cardsGrid);
+          grid.appendChild(sec);
+        });
+      }
+
+      function resetFilters(){
+        filterState.q = '';
+        filterState.track = 'all';
+        document.getElementById('mersahSearchInput').value = '';
+        render();
+      }
+
+      document.getElementById('mersahSearchInput').addEventListener('input', function(e){
+        filterState.q = e.target.value;
+        render();
+      });
+
+      document.getElementById('mersahTrackChips').addEventListener('click', function(e){
+        var b = e.target.closest('button[data-track]');
+        if(!b) return;
+        filterState.track = b.getAttribute('data-track');
+        render();
+      });
+
+      document.getElementById('mersahResetBtn').addEventListener('click', resetFilters);
+
+      /* ربط تلقائي مع بطاقات المجالات الست في القسم الأعلى (#catsGrid) */
+      var catsGrid = document.getElementById('catsGrid');
+      if(catsGrid){
+        catsGrid.addEventListener('click', function(e){
+          var btn = e.target.closest('button[data-cat]');
+          if(!btn) return;
+          var key = btn.getAttribute('data-cat');
+          filterState.track = (filterState.track === key) ? 'all' : key;
+          render();
+          var sec = document.getElementById('programsSection');
+          if(sec) sec.scrollIntoView({ behavior:'smooth' });
+        });
+      }
+
+      /* تحديث تلقائي عند تغيير اللغة من زر الهيدر */
+      new MutationObserver(function(mutations){
+        mutations.forEach(function(m){
+          if(m.attributeName === 'lang') render();
+        });
+      }).observe(document.documentElement, { attributes:true });
+
+      window.MERSAH_PROGRAMS_DATA = { tracks: TRACKS, programs: PROGRAMS };
+      render();
+    })();
+    </script>
+  </section>
+
+  <!-- ============ 6) لماذا تختار برامج مرساة؟ ============ -->
+  <section class="section-alt" aria-labelledby="whyTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="why_kicker">لماذا مرساة؟</span>
+        <h2 class="h2" id="whyTitle" data-i18n="why_title">لماذا تختار برامج مرساة؟</h2>
+      </div>
+      <div class="pg-why">
+        <article class="pg-why-item reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-brief"/></svg></div><h3 data-i18n="w1_t">تنوع المجالات</h3><p data-i18n="w1_d">مجالات تدريبية متعددة تغطي قطاعات مختلفة.</p></article>
+        <article class="pg-why-item reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></div><h3 data-i18n="w2_t">تنمية المعرفة والمهارات</h3><p data-i18n="w2_d">محتوى يطوّر المعرفة التخصصية والمهارات المهنية.</p></article>
+        <article class="pg-why-item reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></div><h3 data-i18n="w3_t">التأهيل والتطبيق العملي</h3><p data-i18n="w3_d">اهتمام بالتأهيل وبربط التعلّم بالتطبيق.</p></article>
+        <article class="pg-why-item reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg></div><h3 data-i18n="w4_t">التدريب وريادة الأعمال</h3><p data-i18n="w4_d">جمع بين التدريب وتنمية الفكر الريادي.</p></article>
+        <article class="pg-why-item reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></div><h3 data-i18n="w5_t">التكنولوجيا والابتكار</h3><p data-i18n="w5_d">مجالات مرتبطة بالتكنولوجيا والابتكار.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7) الأسئلة الشائعة ============ -->
+  <section aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="faq_kicker">أسئلة شائعة</span>
+        <h2 class="h2" id="faqTitle" data-i18n="faq_title">الأسئلة الشائعة</h2>
+      </div>
+      <div class="pg-faq reveal">
+        <details><summary data-i18n="q1">ما المجالات التي تشملها البرامج؟</summary><p data-i18n="a1">تتوزع البرامج والدبلومات على مجالات، منها: الإدارة وريادة الأعمال، والرعاية الصحية والطبية، والتكنولوجيا والذكاء الاصطناعي، والهندسة والتصميم وبيئات العمل، والاستدامة والبيئة والطاقة، والسياحة واللوجستيات والخدمات.</p></details>
+        <details><summary data-i18n="q2">كيف يمكنني معرفة تفاصيل دبلوم معين؟</summary><p data-i18n="a2">تعرض هذه الصفحة البرامج مرتبة حسب المسار. للاطلاع على تفاصيل دبلوم معين يمكنك الرجوع إلى دليل الدبلومات في الموقع الرسمي للشركة، أو التواصل معنا مباشرة.</p></details>
+        <details><summary data-i18n="q3">كيف أستفسر عن التسجيل؟</summary><p data-i18n="a3">تواصل مع مرساة عبر الهاتف أو البريد الإلكتروني أو صفحة التواصل، وسيوضح لك الفريق المعلومات المتاحة. لا تُعرض هنا مواعيد تسجيل أو رسوم أو شروط قبول إلا بعد اعتمادها من الشركة.</p></details>
+        <details><summary data-i18n="q4">كيف أتواصل مع مرساة؟</summary><p data-i18n="a4">الهاتف: +962 7 8808 8441، والبريد الإلكتروني: Info@mersatjo.com، والعنوان: شارع الملكة رانيا، عمّان، الأردن. ويمكنك أيضاً استخدام صفحة التواصل.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8) القسم الختامي ============ -->
+  <section style="padding-top:0" aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta reveal">
+        <h2 id="ctaTitle" data-i18n="cta_title">لم تجد ما تبحث عنه؟</h2>
+        <p data-i18n="cta_text">تواصل مع فريق مرساة للاستفسار عن البرامج والدبلومات، وتعرّف على خدمات الطلاب.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="contact.html" data-i18n="cta_btn1">تواصل معنا</a>
+          <a class="btn btn-outline" style="color:#fff;border-color:#fff" href="services.html" data-i18n="cta_btn2">خدمات الطلاب</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- نافذة تفاصيل البرنامج -->
+<dialog class="pg-dialog" id="progDialog" aria-labelledby="dlgTitle">
+  <div class="pg-dialog-head">
+    <div>
+      <div class="pg-dh-top"><span class="pg-dh-num" id="dlgNum"></span><span class="pg-dh-badge" id="dlgBadge" hidden></span></div>
+      <h2 id="dlgTitle"></h2><p class="sub" id="dlgSub"></p>
+    </div>
+    <button type="button" class="pg-close" id="dlgClose" aria-label="إغلاق" data-i18n-aria="close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="pg-dialog-body" id="dlgBody"></div>
+  <div class="pg-dfoot" id="dlgFoot"></div>
+</dialog>
+
+<!-- ============ التذييل ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</h3>
+        <p data-i18n="foot_about">برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.</p>
+      </div>
+      <div>
+        <h3 data-i18n="foot_links">روابط الموقع</h3>
+        <ul>
+          <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+          <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+          <li><a href="programs.html" data-i18n="nav_programs">البرامج</a></li>
+          <li><a href="incubator.html" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+          <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_more">المزيد</h3>
+        <ul>
+          <li><a href="tasks.html" data-i18n="nav_tasks">المهام الدراسية</a></li>
+          <li><a href="team.html" data-i18n="nav_team">فريق العمل</a></li>
+          <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+          <li><a href="accessibility.html" data-i18n="nav_access">إمكانية الوصول</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_contact">معلومات التواصل</h3>
+        <ul class="footer-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="address">شارع الملكة رانيا، عمّان، الأردن</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+962788088441" dir="ltr">+962 7 8808 8441</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:Info@mersatjo.com">Info@mersatjo.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span><span data-i18n="rights">جميع الحقوق محفوظة</span> © <span id="year"></span> <span data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</span></span>
+      <a href="login.html" data-i18n="admin">دخول المسؤول</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ أدوات إمكانية الوصول ============ -->
+<button type="button" class="a11y-fab" id="a11yFab" aria-expanded="false" aria-controls="a11yPanel" data-i18n-aria="a11yOpen" aria-label="إعدادات إمكانية الوصول">
+  <svg class="icon" aria-hidden="true"><use href="#i-access"/></svg>
+</button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yTitle">
+  <h2 id="a11yTitle" data-i18n="a11y_title">إمكانية الوصول</h2>
+  <div class="a11y-row" role="group" aria-label="حجم الخط" data-i18n-aria="a11y_font">
+    <button type="button" class="tool-btn" id="fontMinus" data-i18n-aria="a11y_smaller" aria-label="تصغير الخط">A−</button>
+    <button type="button" class="tool-btn" id="fontReset" data-i18n="a11y_reset">الافتراضي</button>
+    <button type="button" class="tool-btn" id="fontPlus" data-i18n-aria="a11y_bigger" aria-label="تكبير الخط">A+</button>
+  </div>
+  <div class="a11y-row">
+    <button type="button" class="tool-btn" id="hcBtn" aria-pressed="false" data-i18n="a11y_contrast">تباين مرتفع</button>
+    <button type="button" class="tool-btn" id="rmBtn" aria-pressed="false" data-i18n="a11y_motion">تقليل الحركة</button>
+  </div>
+  <div class="a11y-row">
+    <button type="button" class="tool-btn theme-btn" id="themeBtn2" aria-pressed="false">
+      <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <span id="themeLabel2" data-i18n="a11y_dark">الوضع الداكن</span>
+    </button>
+  </div>
+  <a class="a11y-link" href="accessibility.html" data-i18n="a11y_more">المزيد من الإعدادات</a>
+</div>
+
+<script>
+/* =====================================================
+   MERSAH — programs.html
+   1) بطاقات المجالات   2) الترجمة   3) الوضع الداكن وإمكانية الوصول
+   4) ربط قسم المسارات (البحث والعرض يعملان في سكربت القسم نفسه)
+   5) نافذة تفاصيل البرنامج   6) التنقل والحركة
+   ===================================================== */
+(function(){
+  'use strict';
+
+  /* بطاقات المجالات الست (تصنيفات دليل الدبلومات كما زوّدنا بها صاحب المشروع؛ لم يُتحقق منها من الموقع الرسمي).
+     النقر على بطاقة يفلتر المسارات في القسم الجديد عبر زر data-cat الذي يلتقطه سكربت ذلك القسم. */
+  var CATEGORIES = [
+    { key:'management',     icon:'i-brief', ar:'الإدارة وريادة الأعمال',               en:'Management & Entrepreneurship',
+      dAr:'مجالات الإدارة والأعمال وريادة المشاريع.', dEn:'Management, business and entrepreneurship fields.' },
+    { key:'health',         icon:'i-heart', ar:'الرعاية الصحية والطبية',               en:'Healthcare & Medical',
+      dAr:'مجالات الرعاية الصحية والطبية.',            dEn:'Healthcare and medical fields.' },
+    { key:'tech',           icon:'i-cpu',   ar:'التكنولوجيا والذكاء الاصطناعي',        en:'Technology & Artificial Intelligence',
+      dAr:'مجالات التكنولوجيا والذكاء الاصطناعي.',     dEn:'Technology and artificial intelligence fields.' },
+    { key:'engineering',    icon:'i-ruler', ar:'الهندسة والتصميم وبيئات العمل',        en:'Engineering, Design & Work Environments',
+      dAr:'مجالات الهندسة والتصميم وبيئات العمل.',     dEn:'Engineering, design and work environment fields.' },
+    { key:'sustainability', icon:'i-leaf',  ar:'الاستدامة والبيئة والطاقة',            en:'Sustainability, Environment & Energy',
+      dAr:'مجالات الاستدامة والبيئة والطاقة.',         dEn:'Sustainability, environment and energy fields.' },
+    { key:'tourism',        icon:'i-plane', ar:'السياحة واللوجستيات والخدمات',         en:'Tourism, Logistics & Services',
+      dAr:'مجالات السياحة واللوجستيات والخدمات.',      dEn:'Tourism, logistics and services fields.' }
+  ];
+
+  var I18N = {
+    ar:{
+      pageTitle:'البرامج | مرساة لحاضنات الأعمال والتدريب', skip:'تخطي إلى المحتوى الرئيسي',
+      brand:'مرساة', brandFull:'مرساة لحاضنات الأعمال والتدريب', brandAria:'مرساة — الصفحة الرئيسية',
+      logoAlt:'شعار مرساة لحاضنات الأعمال والتدريب', crumbsLabel:'مسار التنقل', close:'إغلاق',
+      navLabel:'القائمة الرئيسية', langAria:'تغيير اللغة إلى الإنجليزية', menuAria:'فتح القائمة',
+      themeToDark:'تفعيل الوضع الداكن', themeToLight:'تفعيل الوضع الفاتح',
+      nav_home:'الرئيسية', nav_about:'عن مرساة', nav_services:'خدمات الطلاب', nav_programs:'البرامج',
+      nav_incubator:'حاضنة الأعمال', nav_tasks:'المهام الدراسية', nav_contact:'تواصل معنا', nav_more:'المزيد ▾',
+      nav_methodology:'منهجية الاحتضان', nav_branches:'الفروع الإقليمية', nav_team:'فريق العمل',
+      nav_gallery:'معرض الصور', nav_access:'إمكانية الوصول',
+      hero_eyebrow:'البرامج والدبلومات', hero_title_a:'اكتشف البرنامج', hero_title_b:'الذي يفتح لك آفاقاً جديدة',
+      hero_lead:'برامج تدريبية ودبلومات معتمدة من الجامعات الأردنية، صُمّمت لتنمية المعرفة والمهارات والتأهيل المهني، في مجالات متنوعة تجمع بين التخصص والتطبيق العملي.',
+      hero_btn1:'استكشف البرامج', hero_btn2:'تواصل معنا',
+      chip_1:'دبلومات', chip_2:'برامج تدريبية', chip_3:'مهارات',
+      intro_kicker:'لماذا البرامج والدبلومات؟', intro_title:'معرفة تتحول إلى مهارة، ومهارة تتحول إلى مسار مهني',
+      intro_p1:'تساعد البرامج والدبلومات التدريبية على تنمية المعرفة وبناء المهارات والتأهيل لسوق العمل، وتمنح المتدرب أساساً يمكن البناء عليه في مساره المهني. وتقدّم مرساة دبلومات معتمدة من الجامعات الأردنية.',
+      intro_p2:'للاطلاع على دليل الدبلومات، يمكنك زيارة الموقع الرسمي الحالي للشركة:',
+      cats_kicker:'المجالات', cats_title:'مجالات البرامج والدبلومات',
+      cats_sub:'ست مجالات رئيسية. اختر مجالاً لعرض البرامج المرتبطة به.',
+      cat_go:'عرض برامج هذا المجال',
+      list_kicker:'قائمة البرامج', list_title:'استعرض البرامج والدبلومات',
+      list_sub:'ابحث بالاسم أو الرقم أو الكلمات المفتاحية، وصفِّ النتائج حسب المسار.',
+      search_label:'ابحث عن برنامج أو دبلوم', search_ph:'ابحث عن برنامج أو دبلوم',
+      f_cat:'المجال', f_reset:'إعادة تعيين',
+      d_inquire:'استفسر عن هذا البرنامج', d_track:'المسار', d_num:'رقم البرنامج', d_page:'الصفحة في الدليل', d_note:'تفاصيل هذا البرنامج غير منشورة بعد في هذه الصفحة. للاستفسار عنه تواصل معنا.', k_track:'المسار', k_mode:'نمط الدراسة', k_type:'نوع البرنامج', k_goal:'الهدف الاستراتيجي ومخرجات المسار', k_topics:'أبرز المحاور التدريبية الرئيسية', k_aud:'الفئات المستهدفة ومن يستفيد', k_inc:'ميزة حاضنة مرساة', k_incsub:'(مسار ريادة الأعمال وتأسيس المشاريع الناشئة - Mersah Incubation Track)', k_arnote:'', k_guide:'دليل الدبلومات', k_close:'إغلاق',
+      why_kicker:'لماذا مرساة؟', why_title:'لماذا تختار برامج مرساة؟',
+      w1_t:'تنوع المجالات', w1_d:'مجالات تدريبية متعددة تغطي قطاعات مختلفة.',
+      w2_t:'تنمية المعرفة والمهارات', w2_d:'محتوى يطوّر المعرفة التخصصية والمهارات المهنية.',
+      w3_t:'التأهيل والتطبيق العملي', w3_d:'اهتمام بالتأهيل وبربط التعلّم بالتطبيق.',
+      w4_t:'التدريب وريادة الأعمال', w4_d:'جمع بين التدريب وتنمية الفكر الريادي.',
+      w5_t:'التكنولوجيا والابتكار', w5_d:'مجالات مرتبطة بالتكنولوجيا والابتكار.',
+      faq_kicker:'أسئلة شائعة', faq_title:'الأسئلة الشائعة',
+      q1:'ما المجالات التي تشملها البرامج؟',
+      a1:'تتوزع البرامج والدبلومات على مجالات، منها: الإدارة وريادة الأعمال، والرعاية الصحية والطبية، والتكنولوجيا والذكاء الاصطناعي، والهندسة والتصميم وبيئات العمل، والاستدامة والبيئة والطاقة، والسياحة واللوجستيات والخدمات.',
+      q2:'كيف يمكنني معرفة تفاصيل دبلوم معين؟',
+      a2:'تعرض هذه الصفحة البرامج مرتبة حسب المسار. للاطلاع على تفاصيل دبلوم معين يمكنك الرجوع إلى دليل الدبلومات في الموقع الرسمي للشركة، أو التواصل معنا مباشرة.',
+      q3:'كيف أستفسر عن التسجيل؟',
+      a3:'تواصل مع مرساة عبر الهاتف أو البريد الإلكتروني أو صفحة التواصل، وسيوضح لك الفريق المعلومات المتاحة. لا تُعرض هنا مواعيد تسجيل أو رسوم أو شروط قبول إلا بعد اعتمادها من الشركة.',
+      q4:'كيف أتواصل مع مرساة؟',
+      a4:'الهاتف: +962 7 8808 8441، والبريد الإلكتروني: Info@mersatjo.com، والعنوان: شارع الملكة رانيا، عمّان، الأردن. ويمكنك أيضاً استخدام صفحة التواصل.',
+      cta_title:'لم تجد ما تبحث عنه؟',
+      cta_text:'تواصل مع فريق مرساة للاستفسار عن البرامج والدبلومات، وتعرّف على خدمات الطلاب.',
+      cta_btn1:'تواصل معنا', cta_btn2:'خدمات الطلاب',
+      foot_about:'برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.',
+      foot_links:'روابط الموقع', foot_more:'المزيد', foot_contact:'معلومات التواصل',
+      address:'شارع الملكة رانيا، عمّان، الأردن', rights:'جميع الحقوق محفوظة', admin:'دخول المسؤول',
+      a11yOpen:'إعدادات إمكانية الوصول', a11y_title:'إمكانية الوصول', a11y_font:'حجم الخط',
+      a11y_smaller:'تصغير الخط', a11y_bigger:'تكبير الخط', a11y_reset:'الافتراضي',
+      a11y_contrast:'تباين مرتفع', a11y_motion:'تقليل الحركة', a11y_dark:'الوضع الداكن', a11y_light:'الوضع الفاتح',
+      a11y_more:'المزيد من الإعدادات'
+    },
+    en:{
+      pageTitle:'Programs | MERSAH Business Incubators & Training', skip:'Skip to main content',
+      brand:'MERSAH', brandFull:'MERSAH Business Incubators & Training', brandAria:'MERSAH — Home page',
+      logoAlt:'MERSAH Business Incubators & Training logo', crumbsLabel:'Breadcrumb', close:'Close',
+      navLabel:'Main navigation', langAria:'Switch language to Arabic', menuAria:'Open menu',
+      themeToDark:'Switch to dark mode', themeToLight:'Switch to light mode',
+      nav_home:'Home', nav_about:'About', nav_services:'Student Services', nav_programs:'Programs',
+      nav_incubator:'Business Incubator', nav_tasks:'Study Tasks', nav_contact:'Contact', nav_more:'More ▾',
+      nav_methodology:'Incubation Methodology', nav_branches:'Regional Branches', nav_team:'Our Team',
+      nav_gallery:'Gallery', nav_access:'Accessibility',
+      hero_eyebrow:'Programs & diplomas', hero_title_a:'Discover the program', hero_title_b:'that opens new horizons for you',
+      hero_lead:'Training programs and diplomas accredited by Jordanian universities, designed to develop knowledge, skills and professional qualification across diverse fields that combine specialization with hands-on practice.',
+      hero_btn1:'Explore programs', hero_btn2:'Contact us',
+      chip_1:'Diplomas', chip_2:'Training programs', chip_3:'Skills',
+      intro_kicker:'Why programs and diplomas?', intro_title:'Knowledge becomes skill, and skill becomes a career path',
+      intro_p1:'Training programs and diplomas help develop knowledge, build skills and prepare for the job market, giving trainees a foundation to build their careers on. MERSAH offers diplomas accredited by Jordanian universities.',
+      intro_p2:'To view the diplomas guide, you can visit the company\'s current official website:',
+      cats_kicker:'Fields', cats_title:'Program and diploma fields',
+      cats_sub:'Six main fields. Choose a field to view its related programs.',
+      cat_go:'View programs in this field',
+      list_kicker:'Programs list', list_title:'Browse programs and diplomas',
+      list_sub:'Search by name, number or keywords, and filter results by track.',
+      search_label:'Search for a program or diploma', search_ph:'Search for a program or diploma',
+      f_cat:'Field', f_reset:'Reset',
+      d_inquire:'Ask about this program', d_track:'Track', d_num:'Program no.', d_page:'Guide page', d_note:'The details of this program are not yet published on this page. Contact us to ask about it.', k_track:'Track', k_mode:'Study mode', k_type:'Program type', k_goal:'Strategic goal & track outcomes', k_topics:'Key training topics', k_aud:'Target audience & who benefits', k_inc:'Mersah Incubator advantage', k_incsub:'(Entrepreneurship & Startup Incubation Track - Mersah Incubation Track)', k_arnote:'The program details below are provided in Arabic, as supplied by the company.', k_guide:'Diplomas guide', k_close:'Close',
+      why_kicker:'Why MERSAH?', why_title:'Why choose MERSAH programs?',
+      w1_t:'Diverse fields', w1_d:'Multiple training fields covering different sectors.',
+      w2_t:'Knowledge & skills', w2_d:'Content that develops specialized knowledge and professional skills.',
+      w3_t:'Qualification & practice', w3_d:'A focus on qualification and linking learning to practice.',
+      w4_t:'Training & entrepreneurship', w4_d:'Combining training with developing entrepreneurial thinking.',
+      w5_t:'Technology & innovation', w5_d:'Fields linked to technology and innovation.',
+      faq_kicker:'FAQ', faq_title:'Frequently asked questions',
+      q1:'Which fields do the programs cover?',
+      a1:'Programs and diplomas span fields including: management and entrepreneurship, healthcare and medical, technology and artificial intelligence, engineering, design and work environments, sustainability, environment and energy, and tourism, logistics and services.',
+      q2:'How can I find the details of a specific diploma?',
+      a2:'This page lists the programs by track. For the details of a specific diploma, see the diplomas guide on the company\'s official website, or contact us directly.',
+      q3:'How do I ask about registration?',
+      a3:'Contact MERSAH by phone, email or the contact page, and the team will share the available information. Registration dates, fees or admission requirements are shown here only after the company approves them.',
+      q4:'How do I contact MERSAH?',
+      a4:'Phone: +962 7 8808 8441, email: Info@mersatjo.com, address: Queen Rania St., Amman, Jordan. You can also use the contact page.',
+      cta_title:'Didn\'t find what you were looking for?',
+      cta_text:'Get in touch with the MERSAH team to ask about programs and diplomas, and learn about student services.',
+      cta_btn1:'Contact us', cta_btn2:'Student services',
+      foot_about:'Training programs, diplomas accredited by Jordanian universities, youth empowerment and business incubators.',
+      foot_links:'Site links', foot_more:'More', foot_contact:'Contact information',
+      address:'Queen Rania St., Amman, Jordan', rights:'All rights reserved', admin:'Admin login',
+      a11yOpen:'Accessibility settings', a11y_title:'Accessibility', a11y_font:'Font size',
+      a11y_smaller:'Decrease font size', a11y_bigger:'Increase font size', a11y_reset:'Default',
+      a11y_contrast:'High contrast', a11y_motion:'Reduce motion', a11y_dark:'Dark mode', a11y_light:'Light mode',
+      a11y_more:'More settings'
+    }
+  };
+
+
+  var KEY_LANG='mersah_lang', KEY_A11Y='mersah_a11y', KEY_THEME='mersah_theme';
+  var lang='ar', theme='light';
+  var a11y={ font:100, hc:false, rm:false };
+  var root=document.documentElement;
+  var lastTrigger=null;
+  var dlg=document.getElementById('progDialog');
+
+  function t(k){ return I18N[lang][k]; }
+  function loadJSON(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+  function saveJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function loadStr(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function saveStr(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+  function el(tag, cls, text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!==undefined) n.textContent=text; return n; }
+  function icon(id){
+    var s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('class','icon'); s.setAttribute('aria-hidden','true');
+    var u=document.createElementNS('http://www.w3.org/2000/svg','use'); u.setAttribute('href','#'+id); s.appendChild(u); return s;
+  }
+
+  function applyLang(l){
+    lang = (l==='en') ? 'en' : 'ar';
+    var dict = I18N[lang];
+    root.lang = lang;
+    root.dir = lang==='ar' ? 'rtl' : 'ltr';
+    document.title = dict.pageTitle;
+    document.querySelectorAll('[data-i18n]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n')]; if(v!==undefined) n.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n-aria')]; if(v!==undefined) n.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n-alt')]; if(v!==undefined) n.setAttribute('alt', v);
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n-ph')]; if(v!==undefined) n.setAttribute('placeholder', v);
+    });
+    document.getElementById('langLabel').textContent = lang==='ar' ? 'English' : 'العربية';
+    document.getElementById('langBtn').setAttribute('aria-label', dict.langAria);
+    document.querySelector('meta[name="description"]').setAttribute('content', dict.hero_lead);
+    applyTheme(theme, true);
+    saveStr(KEY_LANG, lang);
+    renderCategories();
+    if(dlg.open) dlg.close();
+  }
+
+  /* =====================================================
+     3) الوضع الداكن وإمكانية الوصول
+     ===================================================== */
+  function applyTheme(th, skipSave){
+    theme = (th==='dark') ? 'dark' : 'light';
+    if(theme==='dark'){ root.setAttribute('data-theme','dark'); } else { root.removeAttribute('data-theme'); }
+    var dict = I18N[lang], dark = theme==='dark';
+    document.getElementById('themeBtn').setAttribute('aria-label', dark ? dict.themeToLight : dict.themeToDark);
+    document.getElementById('themeBtn2').setAttribute('aria-pressed', String(dark));
+    document.getElementById('themeLabel2').textContent = dark ? dict.a11y_light : dict.a11y_dark;
+    if(!skipSave) saveStr(KEY_THEME, theme);
+  }
+  function applyA11y(){
+    root.style.setProperty('--fs', a11y.font + '%');
+    document.body.classList.toggle('hc', a11y.hc);
+    document.body.classList.toggle('rm', a11y.rm);
+    document.getElementById('hcBtn').setAttribute('aria-pressed', String(a11y.hc));
+    document.getElementById('rmBtn').setAttribute('aria-pressed', String(a11y.rm));
+    saveJSON(KEY_A11Y, a11y);
+  }
+
+  /* =====================================================
+     4) بطاقات المجالات (تفاعلية دائماً، وتفلتر المسارات)
+     ===================================================== */
+  function renderCategories(){
+    var grid=document.getElementById('catsGrid'); grid.textContent='';
+    document.getElementById('catsSub').textContent = t('cats_sub');
+    var active = activeTrack();
+    CATEGORIES.forEach(function(c){
+      var node = el('button', 'pg-cat reveal in');
+      node.type='button'; node.setAttribute('aria-pressed', String(active===c.key)); node.setAttribute('data-cat', c.key);
+      var ico=el('div','ico'); ico.appendChild(icon(c.icon)); node.appendChild(ico);
+      node.appendChild(el('h3','',lang==='ar'?c.ar:c.en));
+      var sub=el('span','en',lang==='ar'?c.en:c.ar); sub.setAttribute('lang', lang==='ar'?'en':'ar'); sub.style.fontFamily = lang==='ar' ? "'Inter',sans-serif" : "'Cairo',sans-serif"; node.appendChild(sub);
+      node.appendChild(el('p','',lang==='ar'?c.dAr:c.dEn));
+      var go=el('span','go'); go.appendChild(el('span','',t('cat_go'))); go.appendChild(icon('i-arrow')); node.appendChild(go);
+      grid.appendChild(node);
+    });
+  }
+  /* المسار المختار حالياً كما يعرضه قسم المسارات (رقاقة aria-pressed=true) */
+  function activeTrack(){
+    var chip=document.querySelector('#mersahTrackChips .pg-chip[aria-pressed="true"]');
+    var k=chip && chip.getAttribute('data-track');
+    return (k && k!=='all') ? k : '';
+  }
+  function syncCats(){
+    var active=activeTrack();
+    document.querySelectorAll('#catsGrid button[data-cat]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-cat')===active));
+    });
+  }
+  var chipsBox=document.getElementById('mersahTrackChips');
+  if(chipsBox){
+    new MutationObserver(syncCats).observe(chipsBox, { childList:true, subtree:true, attributes:true, attributeFilter:['aria-pressed'] });
+  }
+
+  /* =====================================================
+     5) نافذة تفاصيل البرنامج
+     يستقبل الحدث mersah:program-select الذي يطلقه قسم المسارات عند النقر على بطاقة.
+     التفاصيل الكاملة للبرامج غير متوفرة بعد، لذلك تعرض النافذة المعلومات المؤكدة فقط.
+     ===================================================== */
+  var DETAILS = {"1":{"track":"مسار الإدارة وريادة الأعمال","feat":"مؤهل لمسرعة أعمال مرساة","short":"تأهيل قادة الأعمال لبناء وإدارة مشاريع استثمارية ناشئة ومستدامة","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"تزويد المشاركين بالمعارف الإدارية والتنظيمية الحديثة، وتمكينهم من أدوات التخطيط الاستراتيجي، إدارة العمليات، وهندسة نماذج الأعمال المبتكرة للتعامل مع تحديات وفرص السوق بثبات","topics":["مبادئ الإدارة الحديثة والتخطيط الاستراتيجي للمؤسسات","إدارة الموارد البشرية والقيادة وفرق العمل الرشيقة","الإدارة المالية وإعداد الموازنات الاستثمارية وقوائم التدفق","تطوير الأفكار الريادية والتحقق من ملاءمة السوق (Market Fit)","استراتيجيات التسويق الحديث وبناء قنوات المبيعات","دراسات الجدوى الاقتصادية وإعداد خطط العمل التنفيذية"],"aud":["مؤسسو الشركات الناشئة وأصحاب المنشآت الصغيرة","رواد الأعمال وأصحاب الأفكار والمبادرات الطموحة","المهنيون الساعون للانتقال من الوظيفة إلى العمل الحر والاستثماري","المديرون التنفيذيون والمشرفون الراغبون في تطوير كفاءاتهم"],"inc":"يركز هذا المسار على تمكين الخريج من صياغة خطة عمل متكاملة وملف استثماري (Pitch Deck) جاهز للعرض على لجان التمويل، مع منحه أولوية الاحتضان في مسرعة أعمال مرساة وتوفير مساحات العمل والدعم القانوني والتشغيلي."},"2":{"track":"مسار الصحة والرعاية الطبية","feat":"مؤهل لمسرعة أعمال مرساة","short":"تطوير الكفاءات في تقديم خدمات رعاية صحية آمنة ومتمحورة حول المريض","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"تأهيل المشاركين بأساسيات النظم الصحية، وبروتوكولات التعامل المهني مع المرضى والمراجعين، وتطبيق أعلى معايير الجودة والسلامة ومكافحة العدوى في المنشآت الطبية المختلفة","topics":["أساسيات منظومة الرعاية الصحية ومفاهيمها المعاصرة","مهارات التواصل الإنساني الفعال وتجربة المريض والمراجع","أخلاقيات المهن الطبية والسرية وحماية البيانات الصحية","إدارة حالات الطوارئ الطبية ومبادئ السلامة المهنية","بروتوكولات سلامة المرضى ومكافحة العدوى والوقاية الميدانية","إدارة الجودة الشاملة والاعتماد في المؤسسات الصحية"],"aud":["الراغبون في الانضمام للكوادر الإدارية بالمراكز الطبية","العاملون في الخدمات الصحية المساندة والتمريضية","المهتمون بتطوير مبادرات وخدمات صحية مجتمعية","مسؤولوا تجربة المراجعين وجودة الخدمات الصحية"],"inc":"يمكن المتدربين من استكشاف فرص ريادية واعدة مثل تأسيس شركات الرعاية الصحية المنزلية، خدمات النقل الطبي المتخصص، أو تطبيقات الرعاية الرقمية، مع توفير استشارات التراخيص والاعتماد الصحي داخل حاضنة مرساة."},"3":{"track":"مسار السياحة والطيران","feat":"مؤهل لمسرعة أعمال مرساة","short":"إدارة العمليات الأرضية وخدمات السفر والسياحة وفق المعايير الدولية","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"إكساب المشاركين المعرفة الشاملة بإدارة الخدمات الأرضية للمسافرين بالمطارات، وتشغيل وإدارة وكالات السفر والسياحة، والتعامل مع أنظمة الحجز العالمية وتصميم الباقات السياحية المتكاملة","topics":["أساسيات إدارة المطارات والخدمات الأرضية وصالات المسافرين","أنظمة الحجز الآلي العالمية وإصدار التذاكر المعتمدة","إدارة المكاتب السياحية وتنظيم الرحلات والجولات الدولية","التسويق السياحي الرقمي وتصميم التجارب السياحية الفريدة","إجراءات السفر والجوازات وتشريعات الطيران المدني","خدمة العملاء والبروتوكول وإدارة علاقات المسافرين"],"aud":["موظفو وكالات السفر والسياحة ومنظمو الرحلات","الراغبون في العمل بشركات الطيران والمطارات والخدمات الأرضية","رواد الأعمال الراغبون في تأسيس مكاتب ومنصات سياحية متخصصة","العاملون في مراكز خدمة العملاء والضيافة السياحية"],"inc":"يدعم رواد الأعمال في إطلاق وكالات سياحة وسفر رقمية متخصصة في سياحة المغامرات، السياحة البيئية أو العلاجية، وتطوير حلول حجز ذكية تلبي متطلبات المسافرين المعاصرين."},"4":{"track":"مسار الصحة والإدارة","feat":"مؤهل لمسرعة أعمال مرساة","short":"إتقان الإدارة التشغيلية الصحية ونظم أرشفة السجلات الطبية الرقمية","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"تنمية المهارات القيادية والإدارية في تشغيل المستشفيات والمراكز التخصصية، وضبط تدفق المراجعين، وإدارة السجلات الطبية السحابية وحفظ سريتها لرفع كفاءة الرعاية الطبية وخفض الهدر","topics":["مبادئ إدارة المستشفيات والمنشآت الصحية والتنظيم الإداري","أنظمة السجلات الطبية الورقية والإلكترونية والتصنيف الطبي","سرية المعلومات الطبية وحماية البيانات وفق المعايير الدولية","التحول الرقمي وتطبيق أنظمة المعلومات الصحية المتكاملة (HIS)","إدارة المواعيد والاستقبال وانسيابية حركة المرضى","معايير الجودة الصحية والاعتمادات المؤسسية (JCI)"],"aud":["موظفو السجلات الطبية، الاستقبال، والتأمين الصحي","مديرو ومسؤولو الأقسام الإدارية بالمستشفيات والمراكز","المستثمرون في المشاريع والمجمعات الطبية التخصصية","الكوادر الإدارية الراغبة في التخصص في قطاع الرعاية الصحية"],"inc":"يحتضن مشاريع تأسيس شركات الأرشفة الرقمية والطبية، وتطوير منصات حجز المواعيد وإدارة العيادات السحابية، وتقديم خدمات التدقيق الإداري ومراجعة ملفات التأمين للمستشفيات."},"5":{"track":"مسار الصحة واللياقة","feat":"مؤهل لمسرعة أعمال مرساة","short":"تأهيل وتطوير برامج الاستشفاء البدني والوقاية من الإصابات الرياضية","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"تمكين المتدربين من مبادئ التأهيل الحركي والبدني بعد الإصابات، وتصميم برامج استعادة اللياقة والتوازن، وفهم الميكانيكا الحيوية مع الالتزام التام بإجراءات السلامة والتنسيق مع الأطباء","topics":["مبادئ التأهيل الحركي ووظائف الجهاز العضلي والمفصلي","الإصابات الرياضية الشائعة وطرق الوقاية منها","أساسيات القوة والتحمل واللياقة البدنية الوظيفية","معايير السلامة المهنية وتحديد الحالات التي تستدعي الإحالة الطبية","برامج التمارين الحركية واستعادة المرونة والتوازن","بروتوكولات الإحماء والتهدئة والاستشفاء الرياضي المتقدم"],"aud":["خريجو كليات الرياضة والتربية البدنية والعلوم الصحية","المدربون ومختصو اللياقة البدنية بالأندية والمراكز الصحية","المهتمون بافتتاح أندية استشفاء ومراكز لياقة بدنية متخصصة","أخصائيو التأهيل الراغبون في تعزيز معرفتهم العملية والوقائية"],"inc":"يوفر بيئة داعمة لإطلاق مشاريع مراكز التأهيل والاستشفاء الرياضي، وتطبيقات التدريب البدني المخصص، وخدمات الاستشارات الحركية للفرق الرياضية والمؤسسات."},"6":{"track":"مسار الصحة والتغذية","feat":"مؤهل لمسرعة أعمال مرساة","short":"تخطيط الأنظمة الغذائية العلاجية وتعزيز الوعي الصحي المجتمعي","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"تزويد المتدربين بأسس علم التغذية والحميات العلاجية، وتنمية قدرتهم على تقييم الاحتياجات الغذائية وتصميم وجبات متوازنة تراعي الحالات المرضية وأنماط الحياة الصحية بموثوقية عالية","topics":["أساسيات علوم الغذاء والتغذية الإكلينيكية والتمثيل الغذائي","العناصر الغذائية الكبرى والدقيقة ووظائفها الفسيولوجية","تخطيط الأنظمة الغذائية والحميات لإدارة الوزن والأمراض المزمنة","أخلاقيات الممارسة المهنية ومعايير الجودة والسلامة الغذائية","تقييم الحالة التغذوية وحساب الاحتياجات الفردية بدقة","التغذية العلاجية لمختلف الفئات العمرية والرياضيين"],"aud":["العاملون في أقسام التغذية بالمستشفيات والمراكز التخصصية","خريجو تخصصات التغذية، العلوم الطبية، والصيدلة","أصحاب المبادرات والمشاريع الغذائية والصحية الناشئة","المهتمون بنمط الحياة الصحي وتأسيس مطابخ الأكل الصحي"],"inc":"يساعد رواد الأعمال على إطلاق مشاريع المطابخ السحابية الصحية، واشتراكات الوجبات الحمائية المصممة خصيصاً للمرضى والرياضيين، وتطبيقات الاستشارات الغذائية التفاعلية."},"7":{"track":"مسار التكنولوجيا والأمن الرقمي","feat":"مؤهل لمسرعة أعمال مرساة","short":"حماية البنى التحتية والأنظمة الرقمية من التهديدات السيبرانية المتقدمة","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"بناء مهارات احترافية في الدفاع عن الشبكات، حماية البيانات والخصوصية الرقمية، واكتشاف الهجمات الإلكترونية والاستجابة للحوادث الأمنية وفق أفضل المعايير والممارسات العالمية","topics":["أساسيات الأمن السيبراني وعمارة الشبكات والأنظمة التشغيلية","أمن البيانات والتشفير المتقدم وإدارة صلاحيات الوصول","أمن الأجهزة والتطبيقات والممارسات الأمنية السحابية","أخلاقيات الأمن السيبراني والتشريعات ومكافحة الجرائم الرقمية","رصد التهديدات السيبرانية واختبار الاختراق الأخلاقي الأساسي","الاستجابة للحوادث الأمنية وخطط التعافي واستعادة البيانات"],"aud":["مسؤولو الشبكات والأنظمة في الشركات والجهات الحكومية","طلبة وخريجو كليات تكنولوجيا المعلومات والاتصالات والحاسوب","رواد الأعمال الساعون لحماية أصول شركاتهم الرقمية من التهديدات","الراغبون في الانتقال إلى تخصصات الأمن والدفاع الرقمي"],"inc":"يحتضن تأسيس شركات ناشئة متخصصة في خدمات التدقيق السيبراني للمؤسسات الصغيرة والمتوسطة، وتطوير حلول حماية الخصوصية وبرامج التوعية الرقمية التفاعلية."},"8":{"track":"مسار التكنولوجيا والذكاء الاصطناعي","feat":"مؤهل لمسرعة أعمال مرساة","short":"تطوير الحلول الذكية وأتمتة المهام الروبوتية لمستقبل الأعمال","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"تعريف المتدربين بمفاهيم الذكاء الاصطناعي التوليدي، تعلم الآلة، هندسة الأنظمة الروبوتية، وتطبيقات الأتمتة العملية لتحسين الإنتاجية وابتكار حلول تقنية تواكب متطلبات السوق","topics":["مفاهيم الذكاء الاصطناعي وتطبيقاته الحديثة وتعلم الآلة","أدوات الذكاء الاصطناعي التوليدي وأتمتة العمليات للمؤسسات","البرمجة التأسيسية للأنظمة الذكية والمستشعرات المدمجة","أخلاقيات وحوكمة تقنيات الذكاء الاصطناعي والاستخدام المسؤول","مبادئ الروبوتكس ومكوناتها العتادية وآليات التحكم المتقدمة","تطبيقات الذكاء الاصطناعي في قطاعات الصناعة والصحة والخدمات"],"aud":["المعلمون والمدربون في مجالات STEM والروبوتات التعليمية","المهندسون والمبرمجون وخريجو التخصصات العلمية والتقنية","رواد الأعمال الطامحون لتأسيس شركات تقنية ناشئة تعتمد على AI","أصحاب المشاريع الساعون لأتمتة أعمالهم بالتقنيات الذكية"],"inc":"توفير الدعم التقني والتمويلي لاحتضان منتجات برمجية ذكية (AI Apps)، وحلول أتمتة العمليات والمحادثة الذكية، وابتكارات الروبوتات التعليمية والخدمية داخل مرساة."},"9":{"track":"مسار الهندسة وبيئات العمل","feat":"مؤهل لمسرعة أعمال مرساة","short":"تصميم بيئات عمل صحية توافقية لرفع الإنتاجية والرفاه الوظيفي","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"إكساب المتدربين مهارات تحليل وتصميم بيئات العمل والأدوات والمحطات لتلائم القدرات البدنية والنفسية للإنسان، وتقليل الإجهاد والإصابات المهنية وتعزيز الكفاءة التشغيلية","topics":["أساسيات الهندسة البشرية وعلاقتها بالسلوك والأداء الوظيفي","تصميم محطات العمل والمكاتب والأدوات المتوافقة مع الإنسان","تقييم المخاطر الفيزيائية والإجهاد في البيئات المكتبية والصناعية","تحسين جودة بيئة العمل وتأثيرها على الرضا والإنتاجية","وضعيات العمل السليمة والحد من الاضطرابات العضلية الهيكلية","تطبيقات الإرجونوميكس في الشركات والمؤسسات الخدمية"],"aud":["مسؤولوا الموارد البشرية والمهتمون بجودة بيئة العمل ورفاه الموظفين","خريجو الهندسة، السلامة والصحة المهنية، وإدارة المرافق","أصحاب المنشآت الراغبون في رفع الإنتاجية وتقليل الإجازات المرضية","المشرفون ومديرو العمليات والخطوط الإنتاجية بالمصانع"],"inc":"دعم إطلاق مكاتب استشارات تدقيق وتقييم الهندسة البشرية للمؤسسات، وتطوير منتجات وحلول أثاث مكتبي ذكي وتطبيقات متابعة الحركة الوظيفية."},"10":{"track":"مسار الإدارة والاستدامة","feat":"مؤهل لمسرعة أعمال مرساة","short":"مواءمة استراتيجيات الأعمال مع معايير الاستدامة والحوكمة والمسؤولية","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"تمكين القيادات الإدارية من دمج مبادئ التنمية المستدامة والحوكمة المؤسسية والمسؤولية البيئية والمجتمعية (ESG) في صلب التخطيط الاستراتيجي لضمان استمرارية الأعمال وثقة المستثمرين","topics":["أساسيات الإدارة الحديثة وأهداف التنمية المستدامة العالمية (SDGs)","التخطيط الاستراتيجي المستدام ونماذج الأعمال الدائرية","الحوكمة المؤسسية وإدارة المخاطر واتخاذ القرارات الأخلاقية","الابتكار في نماذج الأعمال لتعزيز كفاءة المنشآت واستدامتها","الإدارة المستدامة للموارد والمسؤولية البيئية والمجتمعية للشركات","مؤشرات الأداء البيئي والاجتماعي وإعداد تقارير الاستدامة (ESG)"],"aud":["مسؤولوا التخطيط والاستدامة والمسؤولية المجتمعية بالشركات","خريجو تخصصات الإدارة والأعمال والتنمية الدولية","رواد الأعمال الراغبون في تأسيس مشاريع خضراء ذات أثر مستدام","مديرو المشاريع والهيئات التنموية والمنظمات غير الحكومية"],"inc":"احتضان شركات استشارات الاستدامة وتقارير البصمة الكربونية، والمشاريع الريادية الصديقة للبيئة، وربطها بالمستثمرين المهتمين بالاستثمار المؤثر (Impact Investing)."},"11":{"track":"مسار التنمية المجتمعية","feat":"مؤهل لمسرعة أعمال مرساة","short":"تصميم المبادرات التنموية وإدارتها لتحقيق أثر مجتمعي شامل ومستدام","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"إعداد كفاءات قادرة على تحليل المشكلات والاحتياجات المجتمعية، وتصميم مبادرات وبرامج تنموية نوعية، وبناء الشراكات مع المؤسسات المانحة لقياس وتوسيع الأثر الإيجابي في المجتمع","topics":["مفاهيم التنمية الاجتماعية وتحليل احتياجات المجتمعات المحلية","منهجيات التخطيط للمبادرات والمشاريع الاجتماعية وإدارتها","برامج تمكين الشباب والمرأة والفئات الأكثر احتياجاً","المتابعة والتقييم وقياس العائد الاجتماعي على الاستثمار (SROI)","المشاركة المجتمعية الفعالة، بناء الشراكات، واستقطاب التطوع","إدارة الموارد وتعبئة الدعم المالي واللوجستي للمشاريع التنموية"],"aud":["العاملون في الجمعيات الخيرية والمنظمات الأهلية والتنموية","خريجو العلوم الاجتماعية، الإدارة، والتنمية البشرية","رواد الأعمال الاجتماعيون الساعون لبناء مشاريع ربحية ذات رسالة مجتمعية","منسقو المبادرات الشبابية ومسؤولو المسؤولية الاجتماعية بالشركات"],"inc":"احتضان المشاريع والمؤسسات الاجتماعية المبتكرة (Social Enterprises) التي تعالج تحديات البطالة والتعليم والصحة بنماذج عمل مستدامة وقابلة للتوسع."},"12":{"track":"مسار البيئة والطاقة","feat":"مؤهل لمسرعة أعمال مرساة","short":"حلول الطاقة النظيفة، كفاءة الاستهلاك، والجدوى الاستثمارية البديلة","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"تزويد المتدربين بالمعارف الفنية والاقتصادية في تكنولوجيا الطاقة الشمسية وطاقة الرياح، وأساليب التدقيق الطاقي وترشيد الاستهلاك، وتصميم مشاريع الطاقة المتجددة للمنشآت والمنازل","topics":["أساسيات الطاقة المتجددة والتحول الطاقي ومفاهيم الاستدامة","تكنولوجيا الأنظمة الكهروضوئية وتطبيقات طاقة الرياح","تدقيق كفاءة الطاقة وترشيد الاستهلاك في المنشآت والمباني","التشريعات والحوافز الاستثمارية وتطوير عقود مشاريع الطاقة","منظومات تخزين الطاقة، البطاريات الحديثة، وكفاءة الشبكات","تقييم الأثر البيئي ودراسات الجدوى الاقتصادية لمشاريع الطاقة"],"aud":["العاملون في قطاعات الطاقة، إدارة المرافق، والصناعة","المهندسون والفنيون في التخصصات الكهربائية والميكانيكية والبيئية","رواد الأعمال الراغبون في تأسيس شركات خدمات الطاقة المتجددة","المهتمون بحلول الطاقة النظيفة والاستثمار الأخضر"],"inc":"يساعد رواد الأعمال في إطلاق شركات توريد وتركيب وصيانة أنظمة الطاقة الشمسية، وتطوير حلول إدارة الطاقة الذكية للمزارع والمصانع والمنازل."},"13":{"track":"مسار التصميم وبيئات العمل","feat":"مؤهل لمسرعة أعمال مرساة","short":"تحويل المساحات المكتبية إلى بيئات تفاعلية تعزز الابتكار والشغف","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"تمكين المصممين والمهندسين من مبادئ تصميم وتخطيط المساحات المهنية والمكتبية ومساحات العمل المشتركة، مع مراعاة الإضاءة، الحركة، الهوية المؤسسية، واستخدام التقنيات الذكية","topics":["فلسفة ومعايير تصميم بيئات العمل المعاصرة والمرنة","سيكولوجية المساحات وتأثير الألوان والتهوية والإضاءة على الإنتاجية","دمج التكنولوجيا الذكية والحلول الصوتية في البيئات المكتبية","المواد المستدامة والمعايير البيئية في التشطيبات الداخلية","تخطيط المساحات المكتبية والتدفق الحركي والوظيفي","تصميم مساحات العمل المشتركة (Co-working) والحاضنات ومختبرات الابتكار"],"aud":["مديرو المرافق والتجهيزات في الشركات والمؤسسات الكبرى","مهندسو العمارة والتصميم الداخلي والديكور","المستثمرون في تطوير وتجهيز العقارات التجارية والمكتبية","مؤسسو ومشغلو مساحات العمل المشتركة وحاضنات الأعمال"],"inc":"احتضان استوديوهات التصميم المتخصصة في تأثيث وتطوير مقرات الشركات الناشئة، وابتكار خطوط أثاث مرنة تواكب نمو فرق العمل السريعة."},"14":{"track":"مسار الخدمات وسلاسل الإمداد","feat":"مؤهل لمسرعة أعمال مرساة","short":"إدارة سلاسل التوريد، التخزين الذكي، وعمليات الشحن والتوزيع المعاصرة","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"تأهيل متخصصين في إدارة وتخطيط العمليات اللوجستية، وحركة الشحن والبضائع، وإدارة المستودعات الرقمية، وضبط التكاليف لضمان كفاءة التوريد وسرعة وصول المنتجات لأسواقها","topics":["أساسيات الخدمات اللوجستية وإدارة سلاسل الإمداد العالمية","إدارة المخزون والمستودعات الرقمية وعمليات التخزين الحديثة","المشتريات والتوريد الاستراتيجي وإدارة العلاقات مع الموردين","إدارة التكاليف والمخاطر واستخدام الأنظمة الرقمية (ERP / WMS)","إدارة النقل والشحن والتوزيع متعدد الوسائط واللوجستيات السريعة","الوثائق التجارية، الإجراءات الجمركية، والتخليص الآمن"],"aud":["العاملون في قطاعات الشحن والمستودعات والموانئ والمشتريات","خريجو كليات الإدارة والأعمال والتجارة واللوجستيات","أصحاب المتاجر الإلكترونية الراغبون في تطوير عمليات التخزين والشحن","مسؤولوا الإمداد والتوريد في الشركات التجارية والصناعية"],"inc":"احتضان منصات وحلول الميل الأخير (Last-Mile)، وشركات وسيطة لإدارة التوصيل والمستودعات المشتركة لرواد التجارة الإلكترونية داخل مرساة."},"15":{"track":"مسار القانون والإدارة","feat":"مؤهل لمسرعة أعمال مرساة","short":"إسناد الأعمال القانونية، صياغة الوثائق، وإدارة السجلات القضائية","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"إكساب المتدربين المهارات المعرفية والعملية اللازمة لمعاونة المحامين والإدارات القانونية، وإعداد العقود والمراسلات الرسمية، ومتابعة المعاملات القضائية والإجرائية بكفاءة وموثوقية","topics":["مدخل إلى القانون وفروعه وأصول التشريعات المعمول بها","صياغة العقود والاتفاقيات النموذجية وتنظيم الملفات القانونية","منهجيات البحث القانوني وجمع وتوثيق السوابق والمراجع","أخلاقيات المهنة، السرية التامة، وحماية الوثائق القانونية الحساسة","الإجراءات والمعاملات لدى المحاكم والدوائر الحكومية والجهات الرسمية","إدارة الأعمال الإدارية والمكتبية لمكاتب المحاماة والشركات"],"aud":["العاملون في مكاتب المحاماة والاستشارات القانونية والتحكيم","خريجو كليات الحقوق والشريعة والقانون والإدارة","المهتمون باكتساب ثقافة وإجراءات العمل القانوني المنظم","موظفو الإدارات القانونية وأقسام الامتثال والسكرتاريا بالشركات"],"inc":"يفتح الباب لإطلاق مشاريع ومكاتب خدمات الدعم الإداري القانوني والأرشفة السحابية، وابتكار منصات التوثيق وإدارة العقود الرقمية (LegalTech) للشركات الناشئة."},"16":{"track":"مسار الصحة والإدارة","feat":"مؤهل لمسرعة أعمال مرساة","short":"التميز التشغيلي والتسويقي والخدمي لمراكز وعيادات طب الأسنان","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"تزويد المشاركين بالمهارات الإدارية لتنظيم العمل اليومي بمجمعات الأسنان، وإدارة المواعيد وتجربة المرضى، والتحكم في سلاسل توريد ومخزون المواد الطبية، ورفع جودة الخدمات","topics":["أساسيات إدارة وتشغيل عيادات ومراكز طب الأسنان المتخصصة","استقبال المراجعين، جدولة المواعيد، والتواصل الإنساني الراقي","إدارة مستلزمات طب الأسنان ومراقبة المخزون والتفاوض مع الموردين","السلامة ومكافحة العدوى والاشتراطات التنظيمية والمهام الإدارية","تنظيم وأرشفة الملفات الطبية وحفظ خصوصية بيانات المرضى","خدمة المرضى، إدارة الشكاوى، وقياس مؤشرات الجودة والرضا"],"aud":["العاملون في الاستقبال والتنسيق الإداري بمراكز وعيادات الأسنان","أطباء الأسنان حديثو التخرج والراغبون في إدارة عياداتهم بكفاءة","المستثمرون في تأسيس مجمعات العيادات التخصصية للأسنان","خريجو الإدارة والسكرتاريا الراغبون في التخصص بالقطاع الطبي"],"inc":"احتضان نماذج العيادات المشتركة، وتطوير منصات حجز المواعيد والاستشارات الفموية عن بُعد، وتأسيس شركات تزويد وتوريد المواد والمستهلكات السنية."},"17":{"track":"مسار التصميم وإمكانية الوصول","feat":"مؤهل لمسرعة أعمال مرساة","short":"تصميم المنتجات والمساحات الدامجة لجميع فئات المجتمع دون عوائق","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"ترسيخ مبادئ التصميم الدامج والشامل في البيئات العمرانية والمحتوى الرقمي والمنتجات، لتمكين كافة أفراد المجتمع بما فيهم كبار السن وذوو الإعاقة من الوصول والاستخدام باستقلالية تامة","topics":["مفاهيم ومبادئ التصميم الشامل السبعة وتطبيقاتها المعاصرة","سهولة الوصول وتصميم المساحات والمباني المهيأة للجميع (Accessibility)","إمكانية الوصول الرقمي وتصميم المواقع والتطبيقات الدامجة","تقييم سهولة الاستخدام وتطوير الحلول والبدائل التصميمية الذكية","تصميم المنتجات والأدوات التكيفية المتمحورة حول الإنسان","معايير واحتياجات ذوي الإعاقة وكبار السن في الفضاءات العامة"],"aud":["المصممون الداخليون ومطورو المنتجات والواجهات الرقمية (UI/UX)","خريجو تخصصات التصميم، الهندسة المعمارية، وتقنية المعلومات","رواد الأعمال الراغبون في تطوير منتجات وخدمات دامجة وريادية","المهتمون بحقوق ذوي الإعاقة والتهيئة العمرانية والدمج المجتمعي"],"inc":"احتضان وكالات تقييم واعتماد إمكانية الوصول للمباني والمنصات، وتطوير تقنيات ومنتجات مساندة تساعد فئات المجتمع على الاندماج والإنتاجية."},"18":{"track":"مسار الإعلام والتكنولوجيا الرقمية","feat":"مؤهل لمسرعة أعمال مرساة","short":"احتراف السرد القصصي، الإنتاج المرئي والمسموع، وتصدر المنصات الرقمية","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"صقل مهارات المشاركين في إعداد وإنتاج المحتوى الإبداعي الهادف عبر المنصات الرقمية، والكتابة الإعلانية، وتوظيف أدوات الذكاء الاصطناعي لتعزيز الحضور الرقمي وتحقيق التأثير التجاري","topics":["أساسيات صناعة المحتوى الرقمي وفهم الجماهير والمنصات","الكتابة الإبداعية وصياغة السيناريو ونصوص الإعلانات (Copywriting)","إدارة منصات التواصل الاجتماعي وتخطيط جداول النشر والتفاعل","توظيف أدوات الذكاء الاصطناعي في الإنتاج وأخلاقيات الملكية الفكرية","أسس الإنتاج المرئي والمسموع والتصوير والمونتاج الاحترافي","استراتيجيات الوصول الفيروسي وتحليل الأداء والبيانات الرقمية"],"aud":["طلبة وخريجو كليات الإعلام والصحافة والاتصال الجماهيري","صناع المحتوى والمؤثرون ومحبو الإنتاج الإعلامي الرقمي","رواد الأعمال وأصحاب المبادرات الباحثون عن توسيع انتشار علامتهم","مسؤولوا التسويق والعلاقات العامة وإدارة الحسابات بالمؤسسات"],"inc":"دعم وتأسيس وكالات الإنتاج الإبداعي، استوديوهات البودكاست المتخصصة، وحسابات المنصات التخصصية المستدامة، مع توفير استوديوهات مرساة للتصوير والإنتاج."},"19":{"track":"مسار السياحة والضيافة","feat":"مؤهل لمسرعة أعمال مرساة","short":"القيادة التشغيلية للمنشآت الفندقية وتعظيم تجربة النزلاء والإيرادات","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"إعداد كفاءات قيادية مؤهلة لإدارة المنشآت الفندقية والمنتجعات والضيافة التراثية، وضبط الجودة في المكاتب الأمامية وخدمات الغرف والأغذية، وتحقيق أعلى مستويات رضا الزوار","topics":["أساسيات إدارة الفنادق والمنتجعات السياحية وصناعة الضيافة","إدارة المكاتب الأمامية والحجوزات الفندقية وتجربة النزلاء","إدارة الموارد البشرية والمخزون والتكاليف بالمنشآت السياحية","التسويق الفندقي الرقمي وإدارة الإيرادات وقنوات التوزيع العالمية","الإشراف على التدبير الفندقي (Housekeeping) والمرافق التشغيلية","إدارة الجودة والتعامل الاحترافي مع الشكاوى وتقييمات المنصات"],"aud":["العاملون في الفنادق والمنتجعات والمطاعم السياحية الراغبون في الترقية","خريجو كليات السياحة والفندقة وإدارة الأعمال","المستثمرون ورواد الأعمال في قطاع الشقق الفندقية وبيوت الضيافة","مشرفو المكاتب الأمامية والخدمات الفندقية والضيافة"],"inc":"احتضان مشاريع بيوت الضيافة التراثية والريفية، وتطوير منصات وتطبيقات إدارة الشقق المفروشة والأنشطة السياحية المحلية بالشراكة مع حاضنة مرساة."},"20":{"track":"مسار التسويق والأعمال","feat":"مؤهل لمسرعة أعمال مرساة","short":"تخطيط وإدارة الحملات التسويقية المتكاملة وتحقيق العائد على الاستثمار","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"تمكين المتدربين من تخطيط وتنفيذ الحملات الإعلانية والتسويقية الرقمية الموجهة، وتحليل البيانات وسلوك المستهلك، واستخدام أدوات الذكاء الاصطناعي لتحقيق مستهدفات النمو للمشاريع","topics":["أساسيات التسويق المتكامل وبناء الاستراتيجيات والخطط السنوية","إدارة الحملات الإعلانية الممولة عبر منصات التواصل الاجتماعي","تحليل البيانات التسويقية وقياس العائد على الإنفاق الإعلاني (ROAS)","استراتيجيات التسعير وبناء العلامات التجارية واختراق الأسواق","تحسين محركات البحث (SEO) والتسويق بالمحتوى والبريد الإلكتروني","أدوات الذكاء الاصطناعي وأتمتة العمليات التسويقية للمؤسسات"],"aud":["العاملون في قطاعات المبيعات والتسويق الرقمي وإدارة الحملات","طلبة وخريجو التسويق والإدارة والإعلام والاتصال","المستقلون (Freelancers) الساعون لتقديم خدمات تسويقية احترافية","أصحاب المتاجر والشركات الناشئة الراغبون في مضاعفة مبيعاتهم"],"inc":"يؤهل المتدربين لتأسيس وكالات تسويق رقمي متخصصة، وربطهم مباشرة بالشركات والمشاريع المحتضنة في مرساة لتولي خططها الترويجية وتنميتها."},"21":{"track":"مسار صيانة المركبات والتقنيات","feat":"مؤهل لمسرعة أعمال مرساة","short":"تكنولوجيا بطاريات الجهد العالي، المحركات الكهربائية، وفحص الأنظمة الذكية","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"إعداد فنيين ومهندسين متخصصين في صيانة وتشخيص أعطال المركبات الهجينة والكهربائية (EV)، والتعامل الآمن مع منظومات الجهد العالي وفق الاشتراطات والمعايير الدولية المعتمدة","topics":["أساسيات المركبات الهجينة والكهربائية وأنظمة الدفع المزدوجة","الأنظمة الكهربائية والإلكترونية وأجهزة الفحص والتشخيص الحاسوبي","المحركات الكهربائية والانفرتر وأنظمة استعادة الطاقة","إجراءات السلامة المهنية ومعدات الحماية الشخصية للجهد المرتفع","بطاريات الجهد العالي، منظومات الشحن، وإدارة الطاقة والحرارة","تشخيص الأعطال المعقدة والصيانة الوقائية وإجراءات الأمان والسلامة"],"aud":["فنيو ومهندسو صيانة المركبات الراغبون في مواكبة تحول المركبات الكهربائية","خريجو تخصصات ميكانيك وكهرباء وإلكترونيات السيارات","المستثمرون في مراكز الصيانة ومحطات شحن المركبات الكهربائية","أصحاب ورش ومراكز صيانة السيارات الساعون لتحديث خدماتهم"],"inc":"توفير الدعم لافتتاح مراكز فحص وصيانة ذكية للمركبات الكهربائية والهايبرد، ومشاريع تزويد وتركيب محطات الشحن المنزلية والتجارية السريعة."},"22":{"track":"مسار الإدارة والمالية","feat":"مؤهل لمسرعة أعمال مرساة","short":"القيد المحاسبي، القوائم المالية، الموازنات، والتحليل المالي لاتخاذ القرار","mode":"مكثف / تطبيقي وعملي","type":"دبلوم مهني تطبيقي","goal":"بناء الكفاءة المحاسبية والمالية للمتدربين، وإتقان إعداد القيود والسجلات والقوائم الختامية، وإعداد الموازنات التقديرية وضبط التدفقات النقدية لدعم استقرار المشاريع ونموها","topics":["أساسيات المحاسبة المالية والمبادئ والمعايير المحاسبية الدولية","تسجيل العمليات المالية وإعداد القيود والدفاتر والسجلات","إعداد الموازنات التقديرية والتخطيط المالي ومراقبة التكاليف","استخدام البرمجيات المحاسبية السحابية والحلول الرقمية الحديثة","إعداد القوائم المالية وقائمة الدخل والمركز المالي والتدفق النقدي","إدارة حسابات المدينين والدائنين والتسويات البنكية الدورية"],"aud":["العاملون في الأقسام المالية والمحاسبية والمشتريات والمبيعات","خريجو تخصصات المحاسبة، المالية، والاقتصاد وإدارة الأعمال","الساعون لاكتساب مهارات تؤهلهم لوظائف مسك الدفاتر والمحاسبة الميدانية","أصحاب المشاريع الصغيرة والمتوسطة الراغبون في فهم وإدارة أموالهم"],"inc":"احتضان مكاتب وشركات مسك الدفاتر والتدقيق المالي السحابي للشركات الناشئة، وتطوير حلول الفوترة وإدارة الضرائب المتوافقة مع متطلبات المنشآت الصغيرة."}};
+
+  function checkIcon(){
+    var s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('aria-hidden','true');
+    var c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('cx','12'); c.setAttribute('cy','12'); c.setAttribute('r','10'); c.setAttribute('fill','currentColor'); c.setAttribute('opacity','.16'); s.appendChild(c);
+    var p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d','M7.5 12.5l3 3 6-6.5'); p.setAttribute('fill','none'); p.setAttribute('stroke','currentColor'); p.setAttribute('stroke-width','2.2'); p.setAttribute('stroke-linecap','round'); p.setAttribute('stroke-linejoin','round'); s.appendChild(p);
+    return s;
+  }
+  /* محتوى التفاصيل عربي كما زوّدنا به صاحب المشروع، لذلك يُعلَّم بـ lang/dir عربيين حتى في الواجهة الإنجليزية */
+  function arEl(tag,cls,text){ var n=el(tag,cls,text); n.setAttribute('lang','ar'); n.setAttribute('dir','rtl'); return n; }
+
+  function openDialog(d){
+    var p=d.program, tr=d.track, x=DETAILS[p.num];
+    lastTrigger=d.trigger||null;
+    document.getElementById('dlgNum').textContent='#'+p.num;
+    document.getElementById('dlgTitle').textContent = lang==='ar' ? p.ar : p.en;
+    var subEl=document.getElementById('dlgSub');
+    var sub = lang==='ar' ? p.en : p.ar; subEl.textContent=sub; subEl.setAttribute('lang', lang==='ar'?'en':'ar'); subEl.hidden=!sub;
+    var badge=document.getElementById('dlgBadge'); badge.hidden=!x;
+    if(x){ badge.textContent=x.feat; badge.setAttribute('lang','ar'); }
+    var body=document.getElementById('dlgBody'); body.textContent='';
+    if(x){
+      if(lang==='en') body.appendChild(el('p','pg-arnote',t('k_arnote')));
+      body.appendChild(arEl('p','pg-dlead',x.short));
+      var facts=el('div','pg-facts');
+      [['k_track',x.track],['k_mode',x.mode],['k_type',x.type]].forEach(function(f){
+        var c=el('div','pg-fact'); c.appendChild(el('span','',t(f[0]))); c.appendChild(arEl('b','',f[1])); facts.appendChild(c);
+      });
+      body.appendChild(facts);
+      var s1=el('section','pg-sec'); s1.appendChild(el('h3','',t('k_goal'))); s1.appendChild(arEl('p','',x.goal)); body.appendChild(s1);
+      var s2=el('section','pg-sec'); s2.appendChild(el('h3','',t('k_topics')));
+      var ol=el('ol','pg-topics'); x.topics.forEach(function(v){ ol.appendChild(arEl('li','',v)); }); s2.appendChild(ol); body.appendChild(s2);
+      var s3=el('section','pg-sec'); s3.appendChild(el('h3','',t('k_aud')));
+      var ul=el('ul','pg-aud'); x.aud.forEach(function(v){ var li=arEl('li',''); li.appendChild(checkIcon()); li.appendChild(el('span','',v)); ul.appendChild(li); }); s3.appendChild(ul); body.appendChild(s3);
+      var s4=el('section','pg-incub'); var h=el('h3'); h.appendChild(icon('i-rocket')); h.appendChild(document.createTextNode(t('k_inc'))); s4.appendChild(h);
+      s4.appendChild(el('p','isub',t('k_incsub'))); s4.appendChild(arEl('p','',x.inc)); body.appendChild(s4);
+    } else {
+      body.appendChild(el('p','',t('d_note')));
+    }
+    var foot=document.getElementById('dlgFoot'); foot.textContent='';
+    foot.appendChild(el('span','meta', t('k_guide')+' — '+(lang==='ar' ? 'ص ' : 'p. ')+p.page+' · '+(tr ? (lang==='ar' ? tr.ar : tr.en) : '')));
+    var acts=el('div','acts');
+    var a=el('a','btn btn-green',t('d_inquire')); a.href='contact.html'; acts.appendChild(a);
+    var cb=el('button','btn btn-outline',t('k_close')); cb.type='button'; cb.addEventListener('click',closeDialog); acts.appendChild(cb);
+    foot.appendChild(acts);
+    dlg.showModal(); dlg.scrollTop=0;
+  }
+  function restoreFocus(){ if(lastTrigger && document.body.contains(lastTrigger)) lastTrigger.focus(); }
+  function closeDialog(){ if(dlg.open) dlg.close(); restoreFocus(); }
+  document.addEventListener('mersah:program-select', function(e){ if(e.detail && e.detail.program) openDialog(e.detail); });
+  document.getElementById('dlgClose').addEventListener('click', closeDialog);
+  dlg.addEventListener('click', function(e){ if(e.target===dlg) closeDialog(); });
+  dlg.addEventListener('cancel', function(){ setTimeout(restoreFocus,0); });
+
+  /* =====================================================
+     التهيئة والأحداث
+     ===================================================== */
+  var savedA11y = loadJSON(KEY_A11Y);
+  if(savedA11y && typeof savedA11y==='object'){
+    a11y.font = Math.min(150, Math.max(80, Number(savedA11y.font)||100));
+    a11y.hc = !!savedA11y.hc;
+    a11y.rm = !!savedA11y.rm;
+  }
+  theme = loadStr(KEY_THEME)==='dark' ? 'dark' : 'light';
+  applyLang(loadStr(KEY_LANG) || 'ar');
+  applyA11y();
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.getElementById('langBtn').addEventListener('click', function(){ applyLang(lang==='ar' ? 'en' : 'ar'); });
+  function toggleTheme(){ applyTheme(theme==='dark' ? 'light' : 'dark'); }
+  document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+  document.getElementById('themeBtn2').addEventListener('click', toggleTheme);
+  document.getElementById('fontPlus').addEventListener('click', function(){ a11y.font=Math.min(150,a11y.font+10); applyA11y(); });
+  document.getElementById('fontMinus').addEventListener('click', function(){ a11y.font=Math.max(80,a11y.font-10); applyA11y(); });
+  document.getElementById('fontReset').addEventListener('click', function(){ a11y.font=100; applyA11y(); });
+  document.getElementById('hcBtn').addEventListener('click', function(){ a11y.hc=!a11y.hc; applyA11y(); });
+  document.getElementById('rmBtn').addEventListener('click', function(){ a11y.rm=!a11y.rm; applyA11y(); });
+
+  /* التنقل */
+  var navMenu=document.getElementById('navMenu'), menuToggle=document.getElementById('menuToggle');
+  var moreItem=document.getElementById('moreItem'), moreBtn=document.getElementById('moreBtn');
+  var fab=document.getElementById('a11yFab'), panel=document.getElementById('a11yPanel');
+  menuToggle.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = navMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+  moreBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = moreItem.classList.toggle('open');
+    moreBtn.setAttribute('aria-expanded', String(open));
+  });
+  fab.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = panel.classList.toggle('open');
+    fab.setAttribute('aria-expanded', String(open));
+  });
+  panel.addEventListener('click', function(e){ e.stopPropagation(); });
+  function closeAll(){
+    moreItem.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false');
+    panel.classList.remove('open'); fab.setAttribute('aria-expanded','false');
+  }
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      closeAll();
+      navMenu.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* حركة الظهور عند التمرير */
+  var items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold:.12 });
+    items.forEach(function(n){ io.observe(n); });
+  } else {
+    items.forEach(function(n){ n.classList.add('in'); });
+  }
+
+  /* احتياط الشعار */
+  ['brandLogo','heroLogo'].forEach(function(id){
+    var box=document.getElementById(id); if(!box) return;
+    var img=box.querySelector('img');
+    function fail(){ box.classList.add('no-img'); }
+    img.addEventListener('error', fail);
+    if(img.complete && img.naturalWidth===0) fail();
+  });
+})();
+</script>
+</body>
+</html>

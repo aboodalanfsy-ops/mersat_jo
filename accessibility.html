@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الإعدادات وإمكانية الوصول | مرساة لحاضنات الأعمال والتدريب</title>
+<meta name="description" content="اضبط تجربة تصفح موقع مرساة: اللغة والوضع الداكن وحجم الخط والتباين وتقليل الحركة، واطّلع على ميزات إمكانية الوصول.">
+
+<!-- تطبيق الوضع المحفوظ قبل أول رسم لتجنب وميض الألوان -->
+<script>
+try{ if(localStorage.getItem('mersah_theme')==='dark'){ document.documentElement.setAttribute('data-theme','dark'); } }catch(e){}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   المتغيرات والهوية البصرية (مشتركة مع بقية صفحات الموقع)
+   ===================================================== */
+:root{
+  --blue:#075A91; --green:#159B65; --turq:#35B8B0;
+  --light-blue:#EAF5FC; --light-green:#F0F8F3; --white:#FFFFFF; --text:#263746;
+  --head:#075A91;
+  --muted:#566776; --border:#d4e4ee; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:rgba(255,255,255,.94);
+  --radius:18px; --shadow:0 6px 22px rgba(7,90,145,.09); --shadow-hover:0 12px 30px rgba(7,90,145,.15);
+  --fs:100%; --font-head:'Cairo',sans-serif; --font-body:'IBM Plex Sans Arabic',sans-serif;
+}
+html[lang="en"]{ --font-head:'Inter',sans-serif; --font-body:'Inter',sans-serif; }
+html[data-theme="dark"]{
+  --light-blue:#0f2a3d; --light-green:#0f2b22; --text:#e5eef5; --head:#7cc7f2;
+  --muted:#a8bbc9; --border:#25445a; --bg:#0a1a26; --card:#112b3d; --header-bg:rgba(10,26,38,.94);
+  --shadow:0 6px 22px rgba(0,0,0,.35); --shadow-hover:0 12px 30px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+body.hc{
+  --blue:#003A63; --green:#006B3F; --turq:#007A74; --head:#003A63;
+  --light-blue:#FFFFFF; --light-green:#FFFFFF; --text:#000000; --muted:#000000;
+  --border:#000000; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:#FFFFFF; --shadow:none; --shadow-hover:none;
+}
+body.hc a{ text-decoration:underline; }
+body.hc .btn-primary,body.hc .btn-green,body.hc .site-footer,body.hc .st-seg button[aria-pressed="true"],body.hc .st-switch[aria-checked="true"]{ background:#000 !important; color:#fff !important; }
+body.hc .st-panel,body.hc .st-prev,body.hc .st-feat,body.hc .st-rail a,body.hc .st-note{ border:2px solid #000; }
+
+/* =====================================================
+   الأساسيات
+   ===================================================== */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ font-size:var(--fs); scroll-behavior:smooth; }
+body{ margin:0; font-family:var(--font-body); color:var(--text); background:var(--bg); line-height:1.8; transition:background .3s,color .3s; overflow-x:hidden; }
+h1,h2,h3,h4{ font-family:var(--font-head); line-height:1.35; margin:0 0 .6em; color:var(--head); }
+p{ margin:0 0 1em; }
+a{ color:var(--head); }
+img,svg{ max-width:100%; }
+.container{ width:min(1180px,92%); margin-inline:auto; }
+.icon{ width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+:focus-visible{ outline:3px solid var(--turq); outline-offset:3px; border-radius:6px; }
+body.hc :focus-visible{ outline:4px solid #000; }
+.skip-link{ position:absolute; inset-inline-start:12px; top:-60px; background:var(--blue); color:#fff; padding:10px 18px; border-radius:8px; z-index:300; text-decoration:none; }
+.skip-link:focus{ top:12px; }
+
+.btn{ display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1.6rem; border-radius:999px; font-family:var(--font-head); font-weight:700; font-size:1rem; text-decoration:none; border:2px solid transparent; cursor:pointer; transition:transform .2s, box-shadow .2s, background .2s; }
+.btn:hover{ transform:translateY(-2px); box-shadow:var(--shadow-hover); }
+.btn-primary{ background:var(--blue); color:#fff; }
+.btn-green{ background:var(--green); color:#fff; }
+.btn-outline{ background:transparent; color:var(--head); border-color:var(--head); }
+.btn .icon{ width:20px; height:20px; }
+html[dir="rtl"] .icon.dir{ transform:scaleX(-1); }
+
+/* =====================================================
+   الترويسة (مشتركة)
+   ===================================================== */
+.site-header{ position:sticky; top:0; z-index:200; background:var(--header-bg); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+body.hc .site-header{ border-bottom:2px solid #000; }
+.nav-wrap{ display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:76px; }
+.brand{ display:flex; align-items:center; text-decoration:none; }
+.brand-logo{ display:flex; align-items:center; background:#fff; border-radius:14px; padding:5px 10px; box-shadow:0 2px 10px rgba(7,90,145,.12); transition:transform .3s, box-shadow .3s; animation:fadeDown .7s ease both; }
+.brand:hover .brand-logo{ transform:scale(1.04); box-shadow:0 6px 18px rgba(7,90,145,.22); }
+.brand-logo img{ display:block; height:50px; width:auto; object-fit:contain; }
+.brand-fallback{ display:none; font:800 1.1rem var(--font-head); color:#075A91; padding:.3rem .4rem; }
+.brand-logo.no-img img{ display:none; }
+.brand-logo.no-img .brand-fallback{ display:block; }
+
+.nav-menu{ display:flex; align-items:center; gap:.1rem; list-style:none; margin:0; padding:0; }
+.nav-menu a,.nav-menu button.nav-more{ display:block; padding:.5rem .8rem; border-radius:10px; text-decoration:none; color:var(--text); font:500 .94rem var(--font-body); background:none; border:0; cursor:pointer; }
+.nav-menu a:hover,.nav-more:hover,.nav-menu a[aria-current="page"]{ background:var(--light-blue); color:var(--head); }
+.nav-menu a[aria-current="page"]{ font-weight:700; box-shadow:inset 0 -3px 0 var(--green); }
+.has-sub{ position:relative; }
+.submenu{ display:none; position:absolute; inset-inline-start:0; top:100%; min-width:210px; background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:.5rem; list-style:none; margin:0; }
+.has-sub.open .submenu{ display:block; }
+.has-sub.current > .nav-more{ background:var(--light-blue); color:var(--head); font-weight:700; box-shadow:inset 0 -3px 0 var(--green); }
+
+.nav-tools{ display:flex; align-items:center; gap:.5rem; }
+.tool-btn{ border:1.5px solid var(--border); background:var(--card); color:var(--head); border-radius:999px; padding:.45rem .9rem; font:600 .9rem var(--font-body); cursor:pointer; display:inline-flex; align-items:center; gap:.4rem; transition:background .2s; }
+.tool-btn:hover{ background:var(--light-blue); }
+.tool-btn .icon{ width:18px; height:18px; }
+.menu-toggle{ display:none; }
+.theme-btn .i-sun{ display:none; }
+html[data-theme="dark"] .theme-btn .i-sun{ display:block; }
+html[data-theme="dark"] .theme-btn .i-moon{ display:none; }
+
+/* =====================================================
+   مركز الإعدادات: شريط عنوان مضغوط + قائمة جانبية ثابتة + لوحات
+   ===================================================== */
+.st-top{ background:linear-gradient(135deg,var(--light-blue),var(--light-green)); border-bottom:1px solid var(--border); padding:clamp(1.6rem,4vw,2.6rem) 0; }
+.st-top-in{ display:flex; align-items:center; gap:1.2rem; }
+.st-top .big{ width:64px; height:64px; border-radius:18px; display:grid; place-items:center; background:linear-gradient(135deg,var(--blue),var(--green)); color:#fff; flex:none; box-shadow:0 10px 24px rgba(7,90,145,.25); }
+.st-top .big .icon{ width:34px; height:34px; }
+.st-top h1{ font-size:clamp(1.7rem,3.6vw,2.5rem); font-weight:800; margin:0 0 .1em; }
+.st-top p{ margin:0; color:var(--muted); max-width:640px; }
+.crumbs{ font-size:.88rem; color:var(--muted); margin-bottom:.4rem; }
+.crumbs a{ text-decoration:none; } .crumbs a:hover{ text-decoration:underline; }
+
+.st-layout{ display:grid; grid-template-columns:230px 1fr; gap:2.2rem; align-items:start; padding:2.4rem 0 1rem; }
+.st-rail{ position:sticky; top:96px; display:grid; gap:.4rem; }
+.st-rail a{ display:block; padding:.55rem .9rem; border:1px solid var(--border); border-radius:12px; text-decoration:none; color:var(--text); font-weight:600; font-size:.92rem; background:var(--card); transition:background .2s, border-color .2s; }
+.st-rail a:hover{ background:var(--light-blue); border-color:var(--turq); }
+.st-rail a.on{ background:var(--blue); color:#fff; border-color:var(--blue); }
+body.hc .st-rail a.on{ background:#000; color:#fff; }
+.st-main{ display:grid; gap:1.4rem; min-width:0; }
+
+.st-panel{ background:var(--card); border:1px solid var(--border); border-radius:22px; padding:1.5rem 1.6rem; box-shadow:var(--shadow); scroll-margin-top:96px; }
+.st-panel h2{ font-size:1.25rem; display:flex; align-items:center; gap:.6rem; margin-bottom:.2em; }
+.st-panel h2 .icon{ color:var(--green); width:24px; height:24px; }
+.st-panel .desc{ color:var(--muted); font-size:.95rem; margin-bottom:1.1rem; }
+
+/* عناصر التحكم */
+.st-seg{ display:inline-flex; border:2px solid var(--border); border-radius:999px; overflow:hidden; background:var(--bg); }
+.st-seg button{ font:700 .95rem var(--font-body); border:0; background:transparent; color:var(--text); padding:.55rem 1.3rem; cursor:pointer; display:inline-flex; align-items:center; gap:.45rem; transition:background .2s; }
+.st-seg button + button{ border-inline-start:2px solid var(--border); }
+.st-seg button:hover{ background:var(--light-blue); }
+.st-seg button[aria-pressed="true"]{ background:var(--blue); color:#fff; }
+.st-seg .icon{ width:18px; height:18px; }
+
+.st-row{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.95rem 0; border-top:1px dashed var(--border); }
+.st-row:first-of-type{ border-top:0; }
+.st-row .lbl strong{ display:block; font-family:var(--font-head); color:var(--head); font-size:1.02rem; }
+.st-row .lbl span{ color:var(--muted); font-size:.9rem; }
+.st-switch{ position:relative; flex:none; width:64px; height:34px; border-radius:999px; border:2px solid var(--border); background:var(--light-blue); cursor:pointer; padding:0; transition:background .2s, border-color .2s; }
+.st-switch::before{ content:""; position:absolute; top:3px; inset-inline-start:3px; width:24px; height:24px; border-radius:50%; background:var(--head); transition:transform .2s; }
+.st-switch[aria-checked="true"]{ background:var(--green); border-color:var(--green); }
+.st-switch[aria-checked="true"]::before{ background:#fff; transform:translateX(30px); }
+html[dir="rtl"] .st-switch[aria-checked="true"]::before{ transform:translateX(-30px); }
+/* حالة التفعيل تُعرض أيضاً بنص ورمز، فلا نعتمد على اللون وحده */
+.st-switch .st-state{ position:absolute; top:50%; transform:translateY(-50%); font:800 .62rem var(--font-body); letter-spacing:.02em; pointer-events:none; }
+.st-switch[aria-checked="true"] .st-state{ inset-inline-start:8px; color:#fff; }
+.st-switch[aria-checked="false"] .st-state{ inset-inline-end:8px; color:var(--muted); }
+
+.st-size{ display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; }
+.st-size input[type=range]{ flex:1; min-width:160px; accent-color:var(--green); height:28px; }
+.st-size output{ min-width:56px; text-align:center; font:800 1.1rem var(--font-head); color:var(--head); }
+.st-size .tool-btn{ font-size:1rem; }
+
+/* معاينة حية */
+.st-prev{ border:2px dashed var(--turq); border-radius:18px; padding:1.1rem 1.2rem; margin-top:1.1rem; background:var(--bg); }
+.st-prev h3{ font-size:1.05rem; margin-bottom:.3em; }
+.st-prev p{ color:var(--muted); margin-bottom:.8rem; }
+.st-prev .acts{ display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+.st-prev .tag{ display:inline-flex; align-items:center; gap:.4rem; font-size:.82rem; font-weight:700; background:var(--light-green); color:var(--green); border:1px solid var(--green); border-radius:999px; padding:.05rem .75rem; }
+.st-prev .tag .dot{ width:9px; height:9px; border-radius:50%; background:currentColor; }
+.st-prev .tag.warn{ background:var(--light-blue); color:var(--head); border-color:var(--head); }
+.st-prev .tag.warn .dot{ border-radius:2px; transform:rotate(45deg); }
+
+.st-live{ display:none; margin-top:.9rem; padding:.6rem 1rem; border-radius:12px; background:var(--light-green); border:1px solid var(--green); font-weight:700; color:var(--green); }
+.st-live.show{ display:block; }
+.st-saved{ font-size:.88rem; color:var(--muted); margin:1rem 0 0; }
+
+/* الميزات */
+.st-feats{ display:grid; grid-template-columns:repeat(2,1fr); gap:.9rem; }
+.st-feat{ display:flex; gap:.8rem; align-items:flex-start; border:1px solid var(--border); border-radius:16px; padding:.95rem 1rem; background:var(--bg); }
+.st-feat .ico{ width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--light-green); color:var(--green); flex:none; }
+.st-feat h3{ font-size:.98rem; margin:0 0 .1em; }
+.st-feat p{ margin:0; font-size:.88rem; color:var(--muted); line-height:1.6; }
+
+.st-keys{ list-style:none; margin:0; padding:0; display:grid; gap:.5rem; }
+.st-keys li{ display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; padding:.5rem 0; border-top:1px dashed var(--border); }
+.st-keys li:first-child{ border-top:0; }
+kbd{ font:700 .85rem 'Inter',monospace; background:var(--light-blue); border:1px solid var(--border); border-bottom-width:3px; border-radius:8px; padding:.1rem .6rem; color:var(--head); }
+.st-note{ display:flex; gap:.7rem; align-items:flex-start; border:1px dashed var(--turq); border-radius:14px; padding:.9rem 1.1rem; font-size:.92rem; color:var(--muted); margin-top:1rem; }
+.st-note .icon{ color:var(--turq); width:22px; height:22px; margin-top:.15rem; }
+
+/* =====================================================
+   التذييل (مشترك)
+   ===================================================== */
+.site-footer{ background:#06334f; color:#dbe9f3; padding:3.5rem 0 1.5rem; margin-top:3rem; }
+html[data-theme="dark"] .site-footer{ background:#06121b; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:2rem; }
+.site-footer h3{ color:#fff; font-size:1.05rem; }
+.site-footer a{ color:#dbe9f3; text-decoration:none; }
+.site-footer a:hover{ color:#fff; text-decoration:underline; }
+.site-footer ul{ list-style:none; margin:0; padding:0; display:grid; gap:.4rem; }
+.footer-contact li{ display:flex; gap:.6rem; align-items:flex-start; }
+.footer-contact .icon{ width:20px; height:20px; margin-top:.3rem; color:var(--turq); }
+.footer-bottom{ border-top:1px solid rgba(255,255,255,.15); margin-top:2.5rem; padding-top:1.2rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; font-size:.9rem; }
+
+/* الحركة */
+.reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s, transform .6s; }
+.reveal.in{ opacity:1; transform:none; }
+@keyframes fadeDown{ from{ opacity:0; transform:translateY(-14px); } to{ opacity:1; transform:none; } }
+body.rm *,body.rm *::before,body.rm *::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+body.rm .reveal{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1; transform:none; }
+}
+
+/* =====================================================
+   التجاوب
+   ===================================================== */
+@media (max-width:1060px){
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .nav-menu a,.nav-menu button.nav-more{ padding:.5rem .55rem; font-size:.88rem; }
+}
+@media (max-width:900px){
+  .menu-toggle{ display:inline-flex; }
+  .nav-menu{ display:none; position:absolute; inset-inline:0; top:100%; background:var(--card); flex-direction:column; align-items:stretch; padding:1rem 4%; border-bottom:1px solid var(--border); box-shadow:var(--shadow); max-height:75vh; overflow:auto; }
+  .nav-menu.open{ display:flex; }
+  .submenu{ position:static; box-shadow:none; border:0; padding-inline-start:1rem; }
+  .st-layout{ grid-template-columns:1fr; gap:1.2rem; padding-top:1.6rem; }
+  .st-rail{ position:static; display:flex; overflow-x:auto; padding-bottom:.4rem; gap:.5rem; }
+  .st-rail a{ white-space:nowrap; flex:none; }
+}
+@media (max-width:640px){
+  .footer-grid{ grid-template-columns:1fr; }
+  .brand-logo img{ height:42px; }
+  .st-feats{ grid-template-columns:1fr; }
+  .st-top .big{ width:52px; height:52px; }
+  .st-row{ align-items:flex-start; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">تخطي إلى المحتوى الرئيسي</a>
+
+<!-- رموز SVG المشتركة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0l-3.5 6M12 14l3.5 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 19l5-14 5 14M6 14h6M15 19l3-8 3 8M16 17h4"/></symbol>
+  <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+  <symbol id="i-motion" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-head" viewBox="0 0 24 24"><path d="M5 5v14M19 5v14M5 12h14"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M5 14a8 8 0 1 0 2-7L4 10"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- ============ الترويسة (مشتركة). «إمكانية الوصول» داخل قائمة «المزيد» وهي الصفحة النشطة ============ -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="مرساة — الصفحة الرئيسية" data-i18n-aria="brandAria">
+      <span class="brand-logo" id="brandLogo">
+        <img src="images/logo_mersah.png" alt="شعار مرساة لحاضنات الأعمال والتدريب" data-i18n-alt="logoAlt">
+        <span class="brand-fallback" data-i18n="brand">مرساة</span>
+      </span>
+    </a>
+
+    <nav aria-label="القائمة الرئيسية" data-i18n-aria="navLabel" style="display:contents">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+        <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+        <li><a href="programs.html" data-i18n="nav_programs">البرامج</a></li>
+        <li><a href="incubator.html" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+        <li><a href="tasks.html" data-i18n="nav_tasks">المهام الدراسية</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
+        <li class="has-sub current" id="moreItem">
+          <button type="button" class="nav-more" id="moreBtn" aria-expanded="false" aria-haspopup="true" data-i18n="nav_more">المزيد ▾</button>
+          <ul class="submenu">
+            <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+            <li><a href="team.html" data-i18n="nav_team">فريق العمل</a></li>
+            <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+            <li><a href="accessibility.html" aria-current="page" data-i18n="nav_access">إمكانية الوصول</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-tools">
+      <button type="button" class="tool-btn theme-btn" id="themeBtn" aria-label="تفعيل الوضع الداكن">
+        <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button type="button" class="tool-btn" id="langBtn" aria-label="تغيير اللغة">
+        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+        <span id="langLabel">English</span>
+      </button>
+      <button type="button" class="tool-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu" data-i18n-aria="menuAria" aria-label="القائمة">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ شريط عنوان الصفحة ============ -->
+  <div class="st-top">
+    <div class="container">
+      <nav class="crumbs" aria-label="مسار التنقل" data-i18n-aria="crumbsLabel"><a href="index.html" data-i18n="nav_home">الرئيسية</a> / <span data-i18n="nav_access">إمكانية الوصول</span></nav>
+      <div class="st-top-in">
+        <span class="big" aria-hidden="true"><svg class="icon"><use href="#i-access"/></svg></span>
+        <div>
+          <h1 id="pageTitle" data-i18n="h1">الإعدادات وإمكانية الوصول</h1>
+          <p data-i18n="h1_sub">اضبط تجربة تصفح الموقع بما يناسبك. تُطبَّق الإعدادات على جميع صفحات الموقع فوراً.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container st-layout">
+
+    <!-- قائمة جانبية بالأقسام -->
+    <nav class="st-rail" aria-label="أقسام الصفحة" data-i18n-aria="rail_label">
+      <a href="#sec-lang" data-i18n="r_lang">اللغة</a>
+      <a href="#sec-display" data-i18n="r_display">المظهر</a>
+      <a href="#sec-text" data-i18n="r_text">حجم الخط</a>
+      <a href="#sec-ease" data-i18n="r_ease">التباين والحركة</a>
+      <a href="#sec-features" data-i18n="r_features">ميزات الموقع</a>
+      <a href="#sec-feedback" data-i18n="r_feedback">ملاحظاتك</a>
+    </nav>
+
+    <div class="st-main">
+
+      <!-- اللغة -->
+      <section class="st-panel reveal" id="sec-lang" aria-labelledby="hLang">
+        <h2 id="hLang"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="lang_t">اللغة</span></h2>
+        <p class="desc" data-i18n="lang_d">اختر لغة الموقع. يتغير اتجاه الصفحة تلقائياً بين اليمين لليسار واليسار لليمين.</p>
+        <div class="st-seg" role="group" aria-label="اللغة" data-i18n-aria="lang_t">
+          <button type="button" id="optAr" aria-pressed="true" lang="ar">العربية</button>
+          <button type="button" id="optEn" aria-pressed="false" lang="en">English</button>
+        </div>
+      </section>
+
+      <!-- المظهر -->
+      <section class="st-panel reveal" id="sec-display" aria-labelledby="hDisp">
+        <h2 id="hDisp"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span data-i18n="disp_t">المظهر</span></h2>
+        <p class="desc" data-i18n="disp_d">بدّل بين الوضع الفاتح والوضع الداكن لراحة عينيك.</p>
+        <div class="st-seg" role="group" aria-label="المظهر" data-i18n-aria="disp_t">
+          <button type="button" id="optLight" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span data-i18n="disp_light">فاتح</span></button>
+          <button type="button" id="optDark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span data-i18n="disp_dark">داكن</span></button>
+        </div>
+      </section>
+
+      <!-- حجم الخط -->
+      <section class="st-panel reveal" id="sec-text" aria-labelledby="hText">
+        <h2 id="hText"><svg class="icon" aria-hidden="true"><use href="#i-text"/></svg><span data-i18n="text_t">حجم الخط</span></h2>
+        <p class="desc" data-i18n="text_d">كبّر النص أو صغّره من 80% إلى 150%. الحجم الافتراضي 100%.</p>
+        <div class="st-size">
+          <button type="button" class="tool-btn" id="szMinus" aria-label="تصغير الخط" data-i18n-aria="a11y_smaller">A−</button>
+          <label class="sr-only" for="szRange" data-i18n="text_t">حجم الخط</label>
+          <input type="range" id="szRange" min="80" max="150" step="10" value="100" aria-describedby="szOut">
+          <button type="button" class="tool-btn" id="szPlus" aria-label="تكبير الخط" data-i18n-aria="a11y_bigger">A+</button>
+          <output id="szOut" for="szRange">100%</output>
+          <button type="button" class="tool-btn" id="szReset" data-i18n="a11y_reset">الافتراضي</button>
+        </div>
+        <div class="st-prev" aria-labelledby="prevT">
+          <h3 id="prevT" data-i18n="prev_t">معاينة</h3>
+          <p data-i18n="prev_p">هذا نص تجريبي يوضح حجم الخط والتباين والألوان بحسب إعداداتك الحالية.</p>
+          <div class="acts">
+            <a class="btn btn-primary" href="contact.html" style="padding:.5rem 1.2rem" data-i18n="prev_btn">زر تجريبي</a>
+            <a href="programs.html" data-i18n="prev_link">رابط تجريبي</a>
+            <span class="tag"><span class="dot" aria-hidden="true"></span><span data-i18n="prev_tag1">متاح</span></span>
+            <span class="tag warn"><span class="dot" aria-hidden="true"></span><span data-i18n="prev_tag2">قريباً</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- التباين والحركة -->
+      <section class="st-panel reveal" id="sec-ease" aria-labelledby="hEase">
+        <h2 id="hEase"><svg class="icon" aria-hidden="true"><use href="#i-contrast"/></svg><span data-i18n="ease_t">التباين والحركة</span></h2>
+        <p class="desc" data-i18n="ease_d">خيارات تجعل القراءة والتصفح أسهل.</p>
+        <div class="st-row">
+          <div class="lbl"><strong id="lblHc" data-i18n="hc_t">تباين مرتفع</strong><span data-i18n="hc_d">ألوان أوضح وحدود أقوى لتحسين التمييز بين العناصر.</span></div>
+          <button type="button" class="st-switch" id="swHc" role="switch" aria-checked="false" aria-labelledby="lblHc"><span class="st-state" aria-hidden="true" data-state></span></button>
+        </div>
+        <div class="st-row">
+          <div class="lbl"><strong id="lblRm" data-i18n="rm_t">تقليل الحركة</strong><span data-i18n="rm_d">إيقاف الحركات والانتقالات. يُراعي الموقع أيضاً إعداد «تقليل الحركة» في نظام التشغيل تلقائياً.</span></div>
+          <button type="button" class="st-switch" id="swRm" role="switch" aria-checked="false" aria-labelledby="lblRm"><span class="st-state" aria-hidden="true" data-state></span></button>
+        </div>
+        <div class="st-live" id="stLive" role="status" aria-live="polite"></div>
+        <p class="st-saved" data-i18n="saved_note">تُحفظ الإعدادات في هذا المتصفح فقط على هذا الجهاز، ولا تُرسل إلى أي خادم.</p>
+        <p style="margin:.9rem 0 0"><button type="button" class="btn btn-outline" id="resetAll" style="padding:.55rem 1.3rem"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span data-i18n="reset_all">إعادة كل الإعدادات</span></button></p>
+      </section>
+
+      <!-- ميزات الموقع -->
+      <section class="st-panel reveal" id="sec-features" aria-labelledby="hFeat">
+        <h2 id="hFeat"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="feat_t">ميزات إمكانية الوصول في الموقع</span></h2>
+        <p class="desc" data-i18n="feat_d">ما تم تضمينه في صفحات الموقع لتسهيل استخدامه.</p>
+        <div class="st-feats">
+          <div class="st-feat"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><div><h3 data-i18n="f1_t">رابط تخطي المحتوى</h3><p data-i18n="f1_d">أول عنصر عند التنقل بلوحة المفاتيح ينقلك مباشرة إلى المحتوى الرئيسي.</p></div></div>
+          <div class="st-feat"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg></span><div><h3 data-i18n="f2_t">مؤشر تركيز واضح</h3><p data-i18n="f2_d">يظهر إطار واضح حول العنصر المحدد أثناء التنقل بالمفاتيح.</p></div></div>
+          <div class="st-feat"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-head"/></svg></span><div><h3 data-i18n="f4_t">بنية دلالية</h3><p data-i18n="f4_d">عناوين مرتبة ومناطق رئيسية (ترويسة وتنقل ومحتوى وتذييل) تساعد قارئات الشاشة.</p></div></div>
+          <div class="st-feat"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span><div><h3 data-i18n="f5_t">نصوص بديلة وتسميات</h3><p data-i18n="f5_d">نص بديل للشعار، وتسميات ARIA للأزرار التي تحتوي أيقونات فقط.</p></div></div>
+          <div class="st-feat"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-contrast"/></svg></span><div><h3 data-i18n="f6_t">عدم الاعتماد على اللون وحده</h3><p data-i18n="f6_d">الحالات والتنبيهات تُعرض بنص ورمز إلى جانب اللون.</p></div></div>
+          <div class="st-feat"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-form"/></svg></span><div><h3 data-i18n="f7_t">نماذج واضحة</h3><p data-i18n="f7_d">حقول بتسميات مرتبطة، ورسائل خطأ نصية تُعلَن لقارئات الشاشة.</p></div></div>
+          <div class="st-feat"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><div><h3 data-i18n="f8_t">لغتان واتجاهان</h3><p data-i18n="f8_d">العربية (من اليمين لليسار) والإنجليزية (من اليسار لليمين) في كل الصفحات.</p></div></div>
+        </div>
+      </section>
+
+      <!-- ملاحظاتك -->
+      <section class="st-panel reveal" id="sec-feedback" aria-labelledby="hFb">
+        <h2 id="hFb"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="fb_t">ملاحظاتك وحدود الدعم</span></h2>
+        <p class="desc" data-i18n="fb_d">نعمل على أن يكون الموقع سهل الاستخدام للجميع.</p>
+        <p data-i18n="fb_p1">لم يُجرَ بعد اختبار شامل للموقع مع قارئات شاشة محددة أو تقييم رسمي وفق معيار معتمد، ولذلك قد توجد جوانب تحتاج إلى تحسين.</p>
+        <p data-i18n="fb_p2">إن واجهتك صعوبة في استخدام أي صفحة، أو لديك اقتراح، تواصل معنا وسنعمل على تحسينها.</p>
+        <p style="margin:0"><a class="btn btn-green" href="contact.html"><span data-i18n="fb_btn">تواصل معنا</span><svg class="icon dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ============ التذييل (مشترك) ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</h3>
+        <p data-i18n="foot_about">برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.</p>
+      </div>
+      <div>
+        <h3 data-i18n="foot_links">روابط الموقع</h3>
+        <ul>
+          <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+          <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+          <li><a href="programs.html" data-i18n="nav_programs">البرامج</a></li>
+          <li><a href="incubator.html" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+          <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_more">المزيد</h3>
+        <ul>
+          <li><a href="tasks.html" data-i18n="nav_tasks">المهام الدراسية</a></li>
+          <li><a href="team.html" data-i18n="nav_team">فريق العمل</a></li>
+          <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+          <li><a href="accessibility.html" data-i18n="nav_access">إمكانية الوصول</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_contact">معلومات التواصل</h3>
+        <ul class="footer-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="address">شارع الملكة رانيا، عمّان، الأردن</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+962788088441" dir="ltr">+962 7 8808 8441</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:Info@mersatjo.com">Info@mersatjo.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span><span data-i18n="rights">جميع الحقوق محفوظة</span> © <span id="year"></span> <span data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</span></span>
+      <a href="login.html" data-i18n="admin">دخول المسؤول</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================
+   MERSAH — accessibility.html (الإعدادات وإمكانية الوصول)
+   هذه الصفحة هي لوحة الإعدادات الكاملة، وتقرأ وتكتب مفاتيح localStorage نفسها التي تستخدمها بقية الصفحات:
+     mersah_lang  : 'ar' | 'en'
+     mersah_theme : 'light' | 'dark'
+     mersah_a11y  : { font:80..150, hc:boolean, rm:boolean }
+   لا تُضف مفاتيح جديدة داخل mersah_a11y قبل تحديث بقية الصفحات، لأنها تعيد كتابة الكائن بحقولها المعروفة فقط.
+   ===================================================== */
+(function(){
+  'use strict';
+
+  var I18N = {
+    ar:{
+      pageTitle:'الإعدادات وإمكانية الوصول | مرساة لحاضنات الأعمال والتدريب', skip:'تخطي إلى المحتوى الرئيسي',
+      brand:'مرساة', brandFull:'مرساة لحاضنات الأعمال والتدريب', brandAria:'مرساة — الصفحة الرئيسية',
+      logoAlt:'شعار مرساة لحاضنات الأعمال والتدريب', crumbsLabel:'مسار التنقل', rail_label:'أقسام الصفحة',
+      navLabel:'القائمة الرئيسية', langAria:'تغيير اللغة إلى الإنجليزية', menuAria:'فتح القائمة',
+      themeToDark:'تفعيل الوضع الداكن', themeToLight:'تفعيل الوضع الفاتح',
+      nav_home:'الرئيسية', nav_about:'عن مرساة', nav_services:'خدمات الطلاب', nav_programs:'البرامج',
+      nav_incubator:'حاضنة الأعمال', nav_tasks:'المهام الدراسية', nav_contact:'تواصل معنا', nav_more:'المزيد ▾',
+      nav_methodology:'منهجية الاحتضان', nav_branches:'الفروع الإقليمية', nav_team:'فريق العمل',
+      nav_gallery:'معرض الصور', nav_access:'إمكانية الوصول',
+      h1:'الإعدادات وإمكانية الوصول', h1_sub:'اضبط تجربة تصفح الموقع بما يناسبك. تُطبَّق الإعدادات على جميع صفحات الموقع فوراً.',
+      r_lang:'اللغة', r_display:'المظهر', r_text:'حجم الخط', r_ease:'التباين والحركة', r_features:'ميزات الموقع', r_keys:'لوحة المفاتيح', r_feedback:'ملاحظاتك',
+      lang_t:'اللغة', lang_d:'اختر لغة الموقع. يتغير اتجاه الصفحة تلقائياً بين اليمين لليسار واليسار لليمين.',
+      disp_t:'المظهر', disp_d:'بدّل بين الوضع الفاتح والوضع الداكن لراحة عينيك.', disp_light:'فاتح', disp_dark:'داكن',
+      text_t:'حجم الخط', text_d:'كبّر النص أو صغّره من 80% إلى 150%. الحجم الافتراضي 100%.',
+      a11y_smaller:'تصغير الخط', a11y_bigger:'تكبير الخط', a11y_reset:'الافتراضي',
+      prev_t:'معاينة', prev_p:'هذا نص تجريبي يوضح حجم الخط والتباين والألوان بحسب إعداداتك الحالية.',
+      prev_btn:'زر تجريبي', prev_link:'رابط تجريبي', prev_tag1:'متاح', prev_tag2:'قريباً',
+      ease_t:'التباين والحركة', ease_d:'خيارات تجعل القراءة والتصفح أسهل.',
+      hc_t:'تباين مرتفع', hc_d:'ألوان أوضح وحدود أقوى لتحسين التمييز بين العناصر.',
+      rm_t:'تقليل الحركة', rm_d:'إيقاف الحركات والانتقالات. يُراعي الموقع أيضاً إعداد «تقليل الحركة» في نظام التشغيل تلقائياً.',
+      st_on:'تشغيل', st_off:'إيقاف',
+      saved_note:'تُحفظ الإعدادات في هذا المتصفح فقط على هذا الجهاز، ولا تُرسل إلى أي خادم.', reset_all:'إعادة كل الإعدادات',
+      m_lang_ar:'تم اختيار العربية', m_lang_en:'تم اختيار الإنجليزية', m_dark:'تم تفعيل الوضع الداكن', m_light:'تم تفعيل الوضع الفاتح',
+      m_font:'حجم الخط الآن', m_hc_on:'تم تفعيل التباين المرتفع', m_hc_off:'تم إيقاف التباين المرتفع',
+      m_rm_on:'تم تفعيل تقليل الحركة', m_rm_off:'تم إيقاف تقليل الحركة', m_reset:'تمت إعادة كل الإعدادات إلى الافتراضي',
+      feat_t:'ميزات إمكانية الوصول في الموقع', feat_d:'ما تم تضمينه في صفحات الموقع لتسهيل استخدامه.',
+      f1_t:'رابط تخطي المحتوى', f1_d:'أول عنصر عند التنقل بلوحة المفاتيح ينقلك مباشرة إلى المحتوى الرئيسي.',
+      f2_t:'مؤشر تركيز واضح', f2_d:'يظهر إطار واضح حول العنصر المحدد أثناء التنقل بالمفاتيح.',
+      f3_t:'التنقل بلوحة المفاتيح', f3_d:'القوائم والأزرار والنماذج قابلة للاستخدام بلوحة المفاتيح، ويُغلق ما فُتح بمفتاح Esc.',
+      f4_t:'بنية دلالية', f4_d:'عناوين مرتبة ومناطق رئيسية (ترويسة وتنقل ومحتوى وتذييل) تساعد قارئات الشاشة.',
+      f5_t:'نصوص بديلة وتسميات', f5_d:'نص بديل للشعار، وتسميات ARIA للأزرار التي تحتوي أيقونات فقط.',
+      f6_t:'عدم الاعتماد على اللون وحده', f6_d:'الحالات والتنبيهات تُعرض بنص ورمز إلى جانب اللون.',
+      f7_t:'نماذج واضحة', f7_d:'حقول بتسميات مرتبطة، ورسائل خطأ نصية تُعلَن لقارئات الشاشة.',
+      f8_t:'لغتان واتجاهان', f8_d:'العربية (من اليمين لليسار) والإنجليزية (من اليسار لليمين) في كل الصفحات.',
+      keys_t:'التنقل بلوحة المفاتيح', keys_d:'مفاتيح المتصفح المعتادة تعمل على هذا الموقع.',
+      k1:'الانتقال إلى العنصر التالي أو السابق', k2:'تفعيل الرابط أو الزر المحدد', k3:'إغلاق القوائم المفتوحة والنوافذ المنبثقة', k4:'تغيير قيمة شريط حجم الخط عند تحديده',
+      fb_t:'ملاحظاتك وحدود الدعم', fb_d:'نعمل على أن يكون الموقع سهل الاستخدام للجميع.',
+      fb_p1:'لم يُجرَ بعد اختبار شامل للموقع مع قارئات شاشة محددة أو تقييم رسمي وفق معيار معتمد، ولذلك قد توجد جوانب تحتاج إلى تحسين.',
+      fb_p2:'إن واجهتك صعوبة في استخدام أي صفحة، أو لديك اقتراح، تواصل معنا وسنعمل على تحسينها.', fb_btn:'تواصل معنا',
+      foot_about:'برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.',
+      foot_links:'روابط الموقع', foot_more:'المزيد', foot_contact:'معلومات التواصل',
+      address:'شارع الملكة رانيا، عمّان، الأردن', rights:'جميع الحقوق محفوظة', admin:'دخول المسؤول'
+    },
+    en:{
+      pageTitle:'Settings & Accessibility | MERSAH Business Incubators & Training', skip:'Skip to main content',
+      brand:'MERSAH', brandFull:'MERSAH Business Incubators & Training', brandAria:'MERSAH — Home page',
+      logoAlt:'MERSAH Business Incubators & Training logo', crumbsLabel:'Breadcrumb', rail_label:'Page sections',
+      navLabel:'Main navigation', langAria:'Switch language to Arabic', menuAria:'Open menu',
+      themeToDark:'Switch to dark mode', themeToLight:'Switch to light mode',
+      nav_home:'Home', nav_about:'About', nav_services:'Student Services', nav_programs:'Programs',
+      nav_incubator:'Business Incubator', nav_tasks:'Study Tasks', nav_contact:'Contact', nav_more:'More ▾',
+      nav_methodology:'Incubation Methodology', nav_branches:'Regional Branches', nav_team:'Our Team',
+      nav_gallery:'Gallery', nav_access:'Accessibility',
+      h1:'Settings & Accessibility', h1_sub:'Adjust your browsing experience to suit you. Settings apply to all pages of the website immediately.',
+      r_lang:'Language', r_display:'Appearance', r_text:'Text size', r_ease:'Contrast & motion', r_features:'Site features', r_keys:'Keyboard', r_feedback:'Your feedback',
+      lang_t:'Language', lang_d:'Choose the website language. The page direction switches automatically between right-to-left and left-to-right.',
+      disp_t:'Appearance', disp_d:'Switch between light and dark mode for your eyes\' comfort.', disp_light:'Light', disp_dark:'Dark',
+      text_t:'Text size', text_d:'Enlarge or reduce the text from 80% to 150%. The default size is 100%.',
+      a11y_smaller:'Decrease font size', a11y_bigger:'Increase font size', a11y_reset:'Default',
+      prev_t:'Preview', prev_p:'This is sample text that shows the text size, contrast and colors according to your current settings.',
+      prev_btn:'Sample button', prev_link:'Sample link', prev_tag1:'Available', prev_tag2:'Coming soon',
+      ease_t:'Contrast & motion', ease_d:'Options that make reading and browsing easier.',
+      hc_t:'High contrast', hc_d:'Clearer colors and stronger borders to help tell elements apart.',
+      rm_t:'Reduce motion', rm_d:'Stops animations and transitions. The site also respects your operating system\'s "reduce motion" setting automatically.',
+      st_on:'ON', st_off:'OFF',
+      saved_note:'Settings are saved in this browser on this device only, and are not sent to any server.', reset_all:'Reset all settings',
+      m_lang_ar:'Arabic selected', m_lang_en:'English selected', m_dark:'Dark mode enabled', m_light:'Light mode enabled',
+      m_font:'Text size is now', m_hc_on:'High contrast enabled', m_hc_off:'High contrast disabled',
+      m_rm_on:'Reduce motion enabled', m_rm_off:'Reduce motion disabled', m_reset:'All settings were reset to default',
+      feat_t:'Accessibility features on this site', feat_d:'What is included in the site\'s pages to make it easier to use.',
+      f1_t:'Skip to content link', f1_d:'The first item when navigating by keyboard takes you straight to the main content.',
+      f2_t:'Clear focus indicator', f2_d:'A clear outline appears around the selected element while navigating by keys.',
+      f3_t:'Keyboard navigation', f3_d:'Menus, buttons and forms can be used by keyboard, and anything opened is closed with the Esc key.',
+      f4_t:'Semantic structure', f4_d:'Ordered headings and main landmarks (header, navigation, content and footer) help screen readers.',
+      f5_t:'Alt text & labels', f5_d:'Alternative text for the logo, and ARIA labels for buttons that contain only icons.',
+      f6_t:'Not relying on color alone', f6_d:'Statuses and notices are shown with text and a symbol alongside color.',
+      f7_t:'Clear forms', f7_d:'Fields with linked labels, and text error messages announced to screen readers.',
+      f8_t:'Two languages, two directions', f8_d:'Arabic (right-to-left) and English (left-to-right) on every page.',
+      keys_t:'Keyboard navigation', keys_d:'The usual browser keys work on this website.',
+      k1:'Move to the next or previous element', k2:'Activate the selected link or button', k3:'Close open menus and dialogs', k4:'Change the text size slider value when it is selected',
+      fb_t:'Your feedback and support limits', fb_d:'We work to keep the website easy to use for everyone.',
+      fb_p1:'The website has not yet had comprehensive testing with specific screen readers or a formal evaluation against a recognized standard, so some areas may need improvement.',
+      fb_p2:'If you have difficulty using any page, or have a suggestion, contact us and we will work to improve it.', fb_btn:'Contact us',
+      foot_about:'Training programs, diplomas accredited by Jordanian universities, youth empowerment and business incubators.',
+      foot_links:'Site links', foot_more:'More', foot_contact:'Contact information',
+      address:'Queen Rania St., Amman, Jordan', rights:'All rights reserved', admin:'Admin login'
+    }
+  };
+
+  var KEY_LANG='mersah_lang', KEY_A11Y='mersah_a11y', KEY_THEME='mersah_theme';
+  var lang='ar', theme='light';
+  var a11y={ font:100, hc:false, rm:false };
+  var root=document.documentElement;
+  var lastMsg='';
+
+  function t(k){ return I18N[lang][k]; }
+  function $(id){ return document.getElementById(id); }
+  function loadJSON(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+  function saveJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function loadStr(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function saveStr(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+  function announce(msg){
+    lastMsg=msg; var b=$('stLive'); b.classList.add('show');
+    b.textContent=''; setTimeout(function(){ b.textContent=msg; },30);
+  }
+
+  /* مزامنة عناصر التحكم مع الحالة الحالية */
+  function syncUI(){
+    $('optAr').setAttribute('aria-pressed', String(lang==='ar'));
+    $('optEn').setAttribute('aria-pressed', String(lang==='en'));
+    $('optLight').setAttribute('aria-pressed', String(theme!=='dark'));
+    $('optDark').setAttribute('aria-pressed', String(theme==='dark'));
+    $('szRange').value=a11y.font; $('szOut').textContent=a11y.font+'%';
+    [['swHc',a11y.hc],['swRm',a11y.rm]].forEach(function(p){
+      var sw=$(p[0]); sw.setAttribute('aria-checked', String(p[1]));
+      sw.querySelector('[data-state]').textContent = p[1] ? t('st_on') : t('st_off');
+    });
+  }
+
+  function applyLang(l, silent){
+    lang = (l==='en') ? 'en' : 'ar';
+    var dict = I18N[lang];
+    root.lang = lang;
+    root.dir = lang==='ar' ? 'rtl' : 'ltr';
+    document.title = dict.pageTitle;
+    document.querySelectorAll('[data-i18n]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n')]; if(v!==undefined) n.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n-aria')]; if(v!==undefined) n.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n-alt')]; if(v!==undefined) n.setAttribute('alt', v);
+    });
+    $('langLabel').textContent = lang==='ar' ? 'English' : 'العربية';
+    $('langBtn').setAttribute('aria-label', dict.langAria);
+    document.querySelector('meta[name="description"]').setAttribute('content', dict.h1_sub);
+    saveStr(KEY_LANG, lang);
+    applyTheme(theme, true);
+    syncUI();
+    if(!silent) announce(t(lang==='ar' ? 'm_lang_ar' : 'm_lang_en'));
+  }
+
+  function applyTheme(th, skipSave, silent){
+    theme = (th==='dark') ? 'dark' : 'light';
+    if(theme==='dark'){ root.setAttribute('data-theme','dark'); } else { root.removeAttribute('data-theme'); }
+    var dict = I18N[lang], dark = theme==='dark';
+    $('themeBtn').setAttribute('aria-label', dark ? dict.themeToLight : dict.themeToDark);
+    if(!skipSave){ saveStr(KEY_THEME, theme); syncUI(); if(!silent) announce(t(dark ? 'm_dark' : 'm_light')); }
+  }
+
+  function applyA11y(){
+    root.style.setProperty('--fs', a11y.font + '%');
+    document.body.classList.toggle('hc', a11y.hc);
+    document.body.classList.toggle('rm', a11y.rm);
+    saveJSON(KEY_A11Y, a11y);
+    syncUI();
+  }
+  function setFont(v){ a11y.font=Math.min(150,Math.max(80,Math.round(v/10)*10)); applyA11y(); announce(t('m_font')+' '+a11y.font+'%'); }
+
+  /* ---------- التهيئة ---------- */
+  var savedA11y = loadJSON(KEY_A11Y);
+  if(savedA11y && typeof savedA11y==='object'){
+    a11y.font = Math.min(150, Math.max(80, Number(savedA11y.font)||100));
+    a11y.hc = !!savedA11y.hc;
+    a11y.rm = !!savedA11y.rm;
+  }
+  theme = loadStr(KEY_THEME)==='dark' ? 'dark' : 'light';
+  applyLang(loadStr(KEY_LANG) || 'ar', true);
+  applyA11y();
+  $('year').textContent = new Date().getFullYear();
+
+  /* ---------- الأحداث ---------- */
+  $('langBtn').addEventListener('click', function(){ applyLang(lang==='ar' ? 'en' : 'ar'); });
+  $('themeBtn').addEventListener('click', function(){ applyTheme(theme==='dark' ? 'light' : 'dark'); });
+  $('optAr').addEventListener('click', function(){ applyLang('ar'); });
+  $('optEn').addEventListener('click', function(){ applyLang('en'); });
+  $('optLight').addEventListener('click', function(){ applyTheme('light'); });
+  $('optDark').addEventListener('click', function(){ applyTheme('dark'); });
+
+  $('szPlus').addEventListener('click', function(){ setFont(a11y.font+10); });
+  $('szMinus').addEventListener('click', function(){ setFont(a11y.font-10); });
+  $('szReset').addEventListener('click', function(){ setFont(100); });
+  $('szRange').addEventListener('input', function(e){ a11y.font=Number(e.target.value); applyA11y(); });
+  $('szRange').addEventListener('change', function(e){ setFont(Number(e.target.value)); });
+
+  $('swHc').addEventListener('click', function(){ a11y.hc=!a11y.hc; applyA11y(); announce(t(a11y.hc ? 'm_hc_on' : 'm_hc_off')); });
+  $('swRm').addEventListener('click', function(){ a11y.rm=!a11y.rm; applyA11y(); announce(t(a11y.rm ? 'm_rm_on' : 'm_rm_off')); });
+
+  $('resetAll').addEventListener('click', function(){
+    a11y={ font:100, hc:false, rm:false }; theme='light';
+    applyA11y(); applyTheme('light', false, true); applyLang('ar', true);
+    announce(t('m_reset'));
+  });
+
+  /* ---------- التنقل ---------- */
+  var navMenu=$('navMenu'), menuToggle=$('menuToggle');
+  var moreItem=$('moreItem'), moreBtn=$('moreBtn');
+  menuToggle.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = navMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+  moreBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = moreItem.classList.toggle('open');
+    moreBtn.setAttribute('aria-expanded', String(open));
+  });
+  function closeAll(){ moreItem.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false'); }
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      closeAll();
+      navMenu.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* تمييز القسم الحالي في القائمة الجانبية + حركة الظهور */
+  var rail=document.querySelectorAll('.st-rail a');
+  var secs=Array.prototype.map.call(rail, function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ rail.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+en.target.id); }); }
+      });
+    }, { rootMargin:'-30% 0px -60% 0px' });
+    secs.forEach(function(s){ if(s) spy.observe(s); });
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold:.08 });
+    document.querySelectorAll('.reveal').forEach(function(n){ io.observe(n); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(n){ n.classList.add('in'); });
+  }
+
+  /* احتياط الشعار: إن لم تُحمَّل الصورة يظهر اسم الشركة نصاً */
+  var bl=$('brandLogo');
+  if(bl){
+    var img=bl.querySelector('img');
+    function fail(){ bl.classList.add('no-img'); }
+    img.addEventListener('error', fail);
+    if(img.complete && img.naturalWidth===0) fail();
+  }
+})();
+</script>
+</body>
+</html>

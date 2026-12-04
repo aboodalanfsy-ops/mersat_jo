@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <link rel="stylesheet" href="css/accessibility.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاضنة الأعمال | مرساة لحاضنات الأعمال والتدريب</title>
+<meta name="description" content="تعرّف على حاضنة الأعمال في مرساة: من الفكرة إلى مشروع أكثر وضوحاً وتنظيماً واستعداداً للنمو.">
+
+<!-- تطبيق الوضع المحفوظ قبل أول رسم لتجنب وميض الألوان -->
+<script>
+try{ if(localStorage.getItem('mersah_theme')==='dark'){ document.documentElement.setAttribute('data-theme','dark'); } }catch(e){}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/a11y.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   المتغيرات والهوية البصرية (مطابقة لبقية صفحات الموقع)
+   ===================================================== */
+:root{
+  --blue:#075A91; --green:#159B65; --turq:#35B8B0;
+  --light-blue:#EAF5FC; --light-green:#F0F8F3; --white:#FFFFFF; --text:#263746;
+  --head:#075A91;
+  --muted:#566776; --border:#d4e4ee; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:rgba(255,255,255,.94);
+  --radius:18px; --shadow:0 6px 22px rgba(7,90,145,.09); --shadow-hover:0 12px 30px rgba(7,90,145,.15);
+  --fs:100%; --font-head:'Cairo',sans-serif; --font-body:'IBM Plex Sans Arabic',sans-serif;
+}
+html[lang="en"]{ --font-head:'Inter',sans-serif; --font-body:'Inter',sans-serif; }
+html[data-theme="dark"]{
+  --light-blue:#0f2a3d; --light-green:#0f2b22; --text:#e5eef5; --head:#7cc7f2;
+  --muted:#a8bbc9; --border:#25445a; --bg:#0a1a26; --card:#112b3d; --header-bg:rgba(10,26,38,.94);
+  --shadow:0 6px 22px rgba(0,0,0,.35); --shadow-hover:0 12px 30px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+body.hc{
+  --blue:#003A63; --green:#006B3F; --turq:#007A74; --head:#003A63;
+  --light-blue:#FFFFFF; --light-green:#FFFFFF; --text:#000000; --muted:#000000;
+  --border:#000000; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:#FFFFFF; --shadow:none; --shadow-hover:none;
+}
+body.hc a{ text-decoration:underline; }
+body.hc .hero{ background:#fff; }
+body.hc .btn-primary,body.hc .site-footer,body.hc .cta,body.hc .ic-def{ background:#000 !important; color:#fff !important; }
+body.hc .cta *,body.hc .ic-def *{ color:#fff !important; }
+body.hc .ic-card,body.hc .ic-step-card,body.hc .ic-faq details,body.hc .ic-note,body.hc .a11y-panel,body.hc .logo-core{ border:2px solid #000; }
+
+/* =====================================================
+   الأساسيات
+   ===================================================== */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ font-size:var(--fs); scroll-behavior:smooth; }
+body{ margin:0; font-family:var(--font-body); color:var(--text); background:var(--bg); line-height:1.8; transition:background .3s,color .3s; }
+h1,h2,h3,h4{ font-family:var(--font-head); line-height:1.35; margin:0 0 .6em; color:var(--head); }
+p{ margin:0 0 1em; }
+a{ color:var(--head); }
+img,svg{ max-width:100%; }
+.container{ width:min(1180px,92%); margin-inline:auto; }
+.icon{ width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+
+:focus-visible{ outline:3px solid var(--turq); outline-offset:3px; border-radius:6px; }
+body.hc :focus-visible{ outline:4px solid #000; }
+.skip-link{ position:absolute; inset-inline-start:12px; top:-60px; background:var(--blue); color:#fff; padding:10px 18px; border-radius:8px; z-index:300; text-decoration:none; }
+.skip-link:focus{ top:12px; }
+
+.btn{ display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1.6rem; border-radius:999px; font-family:var(--font-head); font-weight:700; font-size:1rem; text-decoration:none; border:2px solid transparent; cursor:pointer; transition:transform .2s, box-shadow .2s, background .2s; }
+.btn:hover{ transform:translateY(-2px); box-shadow:var(--shadow-hover); }
+.btn-primary{ background:var(--blue); color:#fff; }
+.btn-green{ background:var(--green); color:#fff; }
+.btn-outline{ background:transparent; color:var(--head); border-color:var(--head); }
+.btn-light{ background:#fff; color:#075A91; }
+.btn .icon{ width:20px; height:20px; }
+
+/* =====================================================
+   الترويسة
+   ===================================================== */
+.site-header{ position:sticky; top:0; z-index:200; background:var(--header-bg); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+body.hc .site-header{ border-bottom:2px solid #000; }
+.nav-wrap{ display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:76px; }
+.brand{ display:flex; align-items:center; text-decoration:none; }
+.brand-logo{ display:flex; align-items:center; background:#fff; border-radius:14px; padding:5px 10px; box-shadow:0 2px 10px rgba(7,90,145,.12); transition:transform .3s, box-shadow .3s; animation:fadeDown .7s ease both; }
+.brand:hover .brand-logo{ transform:scale(1.04); box-shadow:0 6px 18px rgba(7,90,145,.22); }
+.brand-logo img{ display:block; height:50px; width:auto; object-fit:contain; }
+.brand-fallback{ display:none; font:800 1.1rem var(--font-head); color:#075A91; padding:.3rem .4rem; }
+.brand-logo.no-img img{ display:none; }
+.brand-logo.no-img .brand-fallback{ display:block; }
+
+.nav-menu{ display:flex; align-items:center; gap:.1rem; list-style:none; margin:0; padding:0; }
+.nav-menu a,.nav-menu button.nav-more{ display:block; padding:.5rem .8rem; border-radius:10px; text-decoration:none; color:var(--text); font:500 .94rem var(--font-body); background:none; border:0; cursor:pointer; }
+.nav-menu a:hover,.nav-more:hover,.nav-menu a[aria-current="page"]{ background:var(--light-blue); color:var(--head); }
+.nav-menu a[aria-current="page"]{ font-weight:700; box-shadow:inset 0 -3px 0 var(--green); }
+.has-sub{ position:relative; }
+.submenu{ display:none; position:absolute; inset-inline-start:0; top:100%; min-width:210px; background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:.5rem; list-style:none; margin:0; }
+.has-sub.open .submenu{ display:block; }
+
+.nav-tools{ display:flex; align-items:center; gap:.5rem; }
+.tool-btn{ border:1.5px solid var(--border); background:var(--card); color:var(--head); border-radius:999px; padding:.45rem .9rem; font:600 .9rem var(--font-body); cursor:pointer; display:inline-flex; align-items:center; gap:.4rem; transition:background .2s; }
+.tool-btn:hover{ background:var(--light-blue); }
+.tool-btn[aria-pressed="true"]{ background:var(--blue); color:#fff; border-color:var(--blue); }
+.tool-btn .icon{ width:18px; height:18px; }
+.menu-toggle{ display:none; }
+.theme-btn .i-sun{ display:none; }
+html[data-theme="dark"] .theme-btn .i-sun{ display:block; }
+html[data-theme="dark"] .theme-btn .i-moon{ display:none; }
+
+/* =====================================================
+   الواجهة الرئيسية
+   ===================================================== */
+.hero{ position:relative; overflow:hidden; padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(3rem,6vw,5rem); background:linear-gradient(160deg,var(--light-blue) 0%,var(--bg) 52%,var(--light-green) 100%); }
+.hero-grid{ position:relative; z-index:1; display:grid; grid-template-columns:1.1fr .9fr; gap:2.5rem; align-items:center; }
+.hero-text > *{ animation:rise .8s ease both; }
+.hero-text > :nth-child(2){ animation-delay:.1s; } .hero-text > :nth-child(3){ animation-delay:.2s; } .hero-text > :nth-child(4){ animation-delay:.3s; } .hero-text > :nth-child(5){ animation-delay:.4s; }
+.crumbs{ font-size:.9rem; color:var(--muted); margin-bottom:.8rem; }
+.crumbs a{ text-decoration:none; } .crumbs a:hover{ text-decoration:underline; }
+.eyebrow{ display:inline-block; background:var(--card); border:1px solid var(--border); color:var(--green); font-weight:600; padding:.3rem 1rem; border-radius:999px; font-size:.9rem; margin-bottom:1rem; }
+.hero h1{ font-size:clamp(1.9rem,4vw,2.9rem); font-weight:800; }
+.hero h1 .accent{ display:block; background:linear-gradient(90deg,var(--green),var(--turq)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero p.lead{ font-size:1.08rem; color:var(--muted); max-width:610px; }
+.hero-actions{ display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.4rem; }
+
+.stage{ position:relative; width:min(380px,100%); aspect-ratio:1; margin-inline:auto; display:grid; place-items:center; animation:fadeIn 1.1s ease both; }
+.glow{ position:absolute; inset:12%; border-radius:50%; background:radial-gradient(circle,rgba(53,184,176,.45),rgba(21,155,101,.18) 45%,transparent 70%); animation:pulse 5s ease-in-out infinite; }
+.ring{ position:absolute; border-radius:50%; border:1.5px dashed var(--turq); opacity:.55; }
+.ring.r1{ inset:6%; animation:spin 60s linear infinite; }
+.ring.r2{ inset:-2%; border-style:solid; border-color:rgba(7,90,145,.22); animation:spin 90s linear infinite reverse; }
+.ring.r3{ inset:19%; border-color:var(--green); opacity:.4; animation:spin 45s linear infinite; }
+.orbit{ position:absolute; inset:6%; border-radius:50%; animation:spin 28s linear infinite; }
+.orbit i{ position:absolute; top:-7px; inset-inline-start:calc(50% - 7px); width:14px; height:14px; border-radius:50%; background:var(--green); box-shadow:0 0 14px 3px rgba(21,155,101,.55); }
+.orbit.o2{ inset:19%; animation-duration:19s; animation-direction:reverse; }
+.orbit.o2 i{ background:var(--turq); box-shadow:0 0 14px 3px rgba(53,184,176,.6); width:11px; height:11px; }
+.logo-core{ position:relative; z-index:2; width:56%; background:#fff; border-radius:30px; padding:1.3rem; display:grid; place-items:center; box-shadow:0 0 0 8px rgba(255,255,255,.55), 0 18px 50px rgba(7,90,145,.28), 0 0 60px rgba(53,184,176,.35); animation:float 6s ease-in-out infinite; transition:box-shadow .4s; }
+.logo-core:hover{ box-shadow:0 0 0 8px rgba(255,255,255,.7), 0 22px 60px rgba(7,90,145,.34), 0 0 80px rgba(53,184,176,.55); }
+.logo-core img{ display:block; width:100%; height:auto; object-fit:contain; }
+.logo-core .brand-fallback{ font-size:1.6rem; }
+.logo-core.no-img img{ display:none; } .logo-core.no-img .brand-fallback{ display:block; }
+.chip{ position:absolute; z-index:3; display:inline-flex; align-items:center; gap:.4rem; background:var(--card); color:var(--head); border:1px solid var(--border); border-radius:999px; padding:.35rem .85rem; font:600 .85rem var(--font-body); box-shadow:var(--shadow); animation:float 7s ease-in-out infinite; }
+.chip .icon{ width:16px; height:16px; color:var(--green); }
+.chip.c1{ top:4%; inset-inline-start:2%; } .chip.c2{ top:14%; inset-inline-end:-2%; animation-delay:-2s; }
+.chip.c3{ bottom:6%; inset-inline-start:0; animation-delay:-4s; }
+
+/* =====================================================
+   الأقسام
+   ===================================================== */
+section{ padding:clamp(3rem,6vw,5rem) 0; }
+.section-alt{ background:var(--light-blue); }
+.section-head{ max-width:720px; margin:0 auto 2.4rem; text-align:center; }
+.h2{ font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; }
+.section-head p{ color:var(--muted); }
+.kicker{ color:var(--green); font-weight:700; font-size:.95rem; display:block; margin-bottom:.3rem; }
+.split{ display:grid; grid-template-columns:1.05fr .95fr; gap:3rem; align-items:center; }
+.split p.txt{ color:var(--muted); font-size:1.03rem; }
+
+/* بطاقة التعريف */
+.ic-def{ position:relative; overflow:hidden; border-radius:26px; padding:2rem; color:#fff; background:linear-gradient(145deg,#075A91,#0b7bb8 58%,#35B8B0); isolation:isolate; }
+.ic-def::before{ content:""; position:absolute; z-index:-1; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.1); top:-90px; inset-inline-end:-70px; }
+.ic-def::after{ content:""; position:absolute; z-index:-1; width:150px; height:150px; border-radius:50%; border:2px solid rgba(255,255,255,.2); bottom:-50px; inset-inline-start:-40px; }
+.ic-def h3{ color:#fff; font-size:1.2rem; }
+.ic-def ul{ list-style:none; margin:0; padding:0; display:grid; gap:.8rem; }
+.ic-def li{ display:flex; gap:.7rem; align-items:flex-start; }
+.ic-def li .icon{ color:#bff3ee; margin-top:.25rem; width:22px; height:22px; }
+
+/* بطاقات عامة */
+.ic-grid{ display:grid; gap:1.2rem; }
+.ic-4{ grid-template-columns:repeat(4,1fr); }
+.ic-3{ grid-template-columns:repeat(3,1fr); }
+.ic-card{ position:relative; overflow:hidden; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem 1.3rem; box-shadow:var(--shadow); transition:transform .25s, box-shadow .25s, border-color .25s; }
+.ic-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-hover); border-color:var(--turq); }
+.ic-card .ico{ width:52px; height:52px; border-radius:15px; display:grid; place-items:center; background:var(--light-blue); color:var(--head); margin-bottom:1rem; }
+.ic-card:nth-child(even) .ico{ background:var(--light-green); color:var(--green); }
+.ic-card h3{ font-size:1.07rem; }
+.ic-card p{ color:var(--muted); font-size:.93rem; margin:0; line-height:1.7; }
+.ic-tag{ display:inline-block; margin-top:.8rem; background:var(--light-green); color:var(--green); border:1px solid var(--green); border-radius:999px; padding:.05rem .75rem; font-size:.78rem; font-weight:700; }
+.ic-note{ display:flex; gap:.7rem; align-items:flex-start; max-width:820px; margin:1.8rem auto 0; background:var(--card); border:1px dashed var(--turq); border-radius:14px; padding:.9rem 1.2rem; font-size:.9rem; color:var(--muted); }
+.ic-note .icon{ color:var(--turq); width:22px; height:22px; margin-top:.15rem; }
+
+/* رحلة صاحب المشروع (خمس مراحل) */
+.ic-timeline{ position:relative; list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,1fr); gap:1.1rem; }
+.ic-step{ position:relative; }
+.ic-node{ position:relative; z-index:2; width:64px; height:64px; margin-inline:auto; border-radius:50%; display:grid; place-items:center; background:var(--card); color:var(--head); border:3px solid var(--turq); box-shadow:0 0 0 6px var(--bg); transition:transform .3s; }
+.section-alt .ic-node{ box-shadow:0 0 0 6px var(--light-blue); }
+.ic-step:hover .ic-node{ transform:scale(1.08); }
+.ic-step:not(:last-child)::after{ content:""; position:absolute; z-index:1; top:30px; height:4px; inset-inline-start:50%; width:calc(100% + 1.1rem); background:linear-gradient(90deg,var(--turq),var(--green)); border-radius:4px; opacity:.7; }
+.ic-step-card{ position:relative; margin-top:1rem; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.3rem 1.1rem; box-shadow:var(--shadow); height:calc(100% - 4.6rem); overflow:hidden; transition:transform .3s, box-shadow .3s; }
+.ic-step:hover .ic-step-card{ transform:translateY(-4px); box-shadow:var(--shadow-hover); }
+.ic-num{ position:absolute; top:-.2rem; inset-inline-end:.7rem; font:800 3.4rem/1 var(--font-head); color:var(--turq); opacity:.18; pointer-events:none; }
+.ic-step-card h3{ font-size:1rem; }
+.ic-step-card p{ font-size:.88rem; color:var(--muted); margin:0; line-height:1.7; }
+.ic-final .ic-node{ background:linear-gradient(135deg,var(--blue),var(--green)); color:#fff; border-color:#fff; }
+
+/* الفوائد */
+.ic-benefits{ grid-template-columns:repeat(3,1fr); }
+.ic-benefit{ display:flex; gap:1rem; align-items:flex-start; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; transition:transform .25s, border-color .25s; }
+.ic-benefit:hover{ transform:translateY(-3px); border-color:var(--turq); }
+.ic-benefit .ico{ width:46px; height:46px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(135deg,var(--light-blue),var(--light-green)); color:var(--green); border:1.5px solid var(--turq); flex:none; }
+.ic-benefit h3{ font-size:1rem; margin-bottom:.2rem; }
+.ic-benefit p{ font-size:.9rem; color:var(--muted); margin:0; line-height:1.65; }
+
+/* الأسئلة الشائعة */
+.ic-faq{ max-width:820px; margin-inline:auto; display:grid; gap:.8rem; }
+.ic-faq details{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:0 1.2rem; transition:border-color .2s; }
+.ic-faq details[open]{ border-color:var(--turq); }
+.ic-faq summary{ cursor:pointer; list-style:none; padding:1rem 0; font:700 1rem var(--font-head); color:var(--head); display:flex; justify-content:space-between; gap:1rem; align-items:center; }
+.ic-faq summary::-webkit-details-marker{ display:none; }
+.ic-faq summary::after{ content:"+"; font-size:1.4rem; line-height:1; color:var(--green); flex:none; }
+.ic-faq details[open] summary::after{ content:"−"; }
+.ic-faq details p{ color:var(--muted); padding-bottom:1rem; margin:0; }
+
+.cta{ background:linear-gradient(120deg,var(--blue),var(--green)); color:#fff; text-align:center; border-radius:30px; padding:clamp(2rem,5vw,3.5rem); }
+.cta h2{ color:#fff; font-size:clamp(1.5rem,3vw,2.1rem); }
+.cta p{ max-width:560px; margin-inline:auto; }
+.cta .hero-actions{ justify-content:center; }
+
+/* =====================================================
+   التذييل
+   ===================================================== */
+.site-footer{ background:#06334f; color:#dbe9f3; padding:3.5rem 0 1.5rem; }
+html[data-theme="dark"] .site-footer{ background:#06121b; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:2rem; }
+.site-footer h3{ color:#fff; font-size:1.05rem; }
+.site-footer a{ color:#dbe9f3; text-decoration:none; }
+.site-footer a:hover{ color:#fff; text-decoration:underline; }
+.site-footer ul{ list-style:none; margin:0; padding:0; display:grid; gap:.4rem; }
+.footer-contact li{ display:flex; gap:.6rem; align-items:flex-start; }
+.footer-contact .icon{ width:20px; height:20px; margin-top:.3rem; color:var(--turq); }
+.footer-bottom{ border-top:1px solid rgba(255,255,255,.15); margin-top:2.5rem; padding-top:1.2rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; font-size:.9rem; }
+
+/* لوحة إمكانية الوصول */
+.a11y-fab{ position:fixed; inset-inline-start:18px; bottom:18px; z-index:250; width:54px; height:54px; border-radius:50%; border:0; background:var(--blue); color:#fff; cursor:pointer; box-shadow:0 8px 22px rgba(0,0,0,.28); display:grid; place-items:center; }
+.a11y-panel{ position:fixed; inset-inline-start:18px; bottom:84px; z-index:250; width:min(320px,calc(100vw - 36px)); background:var(--card); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow-hover); padding:1.2rem; display:none; }
+.a11y-panel.open{ display:block; }
+.a11y-panel h2{ font-size:1.05rem; }
+.a11y-row{ display:flex; gap:.5rem; margin-bottom:.8rem; flex-wrap:wrap; }
+.a11y-row .tool-btn{ flex:1; justify-content:center; }
+.a11y-link{ font-weight:600; }
+
+/* الحركة */
+.reveal{ opacity:0; transform:translateY(20px); transition:opacity .7s, transform .7s; }
+.reveal.in{ opacity:1; transform:none; }
+.ic-grid .reveal:nth-child(2){ transition-delay:.08s; } .ic-grid .reveal:nth-child(3){ transition-delay:.16s; } .ic-grid .reveal:nth-child(4){ transition-delay:.24s; }
+.ic-timeline .reveal:nth-child(2){ transition-delay:.1s; } .ic-timeline .reveal:nth-child(3){ transition-delay:.2s; } .ic-timeline .reveal:nth-child(4){ transition-delay:.3s; } .ic-timeline .reveal:nth-child(5){ transition-delay:.4s; }
+@keyframes rise{ from{ opacity:0; transform:translateY(22px); } to{ opacity:1; transform:none; } }
+@keyframes fadeIn{ from{ opacity:0; transform:scale(.94); } to{ opacity:1; transform:none; } }
+@keyframes fadeDown{ from{ opacity:0; transform:translateY(-14px); } to{ opacity:1; transform:none; } }
+@keyframes float{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-14px); } }
+@keyframes pulse{ 0%,100%{ transform:scale(1); opacity:.85; } 50%{ transform:scale(1.1); opacity:1; } }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+body.rm *,body.rm *::before,body.rm *::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+body.rm .reveal{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1; transform:none; }
+}
+
+/* =====================================================
+   التجاوب
+   ===================================================== */
+@media (max-width:1060px){
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .nav-menu a,.nav-menu button.nav-more{ padding:.5rem .55rem; font-size:.88rem; }
+  .ic-4{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:900px){
+  .menu-toggle{ display:inline-flex; }
+  .nav-menu{ display:none; position:absolute; inset-inline:0; top:100%; background:var(--card); flex-direction:column; align-items:stretch; padding:1rem 4%; border-bottom:1px solid var(--border); box-shadow:var(--shadow); max-height:75vh; overflow:auto; }
+  .nav-menu.open{ display:flex; }
+  .submenu{ position:static; box-shadow:none; border:0; padding-inline-start:1rem; }
+  .hero-grid,.split{ grid-template-columns:1fr; gap:2.2rem; }
+  .stage{ width:min(320px,100%); order:-1; }
+  .ic-3,.ic-benefits{ grid-template-columns:1fr 1fr; }
+  /* الرحلة تتحول إلى مسار رأسي */
+  .ic-timeline{ grid-template-columns:1fr; gap:1.3rem; }
+  .ic-step{ padding-inline-start:84px; }
+  .ic-node{ position:absolute; top:0; inset-inline-start:0; margin:0; }
+  .ic-step:not(:last-child)::after{ top:64px; height:calc(100% - 64px + 1.3rem); width:4px; inset-inline-start:30px; background:linear-gradient(180deg,var(--turq),var(--green)); }
+  .ic-step-card{ margin-top:0; height:auto; }
+}
+@media (max-width:640px){
+  .footer-grid{ grid-template-columns:1fr; }
+  .brand-logo img{ height:42px; }
+  .chip{ font-size:.75rem; padding:.25rem .65rem; }
+  .ic-4,.ic-3,.ic-benefits{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">تخطي إلى المحتوى الرئيسي</a>
+
+<!-- رموز SVG المشتركة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6M9 11h6"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21 19"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 4-2 5 1 0 3.7-.5 5-2"/><path d="M12 15l-3-3a14 14 0 0 1 5-8 14 14 0 0 1 6-1 14 14 0 0 1-1 6 14 14 0 0 1-8 5z"/><circle cx="15.5" cy="8.5" r="1.3"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-8"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5C14 8.7 13.1 8.3 12 8.3c-1.4 0-2.5.7-2.5 1.8 0 2.4 5 1.3 5 3.8 0 1.1-1.1 1.8-2.5 1.8-1.2 0-2.1-.4-2.6-1.2M12 6.5v1.8M12 15.7v1.8"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-seed" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 2 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0l-3.5 6M12 14l3.5 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- ============ الترويسة (مطابقة للصفحات السابقة، «حاضنة الأعمال» هي الصفحة النشطة) ============ -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="مرساة — الصفحة الرئيسية" data-i18n-aria="brandAria">
+      <span class="brand-logo" id="brandLogo">
+        <img src="images/logo_mersah.png" alt="شعار مرساة لحاضنات الأعمال والتدريب" data-i18n-alt="logoAlt">
+        <span class="brand-fallback" data-i18n="brand">مرساة</span>
+      </span>
+    </a>
+
+    <nav aria-label="القائمة الرئيسية" data-i18n-aria="navLabel" style="display:contents">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+        <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+        <li><a href="programs.html" data-i18n="nav_programs">البرامج</a></li>
+        <li><a href="incubator.html" aria-current="page" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+        <li><a href="tasks.html" data-i18n="nav_tasks">المهام الدراسية</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
+        <li class="has-sub" id="moreItem">
+          <button type="button" class="nav-more" id="moreBtn" aria-expanded="false" aria-haspopup="true" data-i18n="nav_more">المزيد ▾</button>
+          <ul class="submenu">
+            <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+            <li><a href="team.html" data-i18n="nav_team">فريق العمل</a></li>
+            <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+                        <li><a href="accessibility.html" data-i18n="nav_access">إمكانية الوصول</a></li>
+
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-tools">
+      <button type="button" class="tool-btn theme-btn" id="themeBtn" aria-label="تفعيل الوضع الداكن">
+        <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button type="button" class="tool-btn" id="langBtn" aria-label="تغيير اللغة">
+        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+        <span id="langLabel">English</span>
+      </button>
+      <button type="button" class="tool-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu" data-i18n-aria="menuAria" aria-label="القائمة">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ 1) الواجهة الرئيسية ============ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <nav class="crumbs" aria-label="مسار التنقل" data-i18n-aria="crumbsLabel"><a href="index.html" data-i18n="nav_home">الرئيسية</a> / <span data-i18n="nav_incubator">حاضنة الأعمال</span></nav>
+        <span class="eyebrow" data-i18n="hero_eyebrow">حاضنة الأعمال</span>
+        <h1 id="heroTitle"><span data-i18n="hero_title_a">من الفكرة</span> <span class="accent" data-i18n="hero_title_b">إلى مشروع يصنع المستقبل</span></h1>
+        <p class="lead" data-i18n="hero_lead">حاضنة الأعمال في مرساة بيئة تدعم أصحاب الأفكار والمشاريع الناشئة، لتساعدهم على الانتقال من فكرة أولية إلى مشروع أكثر وضوحاً وتنظيماً واستعداداً للنمو، عبر التوجيه والتأهيل والاستشارات.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="contact.html"><span data-i18n="hero_btn1">تواصل واستفسر</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline" href="methodology.html" data-i18n="hero_btn2">منهجية الاحتضان</a>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="ring r2" aria-hidden="true"></div>
+        <div class="ring r1" aria-hidden="true"></div>
+        <div class="ring r3" aria-hidden="true"></div>
+        <div class="orbit" aria-hidden="true"><i></i></div>
+        <div class="orbit o2" aria-hidden="true"><i></i></div>
+        <div class="logo-core" id="heroLogo">
+          <img src="images/logo_mersah.png" alt="شعار مرساة لحاضنات الأعمال والتدريب" data-i18n-alt="logoAlt">
+          <span class="brand-fallback" data-i18n="brand">مرساة</span>
+        </div>
+        <span class="chip c1"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span data-i18n="chip_1">فكرة</span></span>
+        <span class="chip c2"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="chip_2">نموذج عمل</span></span>
+        <span class="chip c3"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg><span data-i18n="chip_3">نمو</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2) ما هي حاضنة الأعمال؟ ============ -->
+  <section aria-labelledby="whatTitle">
+    <div class="container split">
+      <div class="reveal">
+        <span class="kicker" data-i18n="what_kicker">التعريف</span>
+        <h2 class="h2" id="whatTitle" data-i18n="what_title">ما هي حاضنة الأعمال؟</h2>
+        <p class="txt" data-i18n="what_p1">حاضنة الأعمال جهة تحتضن أصحاب الأفكار والمشاريع الناشئة في بداياتهم، وتساعدهم على تطوير مشاريعهم من خلال التوجيه والتأهيل والاستشارات والخدمات المناسبة.</p>
+        <p class="txt" data-i18n="what_p2">الهدف أن يكون صاحب المشروع أكثر وضوحاً في رؤيته وأكثر استعداداً لخطواته القادمة.</p>
+        <a class="btn btn-green" href="about.html" data-i18n="what_btn">تعرّف على مرساة</a>
+      </div>
+      <aside class="ic-def reveal" aria-labelledby="defTitle">
+        <h3 id="defTitle" data-i18n="def_title">الاحتضان في مرساة</h3>
+        <ul>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="def_1">حاضنات لدعم الأعمال وتمكين الشباب.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="def_2">مسرّعة أعمال توفّر مكاتب عمل مشتركة.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="def_3">دعم قانوني وتأسيسي وإرشاد مالي للمشاريع المؤهلة.</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 3) ماذا تقدم حاضنة مرساة؟ ============ -->
+  <section class="section-alt" aria-labelledby="offerTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="offer_kicker">مجالات الدعم</span>
+        <h2 class="h2" id="offerTitle" data-i18n="offer_title">ماذا تقدّم حاضنة مرساة؟</h2>
+        <p data-i18n="offer_sub">مجالات يمكن أن تساعد بها الحاضنة أصحاب الأفكار والمشاريع.</p>
+      </div>
+      <div class="ic-grid ic-4">
+        <article class="ic-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></div><h3 data-i18n="o1_t">تطوير الأفكار الريادية</h3><p data-i18n="o1_d">مساعدة صاحب الفكرة على توضيحها وصقلها.</p></article>
+        <article class="ic-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></div><h3 data-i18n="o2_t">الاستشارات والتوجيه</h3><p data-i18n="o2_d">توجيه واستشارات تساعد على اتخاذ قرارات أفضل.</p></article>
+        <article class="ic-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div><h3 data-i18n="o3_t">تطوير نماذج الأعمال</h3><p data-i18n="o3_d">بناء تصور واضح لكيفية عمل المشروع وتحقيق قيمته.</p></article>
+        <article class="ic-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div><h3 data-i18n="o4_t">دراسة الجدوى الأولية</h3><p data-i18n="o4_d">النظر المبدئي في جدوى الفكرة قبل المضي بها.</p></article>
+        <article class="ic-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></div><h3 data-i18n="o5_t">فهم احتياجات السوق</h3><p data-i18n="o5_d">التحقق من حاجة السوق المستهدف والعملاء.</p></article>
+        <article class="ic-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></div><h3 data-i18n="o6_t">دعم التأسيس</h3><p data-i18n="o6_d">دعم قانوني وتأسيسي لتأسيس المشروع وتطويره.</p><span class="ic-tag" data-i18n="tag_acc">ضمن مسرّعة أعمال مرساة</span></article>
+        <article class="ic-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-coin"/></svg></div><h3 data-i18n="o7_t">الإرشاد المالي والإداري</h3><p data-i18n="o7_d">إرشاد في الجوانب المالية والإدارية للمشروع.</p><span class="ic-tag" data-i18n="tag_acc">ضمن مسرّعة أعمال مرساة</span></article>
+        <article class="ic-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></div><h3 data-i18n="o8_t">الربط بالخبراء والداعمين</h3><p data-i18n="o8_d">ربط المشاريع بالخبراء والجهات الداعمة عند توفر ذلك.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4) رحلة صاحب المشروع ============ -->
+  <section aria-labelledby="journeyTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="j_kicker">الرحلة</span>
+        <h2 class="h2" id="journeyTitle" data-i18n="j_title">رحلة صاحب المشروع داخل الحاضنة</h2>
+        <p data-i18n="j_sub">صورة مبسطة للمراحل التي قد يمر بها صاحب المشروع.</p>
+      </div>
+      <ol class="ic-timeline">
+        <li class="ic-step reveal"><span class="ic-node"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></span><div class="ic-step-card"><span class="ic-num" aria-hidden="true">01</span><h3 data-i18n="s1_t">تقديم الفكرة</h3><p data-i18n="s1_d">يعرض صاحب الفكرة مشروعه ليتعرّف الفريق عليه.</p></div></li>
+        <li class="ic-step reveal"><span class="ic-node"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><div class="ic-step-card"><span class="ic-num" aria-hidden="true">02</span><h3 data-i18n="s2_t">تقييم الفكرة واحتياجاتها</h3><p data-i18n="s2_d">النظر في الفكرة وما تحتاجه من دعم وتطوير.</p></div></li>
+        <li class="ic-step reveal"><span class="ic-node"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><div class="ic-step-card"><span class="ic-num" aria-hidden="true">03</span><h3 data-i18n="s3_t">تطوير نموذج العمل</h3><p data-i18n="s3_d">بناء تصور واضح لكيفية عمل المشروع.</p></div></li>
+        <li class="ic-step reveal"><span class="ic-node"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><div class="ic-step-card"><span class="ic-num" aria-hidden="true">04</span><h3 data-i18n="s4_t">الإرشاد والتوجيه</h3><p data-i18n="s4_d">ملاحظات واستشارات تساعد على تحسين القرارات.</p></div></li>
+        <li class="ic-step ic-final reveal"><span class="ic-node"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg></span><div class="ic-step-card"><span class="ic-num" aria-hidden="true">05</span><h3 data-i18n="s5_t">التطوير والاستعداد للنمو</h3><p data-i18n="s5_d">تنظيم الخطوات التالية للمشروع.</p></div></li>
+      </ol>
+      <div class="hero-actions reveal" style="justify-content:center"><a class="btn btn-outline" href="methodology.html" data-i18n="j_btn">منهجية الاحتضان</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 5) لماذا تحتاج إلى حاضنة أعمال؟ ============ -->
+  <section class="section-alt" aria-labelledby="whyTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="why_kicker">الفوائد</span>
+        <h2 class="h2" id="whyTitle" data-i18n="why_title">لماذا تحتاج إلى حاضنة أعمال؟</h2>
+        <p data-i18n="why_sub">فوائد محتملة للاستفادة من بيئة داعمة في بداية المشروع.</p>
+      </div>
+      <div class="ic-grid ic-benefits">
+        <article class="ic-benefit reveal"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><div><h3 data-i18n="b1_t">توجيه أفضل</h3><p data-i18n="b1_d">توجيه يساعد على اتخاذ قرارات أوضح.</p></div></article>
+        <article class="ic-benefit reveal"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><div><h3 data-i18n="b2_t">أفكار منظمة</h3><p data-i18n="b2_d">تنظيم الأفكار وتحويلها إلى خطط أوضح.</p></div></article>
+        <article class="ic-benefit reveal"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><div><h3 data-i18n="b3_t">فهم السوق</h3><p data-i18n="b3_d">فهم احتياجات السوق والعملاء.</p></div></article>
+        <article class="ic-benefit reveal"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><h3 data-i18n="b4_t">بداية أقل عشوائية</h3><p data-i18n="b4_d">تقليل العشوائية في بداية المشروع.</p></div></article>
+        <article class="ic-benefit reveal"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><div><h3 data-i18n="b5_t">الخبرات والاستشارات</h3><p data-i18n="b5_d">الاستفادة من الخبرات والاستشارات المتاحة.</p></div></article>
+        <article class="ic-benefit reveal"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span><div><h3 data-i18n="b6_t">فرص نمو أوسع</h3><p data-i18n="b6_d">تعزيز فرص تطوير المشروع ونموه، دون ضمان نتائج.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6) لمن تناسب الحاضنة؟ ============ -->
+  <section aria-labelledby="whoTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="who_kicker">الفئات المستهدفة</span>
+        <h2 class="h2" id="whoTitle" data-i18n="who_title">لمن تناسب الحاضنة؟</h2>
+      </div>
+      <div class="ic-grid ic-4">
+        <article class="ic-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></div><h3 data-i18n="p1_t">أصحاب الأفكار الجديدة</h3><p data-i18n="p1_d">من لديهم فكرة ويريدون معرفة كيف يبدؤون بها.</p></article>
+        <article class="ic-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-seed"/></svg></div><h3 data-i18n="p2_t">رواد الأعمال المبتدئون</h3><p data-i18n="p2_d">من يخطون خطواتهم الأولى في عالم الأعمال.</p></article>
+        <article class="ic-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg></div><h3 data-i18n="p3_t">أصحاب المشاريع الناشئة</h3><p data-i18n="p3_d">من بدأوا مشاريعهم ويحتاجون إلى توجيه ودعم.</p></article>
+        <article class="ic-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></div><h3 data-i18n="p4_t">الراغبون في التطوير والتوسع</h3><p data-i18n="p4_d">أصحاب مشاريع قائمة يسعون إلى تطويرها.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7) الأسئلة الشائعة ============ -->
+  <section class="section-alt" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="faq_kicker">أسئلة شائعة</span>
+        <h2 class="h2" id="faqTitle" data-i18n="faq_title">الأسئلة الشائعة</h2>
+      </div>
+      <div class="ic-faq reveal">
+        <details><summary data-i18n="q1">ما المقصود بحاضنة الأعمال؟</summary><p data-i18n="a1">بيئة داعمة تساعد أصحاب الأفكار والمشاريع الناشئة على تطوير مشاريعهم من خلال التوجيه والتأهيل والاستشارات والخدمات المناسبة.</p></details>
+        <details><summary data-i18n="q2">هل يمكن لصاحب فكرة غير مكتملة الاستفادة من الحاضنة؟</summary><p data-i18n="a2">الحاضنات تتوجه عادةً إلى أصحاب الأفكار في مراحلها المبكرة. أما شروط الاستفادة في مرساة فتوضحها الشركة عند التواصل.</p></details>
+        <details><summary data-i18n="q3">هل الحاضنة مخصصة للمشاريع الجديدة فقط؟</summary><p data-i18n="a3">تتوجه الحاضنة إلى أصحاب الأفكار والمشاريع الناشئة، وإلى من يرغبون في تطوير مشاريعهم. لمعرفة مدى ملاءمة حالتك تواصل مع مرساة.</p></details>
+        <details><summary data-i18n="q4">كيف يمكنني الاستفسار عن خدمات الحاضنة؟</summary><p data-i18n="a4">تواصل مع مرساة عبر الهاتف +962 7 8808 8441 أو البريد mersahh765@gmail.com أو صفحة التواصل. لا تُعرض هنا شروط قبول أو رسوم أو مدد احتضان.</p></details>
+        <details><summary data-i18n="q5">هل يمكن التواصل مع مرساة قبل امتلاك مشروع قائم؟</summary><p data-i18n="a5">نعم، يمكنك التواصل للاستفسار حتى لو كنت في مرحلة الفكرة، وسيوضح لك الفريق المعلومات المتاحة.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8) القسم الختامي ============ -->
+  <section aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta reveal">
+        <h2 id="ctaTitle" data-i18n="cta_title">هل لديك فكرة تستحق أن تتحول إلى مشروع؟</h2>
+        <p data-i18n="cta_text">تواصل مع مرساة للتعرف على خدمات الحاضنة، وكيف يمكن أن تبدأ رحلتك.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="contact.html" data-i18n="cta_btn">تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ التذييل ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</h3>
+        <p data-i18n="foot_about">برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.</p>
+      </div>
+      <div>
+        <h3 data-i18n="foot_links">روابط الموقع</h3>
+        <ul>
+          <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+          <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+          <li><a href="programs.html" data-i18n="nav_programs">البرامج</a></li>
+          <li><a href="incubator.html" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+          <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_more">المزيد</h3>
+        <ul>
+          <li><a href="tasks.html" data-i18n="nav_tasks">المهام الدراسية</a></li>
+          <li><a href="team.html" data-i18n="nav_team">فريق العمل</a></li>
+          <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+          <li><a href="accessibility.html" data-i18n="nav_access">إمكانية الوصول</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_contact">معلومات التواصل</h3>
+        <ul class="footer-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="address">شارع الملكة رانيا، عمّان، الأردن</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+962788088441" dir="ltr">+962 7 8808 8441</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:mersahh765@gmail.com">mersahh765@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span><span data-i18n="rights">جميع الحقوق محفوظة</span> © <span id="year"></span> <span data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</span></span>
+      <a href="login.html" data-i18n="admin">دخول المسؤول</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ أدوات إمكانية الوصول ============ -->
+<button type="button" class="a11y-fab" id="a11yFab" aria-expanded="false" aria-controls="a11yPanel" data-i18n-aria="a11yOpen" aria-label="إعدادات إمكانية الوصول">
+  <svg class="icon" aria-hidden="true"><use href="#i-access"/></svg>
+</button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yTitle">
+  <h2 id="a11yTitle" data-i18n="a11y_title">إمكانية الوصول</h2>
+  <div class="a11y-row" role="group" aria-label="حجم الخط" data-i18n-aria="a11y_font">
+    <button type="button" class="tool-btn" id="fontMinus" data-i18n-aria="a11y_smaller" aria-label="تصغير الخط">A−</button>
+    <button type="button" class="tool-btn" id="fontReset" data-i18n="a11y_reset">الافتراضي</button>
+    <button type="button" class="tool-btn" id="fontPlus" data-i18n-aria="a11y_bigger" aria-label="تكبير الخط">A+</button>
+  </div>
+  <div class="a11y-row">
+    <button type="button" class="tool-btn" id="hcBtn" aria-pressed="false" data-i18n="a11y_contrast">تباين مرتفع</button>
+    <button type="button" class="tool-btn" id="rmBtn" aria-pressed="false" data-i18n="a11y_motion">تقليل الحركة</button>
+  </div>
+  <div class="a11y-row">
+    <button type="button" class="tool-btn theme-btn" id="themeBtn2" aria-pressed="false">
+      <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <span id="themeLabel2" data-i18n="a11y_dark">الوضع الداكن</span>
+    </button>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   MERSAH — incubator.html
+   نفس نظام بقية الصفحات: اللغات، الوضع الداكن، إمكانية الوصول، التنقل، الحركة.
+   المفاتيح المشتركة في localStorage: mersah_lang / mersah_theme / mersah_a11y
+   لتعديل أي نص في الصفحة: غيّر قيمته في القاموس I18N أدناه (عربي + إنجليزي).
+   ===================================================== */
+(function(){
+  'use strict';
+
+  var I18N = {
+    ar:{
+      pageTitle:'حاضنة الأعمال | مرساة لحاضنات الأعمال والتدريب', skip:'تخطي إلى المحتوى الرئيسي',
+      brand:'مرساة', brandFull:'مرساة لحاضنات الأعمال والتدريب', brandAria:'مرساة — الصفحة الرئيسية',
+      logoAlt:'شعار مرساة لحاضنات الأعمال والتدريب', crumbsLabel:'مسار التنقل',
+      navLabel:'القائمة الرئيسية', langAria:'تغيير اللغة إلى الإنجليزية', menuAria:'فتح القائمة',
+      themeToDark:'تفعيل الوضع الداكن', themeToLight:'تفعيل الوضع الفاتح',
+      nav_home:'الرئيسية', nav_about:'عن مرساة', nav_services:'خدمات الطلاب', nav_programs:'البرامج',
+      nav_incubator:'حاضنة الأعمال', nav_tasks:'المهام الدراسية', nav_contact:'تواصل معنا', nav_more:'المزيد ▾',
+      nav_methodology:'منهجية الاحتضان', nav_branches:'الفروع الإقليمية', nav_team:'فريق العمل',
+      nav_gallery:'معرض الصور', nav_access:'إمكانية الوصول',
+      hero_eyebrow:'حاضنة الأعمال', hero_title_a:'من الفكرة', hero_title_b:'إلى مشروع يصنع المستقبل',
+      hero_lead:'حاضنة الأعمال في مرساة بيئة تدعم أصحاب الأفكار والمشاريع الناشئة، لتساعدهم على الانتقال من فكرة أولية إلى مشروع أكثر وضوحاً وتنظيماً واستعداداً للنمو، عبر التوجيه والتأهيل والاستشارات.',
+      hero_btn1:'تواصل واستفسر', hero_btn2:'منهجية الاحتضان',
+      chip_1:'فكرة', chip_2:'نموذج عمل', chip_3:'نمو',
+      what_kicker:'التعريف', what_title:'ما هي حاضنة الأعمال؟',
+      what_p1:'حاضنة الأعمال جهة تحتضن أصحاب الأفكار والمشاريع الناشئة في بداياتهم، وتساعدهم على تطوير مشاريعهم من خلال التوجيه والتأهيل والاستشارات والخدمات المناسبة.',
+      what_p2:'الهدف أن يكون صاحب المشروع أكثر وضوحاً في رؤيته وأكثر استعداداً لخطواته القادمة.',
+      what_btn:'تعرّف على مرساة',
+      def_title:'الاحتضان في مرساة', def_1:'حاضنات لدعم الأعمال وتمكين الشباب.',
+      def_2:'مسرّعة أعمال توفّر مكاتب عمل مشتركة.', def_3:'دعم قانوني وتأسيسي وإرشاد مالي للمشاريع المؤهلة.',
+      offer_kicker:'مجالات الدعم', offer_title:'ماذا تقدّم حاضنة مرساة؟',
+      offer_sub:'مجالات يمكن أن تساعد بها الحاضنة أصحاب الأفكار والمشاريع.',
+      o1_t:'تطوير الأفكار الريادية', o1_d:'مساعدة صاحب الفكرة على توضيحها وصقلها.',
+      o2_t:'الاستشارات والتوجيه', o2_d:'توجيه واستشارات تساعد على اتخاذ قرارات أفضل.',
+      o3_t:'تطوير نماذج الأعمال', o3_d:'بناء تصور واضح لكيفية عمل المشروع وتحقيق قيمته.',
+      o4_t:'دراسة الجدوى الأولية', o4_d:'النظر المبدئي في جدوى الفكرة قبل المضي بها.',
+      o5_t:'فهم احتياجات السوق', o5_d:'التحقق من حاجة السوق المستهدف والعملاء.',
+      o6_t:'دعم التأسيس', o6_d:'دعم قانوني وتأسيسي لتأسيس المشروع وتطويره.',
+      o7_t:'الإرشاد المالي والإداري', o7_d:'إرشاد في الجوانب المالية والإدارية للمشروع.',
+      o8_t:'الربط بالخبراء والداعمين', o8_d:'ربط المشاريع بالخبراء والجهات الداعمة عند توفر ذلك.',
+      tag_acc:'ضمن مسرّعة أعمال مرساة',
+      offer_note:'هذه مجالات دعم عامة. الخدمات المتاحة فعلياً وشروط الاستفادة منها تؤكدها مرساة عند التواصل.',
+      j_kicker:'الرحلة', j_title:'رحلة صاحب المشروع داخل الحاضنة', j_sub:'صورة مبسطة للمراحل التي قد يمر بها صاحب المشروع.',
+      s1_t:'تقديم الفكرة', s1_d:'يعرض صاحب الفكرة مشروعه ليتعرّف الفريق عليه.',
+      s2_t:'تقييم الفكرة واحتياجاتها', s2_d:'النظر في الفكرة وما تحتاجه من دعم وتطوير.',
+      s3_t:'تطوير نموذج العمل', s3_d:'بناء تصور واضح لكيفية عمل المشروع.',
+      s4_t:'الإرشاد والتوجيه', s4_d:'ملاحظات واستشارات تساعد على تحسين القرارات.',
+      s5_t:'التطوير والاستعداد للنمو', s5_d:'تنظيم الخطوات التالية للمشروع.',
+      j_note:'رحلة تعريفية مبسطة، وليست إجراءات رسمية أو شروط قبول. للاطلاع على منهجية مرساة في الاحتضان زر صفحة المنهجية.',
+      j_btn:'منهجية الاحتضان',
+      why_kicker:'الفوائد', why_title:'لماذا تحتاج إلى حاضنة أعمال؟', why_sub:'فوائد محتملة للاستفادة من بيئة داعمة في بداية المشروع.',
+      b1_t:'توجيه أفضل', b1_d:'توجيه يساعد على اتخاذ قرارات أوضح.',
+      b2_t:'أفكار منظمة', b2_d:'تنظيم الأفكار وتحويلها إلى خطط أوضح.',
+      b3_t:'فهم السوق', b3_d:'فهم احتياجات السوق والعملاء.',
+      b4_t:'بداية أقل عشوائية', b4_d:'تقليل العشوائية في بداية المشروع.',
+      b5_t:'الخبرات والاستشارات', b5_d:'الاستفادة من الخبرات والاستشارات المتاحة.',
+      b6_t:'فرص نمو أوسع', b6_d:'تعزيز فرص تطوير المشروع ونموه، دون ضمان نتائج.',
+      who_kicker:'الفئات المستهدفة', who_title:'لمن تناسب الحاضنة؟',
+      p1_t:'أصحاب الأفكار الجديدة', p1_d:'من لديهم فكرة ويريدون معرفة كيف يبدؤون بها.',
+      p2_t:'رواد الأعمال المبتدئون', p2_d:'من يخطون خطواتهم الأولى في عالم الأعمال.',
+      p3_t:'أصحاب المشاريع الناشئة', p3_d:'من بدأوا مشاريعهم ويحتاجون إلى توجيه ودعم.',
+      p4_t:'الراغبون في التطوير والتوسع', p4_d:'أصحاب مشاريع قائمة يسعون إلى تطويرها.',
+      faq_kicker:'أسئلة شائعة', faq_title:'الأسئلة الشائعة',
+      q1:'ما المقصود بحاضنة الأعمال؟',
+      a1:'بيئة داعمة تساعد أصحاب الأفكار والمشاريع الناشئة على تطوير مشاريعهم من خلال التوجيه والتأهيل والاستشارات والخدمات المناسبة.',
+      q2:'هل يمكن لصاحب فكرة غير مكتملة الاستفادة من الحاضنة؟',
+      a2:'الحاضنات تتوجه عادةً إلى أصحاب الأفكار في مراحلها المبكرة. أما شروط الاستفادة في مرساة فتوضحها الشركة عند التواصل.',
+      q3:'هل الحاضنة مخصصة للمشاريع الجديدة فقط؟',
+      a3:'تتوجه الحاضنة إلى أصحاب الأفكار والمشاريع الناشئة، وإلى من يرغبون في تطوير مشاريعهم. لمعرفة مدى ملاءمة حالتك تواصل مع مرساة.',
+      q4:'كيف يمكنني الاستفسار عن خدمات الحاضنة؟',
+      a4:'تواصل مع مرساة عبر الهاتف +962 7 8808 8441 أو البريد mersahh765@gmail.com أو صفحة التواصل. لا تُعرض هنا شروط قبول أو رسوم أو مدد احتضان.',
+      q5:'هل يمكن التواصل مع مرساة قبل امتلاك مشروع قائم؟',
+      a5:'نعم، يمكنك التواصل للاستفسار حتى لو كنت في مرحلة الفكرة، وسيوضح لك الفريق المعلومات المتاحة.',
+      cta_title:'هل لديك فكرة تستحق أن تتحول إلى مشروع؟',
+      cta_text:'تواصل مع مرساة للتعرف على خدمات الحاضنة، وكيف يمكن أن تبدأ رحلتك.', cta_btn:'تواصل معنا',
+      foot_about:'برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.',
+      foot_links:'روابط الموقع', foot_more:'المزيد', foot_contact:'معلومات التواصل',
+      address:'شارع الملكة رانيا، عمّان، الأردن', rights:'جميع الحقوق محفوظة', admin:'دخول المسؤول',
+      a11yOpen:'إعدادات إمكانية الوصول', a11y_title:'إمكانية الوصول', a11y_font:'حجم الخط',
+      a11y_smaller:'تصغير الخط', a11y_bigger:'تكبير الخط', a11y_reset:'الافتراضي',
+      a11y_contrast:'تباين مرتفع', a11y_motion:'تقليل الحركة', a11y_dark:'الوضع الداكن', a11y_light:'الوضع الفاتح',
+    },
+    en:{
+      pageTitle:'Business Incubator | MERSAH Business Incubators & Training', skip:'Skip to main content',
+      brand:'MERSAH', brandFull:'MERSAH Business Incubators & Training', brandAria:'MERSAH — Home page',
+      logoAlt:'MERSAH Business Incubators & Training logo', crumbsLabel:'Breadcrumb',
+      navLabel:'Main navigation', langAria:'Switch language to Arabic', menuAria:'Open menu',
+      themeToDark:'Switch to dark mode', themeToLight:'Switch to light mode',
+      nav_home:'Home', nav_about:'About', nav_services:'Student Services', nav_programs:'Programs',
+      nav_incubator:'Business Incubator', nav_tasks:'Study Tasks', nav_contact:'Contact', nav_more:'More ▾',
+      nav_methodology:'Incubation Methodology', nav_branches:'Regional Branches', nav_team:'Our Team',
+      nav_gallery:'Gallery', nav_access:'Accessibility',
+      hero_eyebrow:'Business incubator', hero_title_a:'From an idea', hero_title_b:'to a project that shapes the future',
+      hero_lead:'The MERSAH business incubator is an environment that supports people with ideas and emerging projects, helping them move from an early idea to a project that is clearer, better organized and ready to grow, through guidance, qualification and consultation.',
+      hero_btn1:'Contact & inquire', hero_btn2:'Incubation methodology',
+      chip_1:'Idea', chip_2:'Business model', chip_3:'Growth',
+      what_kicker:'Definition', what_title:'What is a business incubator?',
+      what_p1:'A business incubator is a body that nurtures people with ideas and emerging projects in their early days, helping them develop their projects through guidance, qualification, consultation and suitable services.',
+      what_p2:'The aim is for the project owner to be clearer in their vision and better prepared for the next steps.',
+      what_btn:'About MERSAH',
+      def_title:'Incubation at MERSAH', def_1:'Incubators that support businesses and empower young people.',
+      def_2:'A business accelerator that provides shared workspaces.', def_3:'Legal and incorporation support and financial guidance for qualified projects.',
+      offer_kicker:'Areas of support', offer_title:'What does the MERSAH incubator offer?',
+      offer_sub:'Areas in which the incubator can help people with ideas and projects.',
+      o1_t:'Developing entrepreneurial ideas', o1_d:'Helping the idea owner clarify and refine the idea.',
+      o2_t:'Consultation & guidance', o2_d:'Guidance and consultation that support better decisions.',
+      o3_t:'Developing business models', o3_d:'Building a clear picture of how the project works and creates value.',
+      o4_t:'Initial feasibility study', o4_d:'A preliminary look at the idea\'s feasibility before moving forward.',
+      o5_t:'Understanding market needs', o5_d:'Validating the needs of the target market and customers.',
+      o6_t:'Incorporation support', o6_d:'Legal and incorporation support to establish and develop the project.',
+      o7_t:'Financial & administrative guidance', o7_d:'Guidance on the project\'s financial and administrative aspects.',
+      o8_t:'Connecting to experts & supporters', o8_d:'Connecting projects with experts and supporting bodies where available.',
+      tag_acc:'Part of the MERSAH Accelerator',
+      offer_note:'These are general areas of support. The services actually available and the terms of using them are confirmed by MERSAH when you get in touch.',
+      j_kicker:'The journey', j_title:'A project owner\'s journey in the incubator', j_sub:'A simplified picture of the stages a project owner may go through.',
+      s1_t:'Presenting the idea', s1_d:'The idea owner presents the project so the team can get to know it.',
+      s2_t:'Assessing the idea and its needs', s2_d:'Looking at the idea and the support and development it needs.',
+      s3_t:'Developing the business model', s3_d:'Building a clear picture of how the project will work.',
+      s4_t:'Mentoring & guidance', s4_d:'Feedback and consultation that help improve decisions.',
+      s5_t:'Development & readiness to grow', s5_d:'Organizing the project\'s next steps.',
+      j_note:'A simplified introductory journey, not official procedures or admission requirements. To see MERSAH\'s incubation methodology, visit the methodology page.',
+      j_btn:'Incubation methodology',
+      why_kicker:'Benefits', why_title:'Why do you need a business incubator?', why_sub:'Potential benefits of using a supportive environment at the start of a project.',
+      b1_t:'Better guidance', b1_d:'Guidance that helps you make clearer decisions.',
+      b2_t:'Organized ideas', b2_d:'Organizing ideas and turning them into clearer plans.',
+      b3_t:'Understanding the market', b3_d:'Understanding market and customer needs.',
+      b4_t:'A less haphazard start', b4_d:'Reducing randomness at the start of the project.',
+      b5_t:'Experience & consultation', b5_d:'Benefiting from available experience and consultation.',
+      b6_t:'Wider growth opportunities', b6_d:'Strengthening opportunities for developing and growing the project, with no guaranteed results.',
+      who_kicker:'Who it is for', who_title:'Who is the incubator for?',
+      p1_t:'People with new ideas', p1_d:'Those who have an idea and want to know how to begin.',
+      p2_t:'Beginner entrepreneurs', p2_d:'Those taking their first steps in the business world.',
+      p3_t:'Owners of emerging projects', p3_d:'Those who have started their projects and need guidance and support.',
+      p4_t:'Those looking to develop and expand', p4_d:'Owners of existing projects who want to develop them.',
+      faq_kicker:'FAQ', faq_title:'Frequently asked questions',
+      q1:'What is a business incubator?',
+      a1:'A supportive environment that helps people with ideas and emerging projects develop them through guidance, qualification, consultation and suitable services.',
+      q2:'Can someone with an unfinished idea benefit from the incubator?',
+      a2:'Incubators generally serve people with ideas at early stages. The terms of benefiting from MERSAH\'s incubator are explained by the company when you get in touch.',
+      q3:'Is the incubator only for new projects?',
+      a3:'The incubator serves people with ideas and emerging projects, and those who want to develop their projects. To find out how suitable your case is, contact MERSAH.',
+      q4:'How can I ask about the incubator\'s services?',
+      a4:'Contact MERSAH by phone at +962 7 8808 8441, by email at mersahh765@gmail.com, or through the contact page. Admission requirements, fees or incubation periods are not shown here.',
+      q5:'Can I contact MERSAH before I have an existing project?',
+      a5:'Yes, you can get in touch to ask even if you are still at the idea stage, and the team will share the available information.',
+      cta_title:'Do you have an idea worth turning into a project?',
+      cta_text:'Get in touch with MERSAH to learn about the incubator\'s services and how your journey can begin.', cta_btn:'Contact us',
+      foot_about:'Training programs, diplomas accredited by Jordanian universities, youth empowerment and business incubators.',
+      foot_links:'Site links', foot_more:'More', foot_contact:'Contact information',
+      address:'Queen Rania St., Amman, Jordan', rights:'All rights reserved', admin:'Admin login',
+      a11yOpen:'Accessibility settings', a11y_title:'Accessibility', a11y_font:'Font size',
+      a11y_smaller:'Decrease font size', a11y_bigger:'Increase font size', a11y_reset:'Default',
+      a11y_contrast:'High contrast', a11y_motion:'Reduce motion', a11y_dark:'Dark mode', a11y_light:'Light mode',
+      a11y_more:'More settings'
+    }
+  };
+
+  var KEY_LANG='mersah_lang', KEY_A11Y='mersah_a11y', KEY_THEME='mersah_theme';
+  var lang='ar', theme='light';
+  var a11y={ font:100, hc:false, rm:false };
+  var root=document.documentElement;
+
+  function loadJSON(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+  function saveJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function loadStr(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function saveStr(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+  function applyLang(l){
+    lang = (l==='en') ? 'en' : 'ar';
+    var dict = I18N[lang];
+    root.lang = lang;
+    root.dir = lang==='ar' ? 'rtl' : 'ltr';
+    document.title = dict.pageTitle;
+    document.querySelectorAll('[data-i18n]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n')]; if(v!==undefined) n.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n-aria')]; if(v!==undefined) n.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n-alt')]; if(v!==undefined) n.setAttribute('alt', v);
+    });
+    document.getElementById('langLabel').textContent = lang==='ar' ? 'English' : 'العربية';
+    document.getElementById('langBtn').setAttribute('aria-label', dict.langAria);
+    document.querySelector('meta[name="description"]').setAttribute('content', dict.hero_lead);
+    applyTheme(theme, true);
+    saveStr(KEY_LANG, lang);
+  }
+
+  function applyTheme(th, skipSave){
+    theme = (th==='dark') ? 'dark' : 'light';
+    if(theme==='dark'){ root.setAttribute('data-theme','dark'); } else { root.removeAttribute('data-theme'); }
+    var dict = I18N[lang], dark = theme==='dark';
+    document.getElementById('themeBtn').setAttribute('aria-label', dark ? dict.themeToLight : dict.themeToDark);
+    document.getElementById('themeBtn2').setAttribute('aria-pressed', String(dark));
+    document.getElementById('themeLabel2').textContent = dark ? dict.a11y_light : dict.a11y_dark;
+    if(!skipSave) saveStr(KEY_THEME, theme);
+  }
+
+  function applyA11y(){
+    root.style.setProperty('--fs', a11y.font + '%');
+    document.body.classList.toggle('hc', a11y.hc);
+    document.body.classList.toggle('rm', a11y.rm);
+    document.getElementById('hcBtn').setAttribute('aria-pressed', String(a11y.hc));
+    document.getElementById('rmBtn').setAttribute('aria-pressed', String(a11y.rm));
+    saveJSON(KEY_A11Y, a11y);
+  }
+
+  var savedA11y = loadJSON(KEY_A11Y);
+  if(savedA11y && typeof savedA11y==='object'){
+    a11y.font = Math.min(150, Math.max(80, Number(savedA11y.font)||100));
+    a11y.hc = !!savedA11y.hc;
+    a11y.rm = !!savedA11y.rm;
+  }
+  theme = loadStr(KEY_THEME)==='dark' ? 'dark' : 'light';
+  applyLang(loadStr(KEY_LANG) || 'ar');
+  applyA11y();
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.getElementById('langBtn').addEventListener('click', function(){ applyLang(lang==='ar' ? 'en' : 'ar'); });
+  function toggleTheme(){ applyTheme(theme==='dark' ? 'light' : 'dark'); }
+  document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+  document.getElementById('themeBtn2').addEventListener('click', toggleTheme);
+  document.getElementById('fontPlus').addEventListener('click', function(){ a11y.font=Math.min(150,a11y.font+10); applyA11y(); });
+  document.getElementById('fontMinus').addEventListener('click', function(){ a11y.font=Math.max(80,a11y.font-10); applyA11y(); });
+  document.getElementById('fontReset').addEventListener('click', function(){ a11y.font=100; applyA11y(); });
+  document.getElementById('hcBtn').addEventListener('click', function(){ a11y.hc=!a11y.hc; applyA11y(); });
+  document.getElementById('rmBtn').addEventListener('click', function(){ a11y.rm=!a11y.rm; applyA11y(); });
+
+  /* التنقل */
+  var navMenu=document.getElementById('navMenu'), menuToggle=document.getElementById('menuToggle');
+  var moreItem=document.getElementById('moreItem'), moreBtn=document.getElementById('moreBtn');
+  var fab=document.getElementById('a11yFab'), panel=document.getElementById('a11yPanel');
+  menuToggle.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = navMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+  moreBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = moreItem.classList.toggle('open');
+    moreBtn.setAttribute('aria-expanded', String(open));
+  });
+  fab.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = panel.classList.toggle('open');
+    fab.setAttribute('aria-expanded', String(open));
+  });
+  panel.addEventListener('click', function(e){ e.stopPropagation(); });
+  function closeAll(){
+    moreItem.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false');
+    panel.classList.remove('open'); fab.setAttribute('aria-expanded','false');
+  }
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      closeAll();
+      navMenu.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* حركة الظهور عند التمرير */
+  var items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold:.12 });
+    items.forEach(function(n){ io.observe(n); });
+  } else {
+    items.forEach(function(n){ n.classList.add('in'); });
+  }
+
+  /* احتياط الشعار: إن لم تُحمَّل الصورة يظهر اسم الشركة نصاً */
+  ['brandLogo','heroLogo'].forEach(function(id){
+    var box=document.getElementById(id); if(!box) return;
+    var img=box.querySelector('img');
+    function fail(){ box.classList.add('no-img'); }
+    img.addEventListener('error', fail);
+    if(img.complete && img.naturalWidth===0) fail();
+  });
+})();
+</script>
+<script src="js/a11y.js"></script>
+<script src="js/accessibility.js"></script>
+
+</body>
+
+</html>

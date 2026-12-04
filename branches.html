@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الفروع الإقليمية | مرساة لحاضنات الأعمال والتدريب</title>
+<meta name="description" content="حضور مرساة الإقليمي: مواقع التواصل والفروع، مع خريطة توضيحية لشبكة الانتشار الإقليمي في الأردن والمنطقة.">
+
+<!-- تطبيق الوضع المحفوظ قبل أول رسم لتجنب وميض الألوان -->
+<script>
+try{ if(localStorage.getItem('mersah_theme')==='dark'){ document.documentElement.setAttribute('data-theme','dark'); } }catch(e){}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   المتغيرات والهوية البصرية (مشتركة مع بقية صفحات الموقع)
+   ===================================================== */
+:root{
+  --blue:#075A91; --green:#159B65; --turq:#35B8B0;
+  --light-blue:#EAF5FC; --light-green:#F0F8F3; --white:#FFFFFF; --text:#263746;
+  --head:#075A91;
+  --muted:#566776; --border:#d4e4ee; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:rgba(255,255,255,.94);
+  --danger:#b3261e;
+  --radius:18px; --shadow:0 6px 22px rgba(7,90,145,.09); --shadow-hover:0 12px 30px rgba(7,90,145,.15);
+  --fs:100%; --font-head:'Cairo',sans-serif; --font-body:'IBM Plex Sans Arabic',sans-serif;
+}
+html[lang="en"]{ --font-head:'Inter',sans-serif; --font-body:'Inter',sans-serif; }
+html[data-theme="dark"]{
+  --light-blue:#0f2a3d; --light-green:#0f2b22; --text:#e5eef5; --head:#7cc7f2; --danger:#ff9a92;
+  --muted:#a8bbc9; --border:#25445a; --bg:#0a1a26; --card:#112b3d; --header-bg:rgba(10,26,38,.94);
+  --shadow:0 6px 22px rgba(0,0,0,.35); --shadow-hover:0 12px 30px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+body.hc{
+  --blue:#003A63; --green:#006B3F; --turq:#007A74; --head:#003A63; --danger:#8c0000;
+  --light-blue:#FFFFFF; --light-green:#FFFFFF; --text:#000000; --muted:#000000;
+  --border:#000000; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:#FFFFFF; --shadow:none; --shadow-hover:none;
+}
+body.hc a{ text-decoration:underline; }
+body.hc .btn-primary,body.hc .btn-green,body.hc .site-footer,body.hc .cta{ background:#000 !important; color:#fff !important; }
+body.hc .cta *{ color:#fff !important; }
+body.hc .br-node,body.hc .br-card,body.hc .br-detail,body.hc .br-faq details,body.hc .br-picker-box{ border:2px solid #000 !important; }
+body.hc .br-map{ border:2px solid #000; }
+
+/* =====================================================
+   الأساسيات
+   ===================================================== */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ font-size:var(--fs); scroll-behavior:smooth; }
+body{ margin:0; font-family:var(--font-body); color:var(--text); background:var(--bg); line-height:1.8; transition:background .3s,color .3s; }
+h1,h2,h3,h4{ font-family:var(--font-head); line-height:1.35; margin:0 0 .6em; color:var(--head); }
+p{ margin:0 0 1em; }
+a{ color:var(--head); }
+img,svg{ max-width:100%; }
+.container{ width:min(1180px,92%); margin-inline:auto; }
+.icon{ width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+:focus-visible{ outline:3px solid var(--turq); outline-offset:3px; border-radius:6px; }
+body.hc :focus-visible{ outline:4px solid #000; }
+.skip-link{ position:absolute; inset-inline-start:12px; top:-60px; background:var(--blue); color:#fff; padding:10px 18px; border-radius:8px; z-index:300; text-decoration:none; }
+.skip-link:focus{ top:12px; }
+
+.btn{ display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1.6rem; border-radius:999px; font-family:var(--font-head); font-weight:700; font-size:1rem; text-decoration:none; border:2px solid transparent; cursor:pointer; transition:transform .2s, box-shadow .2s, background .2s; }
+.btn:hover{ transform:translateY(-2px); box-shadow:var(--shadow-hover); }
+.btn-primary{ background:var(--blue); color:#fff; }
+.btn-green{ background:var(--green); color:#fff; }
+.btn-outline{ background:transparent; color:var(--head); border-color:var(--head); }
+.btn-light{ background:#fff; color:#075A91; }
+.btn .icon{ width:20px; height:20px; }
+html[dir="rtl"] .icon.dir{ transform:scaleX(-1); }
+
+/* =====================================================
+   الترويسة (مشتركة)
+   ===================================================== */
+.site-header{ position:sticky; top:0; z-index:200; background:var(--header-bg); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+body.hc .site-header{ border-bottom:2px solid #000; }
+.nav-wrap{ display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:76px; }
+.brand{ display:flex; align-items:center; text-decoration:none; }
+.brand-logo{ display:flex; align-items:center; background:#fff; border-radius:14px; padding:5px 10px; box-shadow:0 2px 10px rgba(7,90,145,.12); transition:transform .3s, box-shadow .3s; animation:fadeDown .7s ease both; }
+.brand:hover .brand-logo{ transform:scale(1.04); box-shadow:0 6px 18px rgba(7,90,145,.22); }
+.brand-logo img{ display:block; height:50px; width:auto; object-fit:contain; }
+.brand-fallback{ display:none; font:800 1.1rem var(--font-head); color:#075A91; padding:.3rem .4rem; }
+.brand-logo.no-img img{ display:none; }
+.brand-logo.no-img .brand-fallback{ display:block; }
+
+.nav-menu{ display:flex; align-items:center; gap:.1rem; list-style:none; margin:0; padding:0; }
+.nav-menu a,.nav-menu button.nav-more{ display:block; padding:.5rem .8rem; border-radius:10px; text-decoration:none; color:var(--text); font:500 .94rem var(--font-body); background:none; border:0; cursor:pointer; }
+.nav-menu a:hover,.nav-more:hover,.nav-menu a[aria-current="page"]{ background:var(--light-blue); color:var(--head); }
+.nav-menu a[aria-current="page"]{ font-weight:700; box-shadow:inset 0 -3px 0 var(--green); }
+.has-sub{ position:relative; }
+.submenu{ display:none; position:absolute; inset-inline-start:0; top:100%; min-width:210px; background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:.5rem; list-style:none; margin:0; }
+.has-sub.open .submenu{ display:block; }
+.submenu a[aria-current="page"]{ background:var(--light-blue); color:var(--head); font-weight:700; }
+
+.nav-tools{ display:flex; align-items:center; gap:.5rem; }
+.tool-btn{ border:1.5px solid var(--border); background:var(--card); color:var(--head); border-radius:999px; padding:.45rem .9rem; font:600 .9rem var(--font-body); cursor:pointer; display:inline-flex; align-items:center; gap:.4rem; transition:background .2s; }
+.tool-btn:hover{ background:var(--light-blue); }
+.tool-btn[aria-pressed="true"]{ background:var(--blue); color:#fff; border-color:var(--blue); }
+.tool-btn .icon{ width:18px; height:18px; }
+.menu-toggle{ display:none; }
+.theme-btn .i-sun{ display:none; }
+html[data-theme="dark"] .theme-btn .i-sun{ display:block; }
+html[data-theme="dark"] .theme-btn .i-moon{ display:none; }
+
+/* =====================================================
+   بداية الصفحة: شبكة إقليمية تفاعلية (تصميم مختلف تماماً)
+   ===================================================== */
+.br-hero{ position:relative; padding:clamp(2rem,4vw,3rem) 0 clamp(2.5rem,5vw,4rem); background:
+  radial-gradient(circle at 15% 20%, var(--light-blue) 0%, transparent 42%),
+  radial-gradient(circle at 85% 80%, var(--light-green) 0%, transparent 42%),
+  var(--bg);
+  overflow:hidden;
+}
+.br-hero::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size:52px 52px;
+  opacity:.35;
+  mask-image:radial-gradient(ellipse at center, #000 30%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at center, #000 30%, transparent 78%);
+}
+body.hc .br-hero::before{ display:none; }
+.br-hero-inner{ position:relative; z-index:1; }
+
+.br-head{ text-align:center; max-width:760px; margin:0 auto 2rem; }
+.br-eyebrow{ display:inline-flex; align-items:center; gap:.5rem; background:var(--card); border:1px solid var(--border); color:var(--green); font:700 .85rem var(--font-body); padding:.4rem 1rem; border-radius:999px; margin-bottom:1rem; box-shadow:var(--shadow); }
+.br-eyebrow .pulse{ width:9px; height:9px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(21,155,101,.22); animation:brPulse 2.4s infinite; }
+.br-title{ font-size:clamp(2.1rem,5.5vw,3.9rem); font-weight:800; line-height:1.15; margin:0 0 .5em; }
+.br-title .g{ background:linear-gradient(90deg,var(--blue),var(--green) 60%,var(--turq)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.br-lead{ font-size:1.08rem; color:var(--muted); margin:0 auto; max-width:600px; }
+
+/* لوحة الخريطة + التفاصيل */
+.br-stage{ display:grid; grid-template-columns:1.35fr .85fr; gap:1.6rem; align-items:stretch; margin-top:2.6rem; }
+.br-map{ position:relative; background:linear-gradient(160deg,var(--card),var(--light-blue)); border:1px solid var(--border); border-radius:26px; padding:1.4rem; box-shadow:var(--shadow); overflow:hidden; min-height:420px; display:flex; flex-direction:column; }
+.br-map-head{ display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.6rem; }
+.br-map-head h2{ font-size:1.02rem; margin:0; display:flex; align-items:center; gap:.5rem; }
+.br-map-head .legend{ display:flex; gap:1rem; font-size:.78rem; color:var(--muted); flex-wrap:wrap; }
+.br-map-head .legend span{ display:inline-flex; align-items:center; gap:.35rem; }
+.br-dot{ width:10px; height:10px; border-radius:50%; display:inline-block; }
+.br-dot.on{ background:var(--green); box-shadow:0 0 0 3px rgba(21,155,101,.25); }
+.br-dot.hq{ background:var(--blue); box-shadow:0 0 0 3px rgba(7,90,145,.25); }
+.br-map-svg{ flex:1; display:block; width:100%; height:auto; border-radius:16px; background:
+  radial-gradient(circle at 50% 50%, var(--light-green) 0%, transparent 60%);
+}
+html[data-theme="dark"] .br-map-svg{ background:radial-gradient(circle at 50% 50%, #0f2b22 0%, transparent 60%); }
+.br-net-line{ stroke:var(--turq); stroke-width:1.4; fill:none; opacity:.55; stroke-dasharray:4 5; }
+.br-net-line.solid{ stroke-dasharray:none; opacity:.85; stroke-width:2; }
+.br-land{ fill:var(--border); opacity:.55; stroke:var(--turq); stroke-width:.8; }
+html[data-theme="dark"] .br-land{ fill:#15324a; opacity:.75; }
+body.hc .br-land{ fill:#fff; stroke:#000; }
+.br-node-btn{ cursor:pointer; }
+.br-node-btn circle.core{ fill:var(--green); stroke:var(--white); stroke-width:2.5; transition:fill .2s, r .2s; }
+.br-node-btn.hq circle.core{ fill:var(--blue); }
+.br-node-btn circle.halo{ fill:none; stroke:var(--turq); stroke-width:1.5; opacity:.6; }
+.br-node-btn:hover circle.core,.br-node-btn:focus circle.core{ r:11; fill:var(--turq); }
+.br-node-btn:focus{ outline:none; }
+.br-node-btn:focus-visible circle.halo{ opacity:1; stroke-width:3; }
+.br-node-btn.active circle.core{ fill:var(--blue); }
+.br-node-btn.active circle.halo{ opacity:1; animation:brRing 1.8s infinite; }
+.br-node-label{ font-family:var(--font-body); font-size:11px; fill:var(--text); font-weight:700; pointer-events:none; }
+body.hc .br-node-label{ fill:#000; }
+
+/* بطاقة التفاصيل */
+.br-detail{ background:var(--card); border:1px solid var(--border); border-radius:26px; padding:1.6rem; box-shadow:var(--shadow); display:flex; flex-direction:column; position:relative; overflow:hidden; }
+.br-detail::before{ content:""; position:absolute; inset-block-start:0; inset-inline:0; height:6px; background:linear-gradient(90deg,var(--blue),var(--green),var(--turq)); }
+.br-detail-flag{ display:inline-flex; align-items:center; gap:.5rem; font:700 .8rem var(--font-body); color:var(--green); text-transform:uppercase; letter-spacing:.04em; margin-bottom:.4rem; }
+.br-detail h3{ font-size:1.5rem; margin:.2rem 0 .1rem; }
+.br-detail .city{ color:var(--muted); font-weight:600; margin-bottom:1rem; }
+.br-type{ display:inline-block; font:700 .78rem var(--font-body); padding:.2rem .7rem; border-radius:999px; background:var(--light-green); color:var(--green); margin-bottom:1rem; }
+.br-type.hq{ background:var(--light-blue); color:var(--blue); }
+.br-detail dl{ margin:0 0 1rem; display:grid; gap:.7rem; }
+.br-detail dt{ font-size:.76rem; font-weight:700; color:var(--green); text-transform:uppercase; letter-spacing:.04em; }
+.br-detail dd{ margin:0; font-weight:600; word-break:break-word; }
+.br-detail dd a{ text-decoration:none; color:var(--text); display:inline-flex; align-items:center; gap:.4rem; }
+.br-detail dd a:hover{ color:var(--head); text-decoration:underline; }
+.br-detail .addr{ font-family:var(--font-body); font-size:.95rem; }
+.br-detail .actions{ margin-top:auto; display:flex; flex-wrap:wrap; gap:.6rem; padding-top:1rem; }
+.br-detail .empty{ color:var(--muted); font-size:.9rem; font-style:italic; }
+.br-detail .note{ background:var(--light-blue); border:1px dashed var(--turq); border-radius:12px; padding:.7rem .9rem; font-size:.85rem; color:var(--muted); margin-bottom:1rem; display:flex; gap:.5rem; align-items:flex-start; }
+.br-detail .note .icon{ color:var(--turq); width:20px; height:20px; margin-top:.15rem; }
+
+/* =====================================================
+   الأقسام
+   ===================================================== */
+section{ padding:clamp(3rem,6vw,5rem) 0; }
+.section-alt{ background:var(--light-blue); }
+.section-head{ max-width:720px; margin:0 auto 2.4rem; text-align:center; }
+.h2{ font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; }
+.section-head p{ color:var(--muted); }
+.kicker{ color:var(--green); font-weight:700; font-size:.95rem; display:block; margin-bottom:.3rem; }
+
+/* شبكة المواقع (بطاقات) */
+.br-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.2rem; }
+.br-card{ background:var(--card); border:1px solid var(--border); border-radius:22px; padding:1.5rem; box-shadow:var(--shadow); position:relative; overflow:hidden; transition:transform .25s, box-shadow .25s, border-color .25s; display:flex; flex-direction:column; }
+.br-card::after{ content:""; position:absolute; inset-block-start:0; inset-inline-start:0; width:100%; height:5px; background:linear-gradient(90deg,var(--blue),var(--green)); transform:scaleX(0); transform-origin:inline-start; transition:transform .3s; }
+.br-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-hover); border-color:var(--turq); }
+.br-card:hover::after{ transform:scaleX(1); }
+.br-card-top{ display:flex; align-items:center; justify-content:space-between; gap:.8rem; margin-bottom:1rem; }
+.br-card-ico{ width:52px; height:52px; border-radius:15px; display:grid; place-items:center; background:var(--light-blue); color:var(--blue); }
+.br-card.hq .br-card-ico{ background:var(--blue); color:#fff; }
+.br-card-flag{ font-size:1.6rem; line-height:1; }
+.br-card h3{ font-size:1.15rem; margin:0 0 .15rem; }
+.br-card .c-city{ color:var(--muted); font-size:.9rem; margin-bottom:.7rem; }
+.br-card .c-type{ display:inline-block; font:700 .72rem var(--font-body); padding:.15rem .6rem; border-radius:999px; background:var(--light-green); color:var(--green); margin-bottom:.8rem; }
+.br-card .c-type.hq{ background:var(--light-blue); color:var(--blue); }
+.br-card .c-desc{ font-size:.92rem; color:var(--muted); margin-bottom:1rem; flex:1; }
+.br-card .c-link{ display:inline-flex; align-items:center; gap:.4rem; font:700 .9rem var(--font-head); color:var(--head); text-decoration:none; margin-top:auto; }
+.br-card .c-link:hover{ text-decoration:underline; }
+.br-card .c-empty{ font-size:.82rem; color:var(--muted); font-style:italic; }
+
+/* قسم الشبكة (شرح بصري) */
+.br-network{ display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:center; }
+.br-network-art{ position:relative; min-height:340px; border-radius:26px; background:linear-gradient(140deg,var(--light-blue),var(--light-green)); overflow:hidden; display:grid; place-items:center; padding:1rem; }
+body.hc .br-network-art{ background:#fff; border:2px solid #000; }
+.br-network-art svg{ width:100%; height:auto; }
+.br-net-badge{ display:inline-flex; align-items:center; gap:.5rem; background:var(--card); border:1px solid var(--border); border-radius:999px; padding:.4rem 1rem; font:700 .82rem var(--font-body); color:var(--green); margin-bottom:1rem; }
+.br-net-list{ list-style:none; margin:1rem 0 0; padding:0; display:grid; gap:.9rem; }
+.br-net-list li{ display:flex; gap:.8rem; align-items:flex-start; }
+.br-net-list .n-ico{ flex:none; width:38px; height:38px; border-radius:11px; display:grid; place-items:center; background:var(--card); border:1px solid var(--border); color:var(--green); }
+.br-net-list strong{ display:block; color:var(--text); }
+.br-net-list span{ color:var(--muted); font-size:.9rem; }
+
+/* أداة اختيار الموقع */
+.br-picker-box{ background:var(--card); border:1px solid var(--border); border-radius:26px; padding:clamp(1.4rem,3vw,2.2rem); box-shadow:var(--shadow); max-width:900px; margin-inline:auto; }
+.br-picker-row{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.4rem; }
+.br-field{ display:flex; flex-direction:column; gap:.35rem; }
+.br-field label{ font-weight:700; font-size:.9rem; }
+.br-field select{ font:inherit; color:var(--text); background:var(--bg); border:2px solid var(--border); border-radius:12px; padding:.7rem .9rem; width:100%; cursor:pointer; }
+.br-field select:focus{ outline:none; border-color:var(--turq); box-shadow:0 0 0 4px rgba(53,184,176,.25); }
+.br-result{ background:var(--light-blue); border:1px solid var(--border); border-radius:18px; padding:1.4rem; min-height:130px; }
+html[data-theme="dark"] .br-result{ background:#0f2a3d; }
+.br-result h3{ font-size:1.2rem; margin:0 0 .2rem; }
+.br-result .r-city{ color:var(--muted); font-weight:600; margin-bottom:.8rem; }
+.br-result dl{ margin:0 0 .8rem; display:grid; gap:.5rem; }
+.br-result dt{ font-size:.74rem; font-weight:700; color:var(--green); text-transform:uppercase; letter-spacing:.04em; }
+.br-result dd{ margin:0; font-weight:600; }
+.br-result dd a{ text-decoration:none; color:var(--text); }
+.br-result dd a:hover{ color:var(--head); text-decoration:underline; }
+.br-result .r-empty{ color:var(--muted); font-size:.92rem; }
+.br-result .r-note{ background:var(--card); border:1px dashed var(--turq); border-radius:12px; padding:.7rem .9rem; font-size:.85rem; color:var(--muted); margin-top:.8rem; display:flex; gap:.5rem; align-items:flex-start; }
+.br-result .r-note .icon{ color:var(--turq); width:20px; height:20px; margin-top:.15rem; }
+.br-result .actions{ margin-top:.8rem; }
+
+/* الأسئلة الشائعة */
+.br-faq{ max-width:820px; margin-inline:auto; display:grid; gap:.8rem; }
+.br-faq details{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:0 1.2rem; transition:border-color .2s; }
+.br-faq details[open]{ border-color:var(--turq); }
+.br-faq summary{ cursor:pointer; list-style:none; padding:1rem 0; font:700 1rem var(--font-head); color:var(--head); display:flex; justify-content:space-between; gap:1rem; align-items:center; }
+.br-faq summary::-webkit-details-marker{ display:none; }
+.br-faq summary::after{ content:"+"; font-size:1.4rem; line-height:1; color:var(--green); flex:none; }
+.br-faq details[open] summary::after{ content:"−"; }
+.br-faq details p{ color:var(--muted); padding-bottom:1rem; margin:0; }
+.br-faq details p a{ font-weight:700; }
+
+/* دعوة ختامية */
+.cta{ background:linear-gradient(120deg,var(--blue),var(--green)); color:#fff; text-align:center; border-radius:30px; padding:clamp(2rem,5vw,3.5rem); }
+.cta h2{ color:#fff; font-size:clamp(1.5rem,3vw,2.1rem); }
+.cta p{ max-width:560px; margin-inline:auto; }
+.cta .row{ display:flex; justify-content:center; flex-wrap:wrap; gap:.8rem; margin-top:1.4rem; }
+
+/* =====================================================
+   التذييل (مشترك)
+   ===================================================== */
+.site-footer{ background:#06334f; color:#dbe9f3; padding:3.5rem 0 1.5rem; }
+html[data-theme="dark"] .site-footer{ background:#06121b; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:2rem; }
+.site-footer h3{ color:#fff; font-size:1.05rem; }
+.site-footer a{ color:#dbe9f3; text-decoration:none; }
+.site-footer a:hover{ color:#fff; text-decoration:underline; }
+.site-footer ul{ list-style:none; margin:0; padding:0; display:grid; gap:.4rem; }
+.footer-contact li{ display:flex; gap:.6rem; align-items:flex-start; }
+.footer-contact .icon{ width:20px; height:20px; margin-top:.3rem; color:var(--turq); }
+.footer-bottom{ border-top:1px solid rgba(255,255,255,.15); margin-top:2.5rem; padding-top:1.2rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; font-size:.9rem; }
+
+/* لوحة إمكانية الوصول */
+.a11y-fab{ position:fixed; inset-inline-start:18px; bottom:18px; z-index:250; width:54px; height:54px; border-radius:50%; border:0; background:var(--blue); color:#fff; cursor:pointer; box-shadow:0 8px 22px rgba(0,0,0,.28); display:grid; place-items:center; }
+.a11y-panel{ position:fixed; inset-inline-start:18px; bottom:84px; z-index:250; width:min(320px,calc(100vw - 36px)); background:var(--card); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow-hover); padding:1.2rem; display:none; }
+.a11y-panel.open{ display:block; }
+.a11y-panel h2{ font-size:1.05rem; }
+.a11y-row{ display:flex; gap:.5rem; margin-bottom:.8rem; flex-wrap:wrap; }
+.a11y-row .tool-btn{ flex:1; justify-content:center; }
+.a11y-link{ font-weight:600; }
+
+/* الحركة */
+.reveal{ opacity:0; transform:translateY(20px); transition:opacity .7s, transform .7s; }
+.reveal.in{ opacity:1; transform:none; }
+@keyframes rise{ from{ opacity:0; transform:translateY(22px); } to{ opacity:1; transform:none; } }
+@keyframes fadeDown{ from{ opacity:0; transform:translateY(-14px); } to{ opacity:1; transform:none; } }
+@keyframes brPulse{ 0%,100%{ box-shadow:0 0 0 4px rgba(21,155,101,.22); } 50%{ box-shadow:0 0 0 8px rgba(21,155,101,.05); } }
+@keyframes brRing{ 0%{ transform:scale(1); opacity:.8; } 100%{ transform:scale(1.9); opacity:0; } }
+body.rm *,body.rm *::before,body.rm *::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+body.rm .reveal{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1; transform:none; }
+}
+
+/* =====================================================
+   التجاوب
+   ===================================================== */
+@media (max-width:1060px){
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .nav-menu a,.nav-menu button.nav-more{ padding:.5rem .55rem; font-size:.88rem; }
+}
+@media (max-width:900px){
+  .menu-toggle{ display:inline-flex; }
+  .nav-menu{ display:none; position:absolute; inset-inline:0; top:100%; background:var(--card); flex-direction:column; align-items:stretch; padding:1rem 4%; border-bottom:1px solid var(--border); box-shadow:var(--shadow); max-height:75vh; overflow:auto; }
+  .nav-menu.open{ display:flex; }
+  .submenu{ position:static; box-shadow:none; border:0; padding-inline-start:1rem; }
+  .br-stage{ grid-template-columns:1fr; }
+  .br-map{ min-height:340px; }
+  .br-network{ grid-template-columns:1fr; }
+  .br-picker-row{ grid-template-columns:1fr; }
+}
+@media (max-width:640px){
+  .footer-grid{ grid-template-columns:1fr; }
+  .brand-logo img{ height:42px; }
+  .br-grid{ grid-template-columns:1fr; }
+  .br-map-head{ flex-direction:column; align-items:flex-start; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">تخطي إلى المحتوى الرئيسي</a>
+
+<!-- رموز SVG المشتركة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0l-3.5 6M12 14l3.5 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6.5 17M12 11.5L17.5 17"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+</svg>
+
+<!-- ============ الترويسة (مشتركة، «الفروع الإقليمية» هي الصفحة النشطة) ============ -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="مرساة — الصفحة الرئيسية" data-i18n-aria="brandAria">
+      <span class="brand-logo" id="brandLogo">
+        <img src="images/logo_mersah.png" alt="شعار مرساة لحاضنات الأعمال والتدريب" data-i18n-alt="logoAlt">
+        <span class="brand-fallback" data-i18n="brand">مرساة</span>
+      </span>
+    </a>
+
+    <nav aria-label="القائمة الرئيسية" data-i18n-aria="navLabel" style="display:contents">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+        <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+        <li><a href="programs.html" data-i18n="nav_programs">البرامج</a></li>
+        <li><a href="incubator.html" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+        <li><a href="tasks.html" data-i18n="nav_tasks">المهام الدراسية</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
+        <li class="has-sub" id="moreItem">
+          <button type="button" class="nav-more" id="moreBtn" aria-expanded="false" aria-haspopup="true" data-i18n="nav_more">المزيد ▾</button>
+          <ul class="submenu">
+            <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+            <li><a href="team.html" data-i18n="nav_team">فريق العمل</a></li>
+            <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+                        <li><a href="accessibility.html" data-i18n="nav_access">إمكانية الوصول</a></li>
+
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-tools">
+      <button type="button" class="tool-btn theme-btn" id="themeBtn" aria-label="تفعيل الوضع الداكن">
+        <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button type="button" class="tool-btn" id="langBtn" aria-label="تغيير اللغة">
+        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+        <span id="langLabel">English</span>
+      </button>
+      <button type="button" class="tool-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu" data-i18n-aria="menuAria" aria-label="القائمة">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ بداية الصفحة: شبكة إقليمية ============ -->
+  <section class="br-hero" aria-labelledby="heroTitle">
+    <div class="container br-hero-inner">
+      <div class="br-head">
+        <span class="br-eyebrow"><span class="pulse" aria-hidden="true"></span><span data-i18n="eyebrow">شبكة مرساة الإقليمية</span></span>
+        <h1 class="br-title" id="heroTitle"><span data-i18n="hero_a">حضور إقليمي</span> <span class="g" data-i18n="hero_b">يربط الفرص</span></h1>
+        <p class="br-lead" data-i18n="hero_lead">نعمل من الأردن ونخدم المنطقة. اختر موقعاً من الخريطة أو القائمة لمعرفة تفاصيل التواصل.</p>
+      </div>
+
+      <div class="br-stage">
+        <!-- الخريطة التوضيحية -->
+        <div class="br-map" aria-labelledby="mapTitle">
+          <div class="br-map-head">
+            <h2 id="mapTitle"><svg class="icon" aria-hidden="true" style="width:20px;height:20px"><use href="#i-network"/></svg><span data-i18n="map_title">خريطة الشبكة (توضيحية)</span></h2>
+            <div class="legend">
+              <span><span class="br-dot hq"></span><span data-i18n="lg_hq">المقر الرئيسي</span></span>
+              <span><span class="br-dot on"></span><span data-i18n="lg_site">موقع</span></span>
+            </div>
+          </div>
+
+          <!-- SVG خريطة توضيحية لمنطقة الشرق الأوسط (ليست خريطة ملاحة دقيقة) -->
+          <svg class="br-map-svg" viewBox="0 0 600 360" role="img" aria-labelledby="mapSvgTitle mapSvgDesc">
+            <title id="mapSvgTitle">خريطة توضيحية لشبكة المواقع</title>
+            <desc id="mapSvgDesc">خريطة توضيحية غير دقيقة جغرافياً توضح مواقع التواصل. ليست خريطة ملاحة.</desc>
+
+            <!-- أشكال أرض توضيحية (غير دقيقة جغرافياً) -->
+            <g aria-hidden="true">
+              <path class="br-land" d="M150 120 Q200 80 280 95 Q350 105 390 150 Q410 200 360 245 Q300 280 230 260 Q170 240 145 190 Q130 150 150 120 Z"/>
+              <path class="br-land" d="M400 170 Q450 160 490 185 Q520 210 505 250 Q480 285 440 280 Q400 270 385 230 Q378 195 400 170 Z"/>
+            </g>
+
+            <!-- خطوط الشبكة (وصلات بصرية خفيفة) -->
+            <g aria-hidden="true">
+              <path class="br-net-line solid" d="M300 165 Q350 150 420 205"/>
+            </g>
+
+            <!-- عقدة المقر الرئيسي - عمّان -->
+            <g class="br-node-btn hq" data-site="amman" tabindex="0" role="button" aria-label="عمّان - المقر الرئيسي" aria-pressed="true">
+              <circle class="halo" cx="300" cy="165" r="14"/>
+              <circle class="core" cx="300" cy="165" r="8"/>
+              <text class="br-node-label" x="300" y="148" text-anchor="middle">عمّان</text>
+            </g>
+
+            <!-- عقدة موقع توضيحي - المنطقة (بدون ادعاء دقة جغرافية) -->
+            <g class="br-node-btn" data-site="region" tabindex="0" role="button" aria-label="موقع إقليمي توضيحي" aria-pressed="false">
+              <circle class="halo" cx="420" cy="205" r="14"/>
+              <circle class="core" cx="420" cy="205" r="8"/>
+              <text class="br-node-label" x="420" y="188" text-anchor="middle">المنطقة</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- بطاقة التفاصيل الجانبية -->
+        <aside class="br-detail" id="detailCard" aria-live="polite" aria-labelledby="detailTitle">
+          <!-- يُملأ ديناميكياً بواسطة JS -->
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ قائمة المواقع المؤكدة ============ -->
+  <section aria-labelledby="sitesTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="sites_kicker">المواقع</span>
+        <h2 class="h2" id="sitesTitle" data-i18n="sites_title">مواقع التواصل المؤكدة</h2>
+        <p data-i18n="sites_lead">نعرض فقط المواقع المؤكدة رسمياً. المواقع الأخرى غير المدرجة هنا لم يتم التحقق من حالتها.</p>
+      </div>
+      <div class="br-grid" id="sitesGrid">
+        <!-- تُملأ ديناميكياً بواسطة JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ الانتشار الإقليمي ============ -->
+  <section class="section-alt" aria-labelledby="netTitle">
+    <div class="container br-network">
+      <div class="reveal">
+        <span class="br-net-badge"><svg class="icon" aria-hidden="true" style="width:16px;height:16px"><use href="#i-globe"/></svg><span data-i18n="net_badge">شبكة متصلة</span></span>
+        <h2 class="h2" id="netTitle" data-i18n="net_title">انتشار يقرّب الخدمات</h2>
+        <p data-i18n="net_lead">نسعى لأن تكون خدمات مرساة قريبة من المستفيدين. تتوسع شبكتنا تدريجياً، ويُعلن عن كل موقع جديد بعد اعتماده رسمياً.</p>
+        <ul class="br-net-list">
+          <li><span class="n-ico"><svg class="icon" aria-hidden="true" style="width:18px;height:18px"><use href="#i-pin"/></svg></span><span><strong data-i18n="net1_t">موقع مؤكد</strong><span data-i18n="net1_d">نعرض فقط المواقع التي تم التحقق منها.</span></span></li>
+          <li><span class="n-ico"><svg class="icon" aria-hidden="true" style="width:18px;height:18px"><use href="#i-check"/></svg></span><span><strong data-i18n="net2_t">تواصل مباشر</strong><span data-i18n="net2_d">لكل موقع بيانات اتصال موثقة إن توفرت.</span></span></li>
+          <li><span class="n-ico"><svg class="icon" aria-hidden="true" style="width:18px;height:18px"><use href="#i-info"/></svg></span><span><strong data-i18n="net3_t">استفسر عن موقعك</strong><span data-i18n="net3_d">إن لم تجد موقعاً قريباً، تواصل معنا للاستفسار.</span></span></li>
+        </ul>
+      </div>
+      <div class="br-network-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 320 260" role="img" aria-label="رسم شبكة يربط عدة نقاط">
+          <defs>
+            <linearGradient id="ng" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#075A91"/><stop offset="1" stop-color="#159B65"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#35B8B0" stroke-width="1.5" fill="none" opacity=".6" stroke-dasharray="4 5">
+            <path d="M70 80 L160 60 L250 110 L230 190 L150 210 L80 160 Z"/>
+            <path d="M160 60 L150 210"/>
+            <path d="M70 80 L230 190"/>
+            <path d="M250 110 L80 160"/>
+          </g>
+          <g>
+            <circle cx="160" cy="60" r="11" fill="url(#ng)"/>
+            <circle cx="250" cy="110" r="9" fill="#159B65"/>
+            <circle cx="230" cy="190" r="9" fill="#159B65"/>
+            <circle cx="150" cy="210" r="9" fill="#159B65"/>
+            <circle cx="80" cy="160" r="9" fill="#159B65"/>
+            <circle cx="70" cy="80" r="9" fill="#159B65"/>
+          </g>
+          <circle cx="160" cy="60" r="18" fill="none" stroke="#075A91" stroke-width="1.5" opacity=".5"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ اختر موقعك ============ -->
+  <section aria-labelledby="pickerTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="picker_kicker">اختر موقعك</span>
+        <h2 class="h2" id="pickerTitle" data-i18n="picker_title">ابحث عن أقرب موقع</h2>
+        <p data-i18n="picker_lead">اختر دولة أو مدينة لعرض تفاصيل التواصل المتاحة.</p>
+      </div>
+      <div class="br-picker-box reveal">
+        <div class="br-picker-row">
+          <div class="br-field">
+            <label for="countrySel" data-i18n="f_country">الدولة</label>
+            <select id="countrySel"></select>
+          </div>
+          <div class="br-field">
+            <label for="citySel" data-i18n="f_city">المدينة</label>
+            <select id="citySel"></select>
+          </div>
+        </div>
+        <div class="br-result" id="pickerResult" aria-live="polite">
+          <!-- يُملأ ديناميكياً -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ أسئلة شائعة ============ -->
+  <section class="section-alt" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="faq_kicker">أسئلة شائعة</span>
+        <h2 class="h2" id="faqTitle" data-i18n="faq_title">أسئلة حول المواقع والفروع</h2>
+      </div>
+      <div class="br-faq reveal">
+        <details><summary data-i18n="q1">أين يقع المقر الرئيسي لمرساة؟</summary><p data-i18n="a1">يقع المقر الرئيسي في عمّان، الأردن. العنوان المتوفر حالياً على مستوى الشارع والمدينة، ويمكن التواصل هاتفياً أو بالبريد الإلكتروني.</p></details>
+        <details><summary data-i18n="q2">هل توجد فروع خارج الأردن؟</summary><p data-i18n="a2">نعرض في هذه الصفحة فقط المواقع المؤكدة رسمياً. لا توجد حالياً مواقع أخرى مؤكدة مدرجة. للاستفسار عن أي موقع إقليمي، تواصل معنا.</p></details>
+        <details><summary data-i18n="q3">كيف يمكنني التواصل مع أحد الفروع؟</summary><p data-i18n="a3">استخدم بيانات الاتصال الظاهرة لكل موقع. إذا لم تكن معلومات الموقع متاحة، تواصل مع المقر الرئيسي وسنوجهك.</p></details>
+        <details><summary data-i18n="q4">هل تقدم جميع المواقع الخدمات نفسها؟</summary><p data-i18n="a4">لا نفترض ذلك. تختلف الخدمات حسب الموقع، ولم يتم توثيق خدمات خاصة بكل موقع. تواصل معنا للاستفسار عن الخدمات المتاحة.</p></details>
+        <details><summary data-i18n="q5">كيف أعرف أقرب موقع إليّ؟</summary><p data-i18n="a5">استخدم أداة «اختر موقعك» في الأعلى أو الخريطة التوضيحية. إن لم تجد موقعاً قريباً، تواصل معنا وسنساعدك في تحديد أقرب قناة مناسبة.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ دعوة ختامية ============ -->
+  <section aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta reveal">
+        <h2 id="ctaTitle" data-i18n="cta_title">أينما كنت، ابدأ بالتواصل معنا</h2>
+        <p data-i18n="cta_text">استفسر عن أقرب موقع أو المكتب المناسب لاحتياجك، وفريق مرساة سيساعدك.</p>
+        <div class="row">
+          <a class="btn btn-light" href="contact.html" data-i18n="cta_btn">تواصل معنا</a>
+          <a class="btn btn-outline" style="color:#fff;border-color:#fff" href="tel:+962788088441" dir="ltr">+962 7 8808 8441</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ التذييل (مشترك) ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</h3>
+        <p data-i18n="foot_about">برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.</p>
+      </div>
+      <div>
+        <h3 data-i18n="foot_links">روابط الموقع</h3>
+        <ul>
+          <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+          <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+          <li><a href="programs.html" data-i18n="nav_programs">البرامج</a></li>
+          <li><a href="incubator.html" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+          <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_more">المزيد</h3>
+        <ul>
+          <li><a href="tasks.html" data-i18n="nav_tasks">المهام الدراسية</a></li>
+          <li><a href="team.html" data-i18n="nav_team">فريق العمل</a></li>
+          <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+          <li><a href="accessibility.html" data-i18n="nav_access">إمكانية الوصول</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_contact">معلومات التواصل</h3>
+        <ul class="footer-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="address">شارع الملكة رانيا، عمّان، الأردن</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+962788088441" dir="ltr">+962 7 8808 8441</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:mersahh765@gmail.com">mersahh765@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span><span data-i18n="rights">جميع الحقوق محفوظة</span> © <span id="year"></span> <span data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</span></span>
+      <a href="login.html" data-i18n="admin">دخول المسؤول</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ أدوات إمكانية الوصول (مشتركة) ============ -->
+<button type="button" class="a11y-fab" id="a11yFab" aria-expanded="false" aria-controls="a11yPanel" data-i18n-aria="a11yOpen" aria-label="إعدادات إمكانية الوصول">
+  <svg class="icon" aria-hidden="true"><use href="#i-access"/></svg>
+</button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yTitle">
+  <h2 id="a11yTitle" data-i18n="a11y_title">إمكانية الوصول</h2>
+  <div class="a11y-row" role="group" aria-label="حجم الخط" data-i18n-aria="a11y_font">
+    <button type="button" class="tool-btn" id="fontMinus" data-i18n-aria="a11y_smaller" aria-label="تصغير الخط">A−</button>
+    <button type="button" class="tool-btn" id="fontReset" data-i18n="a11y_reset">الافتراضي</button>
+    <button type="button" class="tool-btn" id="fontPlus" data-i18n-aria="a11y_bigger" aria-label="تكبير الخط">A+</button>
+  </div>
+  <div class="a11y-row">
+    <button type="button" class="tool-btn" id="hcBtn" aria-pressed="false" data-i18n="a11y_contrast">تباين مرتفع</button>
+    <button type="button" class="tool-btn" id="rmBtn" aria-pressed="false" data-i18n="a11y_motion">تقليل الحركة</button>
+  </div>
+  <div class="a11y-row">
+    <button type="button" class="tool-btn theme-btn" id="themeBtn2" aria-pressed="false">
+      <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <span id="themeLabel2" data-i18n="a11y_dark">الوضع الداكن</span>
+    </button>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   MERSAH — branches.html
+   بيانات المواقع منفصلة عن التصميم (جاهزة للتطوير مستقبلاً)
+   ===================================================== */
+(function(){
+  'use strict';
+
+  /* ==========================================================
+     [1] بيانات المواقع — بنية واضحة قابلة للتطوير
+     - type: 'hq' | 'branch' | 'office' | 'partner'
+     - phone/email/address/mapUrl: اتركها null إن لم تكن موثقة
+     ========================================================== */
+  var SITES = [
+    {
+      id:'amman',
+      country_ar:'الأردن', country_en:'Jordan',
+      city_ar:'عمّان', city_en:'Amman',
+      type:'hq',
+      desc_ar:'المقر الرئيسي لمرساة لحاضنات الأعمال والتدريب.',
+      desc_en:'The headquarters of MERSAH Business Incubators & Training.',
+      address_ar:'شارع الملكة رانيا، عمّان، الأردن',
+      address_en:'Queen Rania St., Amman, Jordan',
+      phone:'+962 7 8808 8441',
+      email:'mersahh765@gmail.com',
+      mapUrl:null,        /* لا يوجد رابط خريطة دقيق موثق */
+      website:'https://www.instagram.com/mersat.jo/'
+    },
+    {
+      id:'region',
+      country_ar:'المنطقة', country_en:'Region',
+      city_ar:'حضور إقليمي', city_en:'Regional presence',
+      type:'office',
+      desc_ar:'حضور إقليمي يخدم المنطقة. للاستفسار عن أقرب قناة تواصل، راسلنا.',
+      desc_en:'A regional presence serving the region. Contact us to find the nearest channel.',
+      address_ar:null, address_en:null,
+      phone:null, email:'mersahh765@gmail.com',
+      mapUrl:null, website:null
+    }
+  ];
+
+  var TYPE_LABEL = {
+    hq:{ ar:'المقر الرئيسي', en:'Headquarters' },
+    branch:{ ar:'فرع', en:'Branch' },
+    office:{ ar:'حضور إقليمي', en:'Regional presence' },
+    partner:{ ar:'شريك', en:'Partner' }
+  };
+
+  /* ==========================================================
+     [2] الترجمة
+     ========================================================== */
+  var I18N = {
+    ar:{
+      pageTitle:'الفروع الإقليمية | مرساة لحاضنات الأعمال والتدريب',
+      skip:'تخطي إلى المحتوى الرئيسي',
+      brand:'مرساة', brandFull:'مرساة لحاضنات الأعمال والتدريب',
+      brandAria:'مرساة — الصفحة الرئيسية',
+      logoAlt:'شعار مرساة لحاضنات الأعمال والتدريب',
+      navLabel:'القائمة الرئيسية', langAria:'تغيير اللغة إلى الإنجليزية', menuAria:'فتح القائمة',
+      themeToDark:'تفعيل الوضع الداكن', themeToLight:'تفعيل الوضع الفاتح',
+      nav_home:'الرئيسية', nav_about:'عن مرساة', nav_services:'خدمات الطلاب', nav_programs:'البرامج',
+      nav_incubator:'حاضنة الأعمال', nav_tasks:'المهام الدراسية', nav_contact:'تواصل معنا', nav_more:'المزيد ▾',
+      nav_methodology:'منهجية الاحتضان', nav_branches:'الفروع الإقليمية', nav_team:'فريق العمل',
+      nav_gallery:'معرض الصور', nav_access:'إمكانية الوصول',
+      eyebrow:'شبكة مرساة الإقليمية', hero_a:'حضور إقليمي', hero_b:'يربط الفرص',
+      hero_lead:'نعمل من الأردن ونخدم المنطقة. اختر موقعاً من الخريطة أو القائمة لمعرفة تفاصيل التواصل.',
+      map_title:'خريطة الشبكة (توضيحية)',
+      lg_hq:'المقر الرئيسي', lg_site:'موقع',
+      detail_type:'نوع الموقع', detail_addr:'العنوان', detail_phone:'الهاتف', detail_email:'البريد الإلكتروني',
+      detail_actions:'تواصل', detail_note:'الخريطة توضيحية وليست خريطة ملاحة دقيقة. لا نعرض موقعاً تقريبياً كأنه دقيق.',
+      detail_empty:'لم تُنشر تفاصيل إضافية لهذا الموقع بعد. تواصل معنا للاستفسار.',
+      contact_btn:'تواصل معنا', call_btn:'اتصال', mail_btn:'بريد', web_btn:'الموقع',
+      sites_kicker:'المواقع', sites_title:'مواقع التواصل المؤكدة',
+      sites_lead:'نعرض فقط المواقع المؤكدة رسمياً. المواقع الأخرى غير المدرجة هنا لم يتم التحقق من حالتها.',
+      site_more:'عرض التفاصيل', site_noinfo:'تفاصيل إضافية غير متوفرة',
+      net_badge:'شبكة متصلة', net_title:'انتشار يقرّب الخدمات',
+      net_lead:'نسعى لأن تكون خدمات مرساة قريبة من المستفيدين. تتوسع شبكتنا تدريجياً، ويُعلن عن كل موقع جديد بعد اعتماده رسمياً.',
+      net1_t:'موقع مؤكد', net1_d:'نعرض فقط المواقع التي تم التحقق منها.',
+      net2_t:'تواصل مباشر', net2_d:'لكل موقع بيانات اتصال موثقة إن توفرت.',
+      net3_t:'استفسر عن موقعك', net3_d:'إن لم تجد موقعاً قريباً، تواصل معنا للاستفسار.',
+      picker_kicker:'اختر موقعك', picker_title:'ابحث عن أقرب موقع',
+      picker_lead:'اختر دولة أو مدينة لعرض تفاصيل التواصل المتاحة.',
+      f_country:'الدولة', f_city:'المدينة',
+      r_none:'لم يتم التحقق من موقع آخر في هذه الدولة.',
+      r_empty:'اختر دولة ومدينة لعرض التفاصيل.',
+      r_note:'هذه المعلومات هي المتوفرة حالياً فقط. لا نضع بيانات اتصال غير مخصصة للموقع.',
+      faq_kicker:'أسئلة شائعة', faq_title:'أسئلة حول المواقع والفروع',
+      q1:'أين يقع المقر الرئيسي لمرساة؟', a1:'يقع المقر الرئيسي في عمّان، الأردن. العنوان المتوفر حالياً على مستوى الشارع والمدينة، ويمكن التواصل هاتفياً أو بالبريد الإلكتروني.',
+      q2:'هل توجد فروع خارج الأردن؟', a2:'نعرض في هذه الصفحة فقط المواقع المؤكدة رسمياً. لا توجد حالياً مواقع أخرى مؤكدة مدرجة. للاستفسار عن أي موقع إقليمي، تواصل معنا.',
+      q3:'كيف يمكنني التواصل مع أحد الفروع؟', a3:'استخدم بيانات الاتصال الظاهرة لكل موقع. إذا لم تكن معلومات الموقع متاحة، تواصل مع المقر الرئيسي وسنوجهك.',
+      q4:'هل تقدم جميع المواقع الخدمات نفسها؟', a4:'لا نفترض ذلك. تختلف الخدمات حسب الموقع، ولم يتم توثيق خدمات خاصة بكل موقع. تواصل معنا للاستفسار عن الخدمات المتاحة.',
+      q5:'كيف أعرف أقرب موقع إليّ؟', a5:'استخدم أداة «اختر موقعك» في الأعلى أو الخريطة التوضيحية. إن لم تجد موقعاً قريباً، تواصل معنا وسنساعدك في تحديد أقرب قناة مناسبة.',
+      cta_title:'أينما كنت، ابدأ بالتواصل معنا',
+      cta_text:'استفسر عن أقرب موقع أو المكتب المناسب لاحتياجك، وفريق مرساة سيساعدك.',
+      cta_btn:'تواصل معنا',
+      foot_about:'برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.',
+      foot_links:'روابط الموقع', foot_more:'المزيد', foot_contact:'معلومات التواصل',
+      rights:'جميع الحقوق محفوظة', admin:'دخول المسؤول',
+      a11yOpen:'إعدادات إمكانية الوصول', a11y_title:'إمكانية الوصول', a11y_font:'حجم الخط',
+      a11y_smaller:'تصغير الخط', a11y_bigger:'تكبير الخط', a11y_reset:'الافتراضي',
+      a11y_contrast:'تباين مرتفع', a11y_motion:'تقليل الحركة', a11y_dark:'الوضع الداكن', a11y_light:'الوضع الفاتح',
+    },
+    en:{
+      pageTitle:'Regional Branches | MERSAH Business Incubators & Training',
+      skip:'Skip to main content',
+      brand:'MERSAH', brandFull:'MERSAH Business Incubators & Training',
+      brandAria:'MERSAH — Home page',
+      logoAlt:'MERSAH Business Incubators & Training logo',
+      navLabel:'Main navigation', langAria:'Switch language to Arabic', menuAria:'Open menu',
+      themeToDark:'Switch to dark mode', themeToLight:'Switch to light mode',
+      nav_home:'Home', nav_about:'About', nav_services:'Student Services', nav_programs:'Programs',
+      nav_incubator:'Business Incubator', nav_tasks:'Study Tasks', nav_contact:'Contact', nav_more:'More ▾',
+      nav_methodology:'Incubation Methodology', nav_branches:'Regional Branches', nav_team:'Our Team',
+      nav_gallery:'Gallery', nav_access:'Accessibility',
+      eyebrow:'MERSAH Regional Network', hero_a:'A regional presence', hero_b:'connecting opportunities',
+      hero_lead:'Working from Jordan and serving the region. Pick a location from the map or list to see contact details.',
+      map_title:'Network map (illustrative)',
+      lg_hq:'Headquarters', lg_site:'Location',
+      detail_type:'Location type', detail_addr:'Address', detail_phone:'Phone', detail_email:'Email',
+      detail_actions:'Contact', detail_note:'The map is illustrative, not a precise navigation map. We do not show approximate locations as if precise.',
+      detail_empty:'No additional details have been published for this location yet. Contact us to ask.',
+      contact_btn:'Contact us', call_btn:'Call', mail_btn:'Email', web_btn:'Website',
+      sites_kicker:'Locations', sites_title:'Confirmed contact locations',
+      sites_lead:'We list only officially confirmed locations. Other locations not listed here have not been verified.',
+      site_more:'View details', site_noinfo:'Additional details unavailable',
+      net_badge:'Connected network', net_title:'A reach that brings services closer',
+      net_lead:'We aim to bring MERSAH services closer to beneficiaries. Our network expands gradually, and every new location is announced after official approval.',
+      net1_t:'Confirmed location', net1_d:'We list only verified locations.',
+      net2_t:'Direct contact', net2_d:'Each location has documented contact details where available.',
+      net3_t:'Ask about your location', net3_d:'If you cannot find a nearby location, contact us to ask.',
+      picker_kicker:'Choose your location', picker_title:'Find the nearest location',
+      picker_lead:'Select a country or city to view available contact details.',
+      f_country:'Country', f_city:'City',
+      r_none:'No other location has been verified in this country.',
+      r_empty:'Choose a country and city to view details.',
+      r_note:'This is only the information currently available. We do not attach contact details that are not specific to the location.',
+      faq_kicker:'FAQ', faq_title:'Questions about locations and branches',
+      q1:'Where is MERSAH headquarters?', a1:'The headquarters is in Amman, Jordan. The available address is at street and city level, and contact can be made by phone or email.',
+      q2:'Are there branches outside Jordan?', a2:'This page lists only officially confirmed locations. No other confirmed locations are currently listed. Contact us to ask about any regional location.',
+      q3:'How can I contact a branch?', a3:'Use the contact details shown for each location. If a location\'s information is unavailable, contact the headquarters and we will guide you.',
+      q4:'Do all locations offer the same services?', a4:'We do not assume so. Services vary by location, and location-specific services have not been documented. Contact us to ask about available services.',
+      q5:'How do I find the nearest location?', a5:'Use the "Choose your location" tool above or the illustrative map. If you cannot find a nearby location, contact us and we will help you identify the nearest suitable channel.',
+      cta_title:'Wherever you are, start by reaching out',
+      cta_text:'Ask about the nearest location or the office that suits your needs, and the MERSAH team will help.',
+      cta_btn:'Contact us',
+      foot_about:'Training programs, diplomas accredited by Jordanian universities, youth empowerment and business incubators.',
+      foot_links:'Site links', foot_more:'More', foot_contact:'Contact information',
+      rights:'All rights reserved', admin:'Admin login',
+      a11yOpen:'Accessibility settings', a11y_title:'Accessibility', a11y_font:'Font size',
+      a11y_smaller:'Decrease font size', a11y_bigger:'Increase font size', a11y_reset:'Default',
+      a11y_contrast:'High contrast', a11y_motion:'Reduce motion', a11y_dark:'Dark mode', a11y_light:'Light mode',
+      a11y_more:'More settings'
+    }
+  };
+
+  var KEY_LANG='mersah_lang', KEY_A11Y='mersah_a11y', KEY_THEME='mersah_theme';
+  var lang='ar', theme='light';
+  var a11y={ font:100, hc:false, rm:false };
+  var root=document.documentElement;
+  var activeSiteId='amman';
+
+  function t(k){ return I18N[lang][k]; }
+  function $(id){ return document.getElementById(id); }
+  function loadJSON(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+  function saveJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function loadStr(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function saveStr(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+  function siteName(s){ return lang==='ar' ? s.city_ar : s.city_en; }
+  function siteCountry(s){ return lang==='ar' ? s.country_ar : s.country_en; }
+  function siteDesc(s){ return lang==='ar' ? s.desc_ar : s.desc_en; }
+  function siteAddr(s){ return lang==='ar' ? s.address_ar : s.address_en; }
+  function typeLabel(s){ return TYPE_LABEL[s.type][lang]; }
+
+  /* ==========================================================
+     [3] بناء واجهة التفاصيل
+     ========================================================== */
+  function renderDetail(site){
+    var box=$('detailCard'); if(!box) return;
+    box.innerHTML='';
+    if(!site){ box.innerHTML='<h3 id="detailTitle">'+t('detail_empty')+'</h3>'; return; }
+
+    var flag=document.createElement('span'); flag.className='br-detail-flag';
+    flag.textContent=siteCountry(site);
+    box.appendChild(flag);
+
+    var h3=document.createElement('h3'); h3.id='detailTitle'; h3.textContent=siteName(site); box.appendChild(h3);
+
+    var city=document.createElement('p'); city.className='city'; city.textContent=siteCountry(site); box.appendChild(city);
+
+    var badge=document.createElement('span'); badge.className='br-type'+(site.type==='hq'?' hq':'');
+    badge.textContent=typeLabel(site); box.appendChild(badge);
+
+    var dl=document.createElement('dl');
+    function addRow(label, value, isLink, href){
+      var dt=document.createElement('dt'); dt.textContent=label;
+      var dd=document.createElement('dd');
+      if(value){
+        if(isLink){ var a=document.createElement('a'); a.href=href; a.textContent=value; dd.appendChild(a); }
+        else { dd.textContent=value; }
+      } else {
+        dd.innerHTML='<span class="empty">—</span>';
+      }
+      dl.appendChild(dt); dl.appendChild(dd);
+    }
+    addRow(t('detail_addr'), siteAddr(site), false);
+    addRow(t('detail_phone'), site.phone, true, 'tel:'+site.phone.replace(/\s/g,''));
+    addRow(t('detail_email'), site.email, true, 'mailto:'+site.email);
+    box.appendChild(dl);
+
+    var note=document.createElement('div'); note.className='note';
+    note.innerHTML='<svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>'+t('detail_note')+'</span>';
+    box.appendChild(note);
+
+    var actions=document.createElement('div'); actions.className='actions';
+    if(site.phone){
+      var callA=document.createElement('a'); callA.className='btn btn-primary'; callA.href='tel:'+site.phone.replace(/\s/g,'');
+      callA.innerHTML='<svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>'+t('call_btn')+'</span>';
+      actions.appendChild(callA);
+    }
+    if(site.email){
+      var mailA=document.createElement('a'); mailA.className='btn btn-outline'; mailA.href='mailto:'+site.email;
+      mailA.innerHTML='<svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>'+t('mail_btn')+'</span>';
+      actions.appendChild(mailA);
+    }
+    if(site.website){
+      var webA=document.createElement('a'); webA.className='btn btn-outline'; webA.href=site.website; webA.target='_blank'; webA.rel='noopener noreferrer';
+      webA.innerHTML='<svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>'+t('web_btn')+'</span>';
+      actions.appendChild(webA);
+    }
+    if(!actions.children.length){
+      var c=document.createElement('a'); c.className='btn btn-primary'; c.href='contact.html';
+      c.textContent=t('contact_btn'); actions.appendChild(c);
+    }
+    box.appendChild(actions);
+  }
+
+  /* ==========================================================
+     [4] بطاقات المواقع
+     ========================================================== */
+  function renderCards(){
+    var grid=$('sitesGrid'); if(!grid) return;
+    grid.innerHTML='';
+    SITES.forEach(function(site){
+      var card=document.createElement('article');
+      card.className='br-card'+(site.type==='hq'?' hq':'');
+
+      var top=document.createElement('div'); top.className='br-card-top';
+      var ico=document.createElement('span'); ico.className='br-card-ico';
+      ico.innerHTML='<svg class="icon" aria-hidden="true"><use href="#'+(site.type==='hq'?'i-building':'i-pin')+'"/></svg>';
+      top.appendChild(ico);
+      card.appendChild(top);
+
+      var h3=document.createElement('h3'); h3.textContent=siteName(site); card.appendChild(h3);
+      var cty=document.createElement('p'); cty.className='c-city'; cty.textContent=siteCountry(site); card.appendChild(cty);
+      var bd=document.createElement('span'); bd.className='c-type'+(site.type==='hq'?' hq':''); bd.textContent=typeLabel(site); card.appendChild(bd);
+      var desc=document.createElement('p'); desc.className='c-desc'; desc.textContent=siteDesc(site); card.appendChild(desc);
+
+      var btn=document.createElement('button'); btn.type='button'; btn.className='c-link'; btn.style.background='none'; btn.style.border='0'; btn.style.cursor='pointer'; btn.style.padding='0';
+      btn.innerHTML='<svg class="icon dir" aria-hidden="true" style="width:18px;height:18px"><use href="#i-arrow"/></svg><span>'+t('site_more')+'</span>';
+      btn.addEventListener('click', function(){ selectSite(site.id); });
+      card.appendChild(btn);
+      grid.appendChild(card);
+    });
+  }
+
+  /* ==========================================================
+     [5] تفعيل عقدة الخريطة
+     ========================================================== */
+  function setActiveNode(id){
+    document.querySelectorAll('.br-node-btn').forEach(function(g){
+      var on = g.getAttribute('data-site')===id;
+      g.classList.toggle('active', on);
+      g.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  function selectSite(id){
+    var site=SITES.find(function(s){ return s.id===id; });
+    activeSiteId=id;
+    renderDetail(site);
+    setActiveNode(id);
+  }
+
+  /* ==========================================================
+     [6] أداة اختيار الموقع
+     ========================================================== */
+  function buildPicker(){
+    var cs=$('countrySel'), ct=$('citySel'); if(!cs||!ct) return;
+    var countries={};
+    SITES.forEach(function(s){
+      if(!countries[s.country_ar]) countries[s.country_ar]=[];
+      countries[s.country_ar].push(s);
+    });
+    cs.innerHTML='';
+    Object.keys(countries).forEach(function(c){
+      var o=document.createElement('option'); o.value=c; o.textContent=(lang==='ar'?c:countries[c][0].country_en); cs.appendChild(o);
+    });
+    cs.value = SITES.find(function(s){return s.id===activeSiteId;}) ? siteCountry(SITES.find(function(s){return s.id===activeSiteId;})) : Object.keys(countries)[0];
+    updateCities();
+    cs.addEventListener('change', updateCities);
+    ct.addEventListener('change', updatePickerResult);
+  }
+
+  function updateCities(){
+    var cs=$('countrySel'), ct=$('citySel'); if(!cs||!ct) return;
+    var country=cs.value;
+    ct.innerHTML='';
+    SITES.filter(function(s){ return (lang==='ar'?s.country_ar:s.country_en)===country || s.country_ar===country; }).forEach(function(s){
+      var o=document.createElement('option'); o.value=s.id; o.textContent=siteName(s); ct.appendChild(o);
+    });
+    if(ct.options.length) ct.value=ct.options[0].value;
+    updatePickerResult();
+  }
+
+  function updatePickerResult(){
+    var ct=$('citySel'), box=$('pickerResult'); if(!ct||!box) return;
+    var id=ct.value;
+    var site=SITES.find(function(s){ return s.id===id; });
+    box.innerHTML='';
+    if(!site){
+      box.innerHTML='<p class="r-empty">'+t('r_none')+'</p>';
+      return;
+    }
+    var h3=document.createElement('h3'); h3.textContent=siteName(site); box.appendChild(h3);
+    var city=document.createElement('p'); city.className='r-city'; city.textContent=siteCountry(site)+' · '+typeLabel(site); box.appendChild(city);
+
+    var dl=document.createElement('dl');
+    function row(lbl,val,isLink,href){
+      var dt=document.createElement('dt'); dt.textContent=lbl;
+      var dd=document.createElement('dd');
+      if(val){ if(isLink){ var a=document.createElement('a'); a.href=href; a.textContent=val; dd.appendChild(a);} else dd.textContent=val; }
+      else dd.innerHTML='<span class="r-empty">—</span>';
+      dl.appendChild(dt); dl.appendChild(dd);
+    }
+    row(t('detail_addr'), siteAddr(site));
+    row(t('detail_phone'), site.phone, true, 'tel:'+ (site.phone||'').replace(/\s/g,''));
+    row(t('detail_email'), site.email, true, 'mailto:'+site.email);
+    box.appendChild(dl);
+
+    var note=document.createElement('div'); note.className='r-note';
+    note.innerHTML='<svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>'+t('r_note')+'</span>';
+    box.appendChild(note);
+
+    var actions=document.createElement('div'); actions.className='actions';
+    var c=document.createElement('a'); c.className='btn btn-primary'; c.href='contact.html'; c.textContent=t('contact_btn');
+    actions.appendChild(c); box.appendChild(actions);
+  }
+
+  /* ==========================================================
+     [7] تطبيق اللغة
+     ========================================================== */
+  function applyLang(l){
+    lang = (l==='en') ? 'en' : 'ar';
+    var dict = I18N[lang];
+    root.lang = lang;
+    root.dir = lang==='ar' ? 'rtl' : 'ltr';
+    document.title = dict.pageTitle;
+    document.querySelectorAll('[data-i18n]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n')]; if(v!==undefined) n.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n-aria')]; if(v!==undefined) n.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n-alt')]; if(v!==undefined) n.setAttribute('alt', v);
+    });
+    $('langLabel').textContent = lang==='ar' ? 'English' : 'العربية';
+    $('langBtn').setAttribute('aria-label', dict.langAria);
+    var descMeta = document.querySelector('meta[name="description"]');
+    if(descMeta) descMeta.setAttribute('content', dict.hero_lead);
+
+    /* إعادة بناء العناصر الديناميكية */
+    renderCards();
+    var active=SITES.find(function(s){return s.id===activeSiteId;}) || SITES[0];
+    renderDetail(active);
+    setActiveNode(active.id);
+    buildPicker();
+    applyTheme(theme, true);
+    saveStr(KEY_LANG, lang);
+  }
+
+  /* ==========================================================
+     [8] الوضع الداكن وإمكانية الوصول
+     ========================================================== */
+  function applyTheme(th, skipSave){
+    theme = (th==='dark') ? 'dark' : 'light';
+    if(theme==='dark'){ root.setAttribute('data-theme','dark'); } else { root.removeAttribute('data-theme'); }
+    var dict = I18N[lang], dark = theme==='dark';
+    $('themeBtn').setAttribute('aria-label', dark ? dict.themeToLight : dict.themeToDark);
+    $('themeBtn2').setAttribute('aria-pressed', String(dark));
+    $('themeLabel2').textContent = dark ? dict.a11y_light : dict.a11y_dark;
+    if(!skipSave) saveStr(KEY_THEME, theme);
+  }
+  function applyA11y(){
+    root.style.setProperty('--fs', a11y.font + '%');
+    document.body.classList.toggle('hc', a11y.hc);
+    document.body.classList.toggle('rm', a11y.rm);
+    $('hcBtn').setAttribute('aria-pressed', String(a11y.hc));
+    $('rmBtn').setAttribute('aria-pressed', String(a11y.rm));
+    saveJSON(KEY_A11Y, a11y);
+  }
+
+  /* ==========================================================
+     [9] التهيئة
+     ========================================================== */
+  var savedA11y = loadJSON(KEY_A11Y);
+  if(savedA11y && typeof savedA11y==='object'){
+    a11y.font = Math.min(150, Math.max(80, Number(savedA11y.font)||100));
+    a11y.hc = !!savedA11y.hc;
+    a11y.rm = !!savedA11y.rm;
+  }
+  theme = loadStr(KEY_THEME)==='dark' ? 'dark' : 'light';
+
+  applyLang(loadStr(KEY_LANG) || 'ar');
+  applyA11y();
+  $('year').textContent = new Date().getFullYear();
+
+  /* التفاعل مع عقد الخريطة */
+  document.querySelectorAll('.br-node-btn').forEach(function(g){
+    var id=g.getAttribute('data-site');
+    g.addEventListener('click', function(){ selectSite(id); });
+    g.addEventListener('keydown', function(e){
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); selectSite(id); }
+    });
+  });
+
+  /* أدوات */
+  $('langBtn').addEventListener('click', function(){ applyLang(lang==='ar' ? 'en' : 'ar'); });
+  function toggleTheme(){ applyTheme(theme==='dark' ? 'light' : 'dark'); }
+  $('themeBtn').addEventListener('click', toggleTheme);
+  $('themeBtn2').addEventListener('click', toggleTheme);
+  $('fontPlus').addEventListener('click', function(){ a11y.font=Math.min(150,a11y.font+10); applyA11y(); });
+  $('fontMinus').addEventListener('click', function(){ a11y.font=Math.max(80,a11y.font-10); applyA11y(); });
+  $('fontReset').addEventListener('click', function(){ a11y.font=100; applyA11y(); });
+  $('hcBtn').addEventListener('click', function(){ a11y.hc=!a11y.hc; applyA11y(); });
+  $('rmBtn').addEventListener('click', function(){ a11y.rm=!a11y.rm; applyA11y(); });
+
+  /* التنقل */
+  var navMenu=$('navMenu'), menuToggle=$('menuToggle');
+  var moreItem=$('moreItem'), moreBtn=$('moreBtn');
+  var fab=$('a11yFab'), panel=$('a11yPanel');
+  menuToggle.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = navMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+  moreBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = moreItem.classList.toggle('open');
+    moreBtn.setAttribute('aria-expanded', String(open));
+  });
+  fab.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = panel.classList.toggle('open');
+    fab.setAttribute('aria-expanded', String(open));
+  });
+  panel.addEventListener('click', function(e){ e.stopPropagation(); });
+  function closeAll(){
+    moreItem.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false');
+    panel.classList.remove('open'); fab.setAttribute('aria-expanded','false');
+  }
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      closeAll();
+      navMenu.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* حركة الظهور */
+  var items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold:.12 });
+    items.forEach(function(n){ io.observe(n); });
+  } else {
+    items.forEach(function(n){ n.classList.add('in'); });
+  }
+
+  /* احتياط الشعار */
+  var bl=$('brandLogo');
+  if(bl){
+    var img=bl.querySelector('img');
+    function fail(){ bl.classList.add('no-img'); }
+    img.addEventListener('error', fail);
+    if(img.complete && img.naturalWidth===0) fail();
+  }
+})();
+</script>
+
+</body>
+</html>

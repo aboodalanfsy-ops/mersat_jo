@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="stylesheet" href="css/accessibility.css" />
+<link rel="stylesheet" href="css/a11y.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فريق العمل — Our Team | مرساة</title>
+<meta name="description" content="تعرّف على فريق عمل شركة مرساة لحاضنات الأعمال والتدريب">
+
+<!-- تطبيق الوضع المحفوظ قبل أول رسم لتجنب وميض الألوان -->
+<script>
+try{ if(localStorage.getItem('mersah_theme')==='dark'){ document.documentElement.setAttribute('data-theme','dark'); } }catch(e){}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   المتغيرات والهوية البصرية (مطابقة لـ about.html)
+   ===================================================== */
+:root{
+  --blue:#075A91; --green:#159B65; --turq:#35B8B0;
+  --light-blue:#EAF5FC; --light-green:#F0F8F3; --white:#FFFFFF; --text:#263746;
+  --head:#075A91;
+  --muted:#566776; --border:#d4e4ee; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:rgba(255,255,255,.94);
+  --radius:18px; --shadow:0 6px 22px rgba(7,90,145,.09); --shadow-hover:0 12px 30px rgba(7,90,145,.15);
+  --fs:100%; --font-head:'Cairo',sans-serif; --font-body:'IBM Plex Sans Arabic',sans-serif;
+}
+html[lang="en"]{ --font-head:'Inter',sans-serif; --font-body:'Inter',sans-serif; }
+html[data-theme="dark"]{
+  --light-blue:#0f2a3d; --light-green:#0f2b22; --text:#e5eef5; --head:#7cc7f2;
+  --muted:#a8bbc9; --border:#25445a; --bg:#0a1a26; --card:#112b3d; --header-bg:rgba(10,26,38,.94);
+  --shadow:0 6px 22px rgba(0,0,0,.35); --shadow-hover:0 12px 30px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+body.hc{
+  --blue:#003A63; --green:#006B3F; --turq:#007A74; --head:#003A63;
+  --light-blue:#FFFFFF; --light-green:#FFFFFF; --text:#000000; --muted:#000000;
+  --border:#000000; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:#FFFFFF; --shadow:none; --shadow-hover:none;
+}
+body.hc a{ text-decoration:underline; }
+body.hc .btn-primary,body.hc .site-footer,body.hc .cta{ background:#000 !important; color:#fff !important; }
+body.hc .site-footer *{ color:#fff !important; }
+body.hc .a11y-panel,body.hc .logo-core{ border:2px solid #000; }
+
+/* =====================================================
+   الأساسيات
+   ===================================================== */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ font-size:var(--fs); scroll-behavior:smooth; }
+body{ margin:0; font-family:var(--font-body); color:var(--text); background:var(--bg); line-height:1.8; transition:background .3s,color .3s; }
+h1,h2,h3,h4{ font-family:var(--font-head); line-height:1.35; margin:0 0 .6em; color:var(--head); }
+p{ margin:0 0 1em; }
+a{ color:var(--head); }
+img,svg{ max-width:100%; }
+.container{ width:min(1180px,92%); margin-inline:auto; }
+.icon{ width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+
+:focus-visible{ outline:3px solid var(--turq); outline-offset:3px; border-radius:6px; }
+body.hc :focus-visible{ outline:4px solid #000; }
+.skip-link{ position:absolute; inset-inline-start:12px; top:-60px; background:var(--blue); color:#fff; padding:10px 18px; border-radius:8px; z-index:300; text-decoration:none; }
+.skip-link:focus{ top:12px; }
+
+/* =====================================================
+   الترويسة
+   ===================================================== */
+.site-header{ position:sticky; top:0; z-index:200; background:var(--header-bg); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+body.hc .site-header{ border-bottom:2px solid #000; }
+.nav-wrap{ display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:76px; }
+.brand{ display:flex; align-items:center; text-decoration:none; }
+.brand-logo{ display:flex; align-items:center; background:#fff; border-radius:14px; padding:5px 10px; box-shadow:0 2px 10px rgba(7,90,145,.12); transition:transform .3s, box-shadow .3s; animation:fadeDown .7s ease both; }
+.brand:hover .brand-logo{ transform:scale(1.04); box-shadow:0 6px 18px rgba(7,90,145,.22); }
+.brand-logo img{ display:block; height:50px; width:auto; object-fit:contain; }
+.brand-fallback{ display:none; font:800 1.1rem var(--font-head); color:#075A91; padding:.3rem .4rem; }
+.brand-logo.no-img img{ display:none; }
+.brand-logo.no-img .brand-fallback{ display:block; }
+
+.nav-menu{ display:flex; align-items:center; gap:.1rem; list-style:none; margin:0; padding:0; }
+.nav-menu a,.nav-menu button.nav-more{ display:block; padding:.5rem .8rem; border-radius:10px; text-decoration:none; color:var(--text); font:500 .94rem var(--font-body); background:none; border:0; cursor:pointer; }
+.nav-menu a:hover,.nav-more:hover,.nav-menu a[aria-current="page"]{ background:var(--light-blue); color:var(--head); }
+.nav-menu a[aria-current="page"]{ font-weight:700; box-shadow:inset 0 -3px 0 var(--green); }
+.has-sub{ position:relative; }
+.submenu{ display:none; position:absolute; inset-inline-start:0; top:100%; min-width:210px; background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:.5rem; list-style:none; margin:0; }
+.has-sub.open .submenu{ display:block; }
+
+.nav-tools{ display:flex; align-items:center; gap:.5rem; }
+.tool-btn{ border:1.5px solid var(--border); background:var(--card); color:var(--head); border-radius:999px; padding:.45rem .9rem; font:600 .9rem var(--font-body); cursor:pointer; display:inline-flex; align-items:center; gap:.4rem; transition:background .2s; }
+.tool-btn:hover{ background:var(--light-blue); }
+.tool-btn[aria-pressed="true"]{ background:var(--blue); color:#fff; border-color:var(--blue); }
+.tool-btn .icon{ width:18px; height:18px; }
+.menu-toggle{ display:none; }
+.theme-btn .i-sun{ display:none; }
+html[data-theme="dark"] .theme-btn .i-sun{ display:block; }
+html[data-theme="dark"] .theme-btn .i-moon{ display:none; }
+
+/* =====================================================
+   صفحة فريق العمل
+   ===================================================== */
+section{ padding:clamp(3rem,6vw,5rem) 0; }
+.section-alt{ background:var(--light-blue); }
+.section-head{ max-width:720px; margin:0 auto 2.6rem; text-align:center; }
+.h2{ font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; }
+.section-head p{ color:var(--muted); }
+.kicker{ color:var(--green); font-weight:700; font-size:.95rem; display:block; margin-bottom:.3rem; }
+
+.team-hero{ padding:clamp(2.5rem,6vw,4rem) 0 clamp(2rem,4vw,3rem); background:linear-gradient(160deg,var(--light-blue) 0%,var(--bg) 52%,var(--light-green) 100%); text-align:center; }
+.team-hero h1{ font-size:clamp(1.9rem,4vw,2.9rem); font-weight:800; }
+.team-hero p{ color:var(--muted); max-width:700px; margin:0 auto; font-size:1.05rem; }
+
+/* المديرة */
+.director-wrap{ display:flex; justify-content:center; }
+.director-card{ display:grid; grid-template-columns:1fr 1.2fr; gap:0; max-width:950px; width:100%; background:var(--card); border-radius:26px; overflow:hidden; box-shadow:var(--shadow); position:relative; border:1px solid var(--border); }
+.director-card::before{ content:""; position:absolute; top:0; inset-inline-start:0; width:8px; height:100%; background:linear-gradient(180deg,var(--green),var(--turq)); }
+.director-photo{ position:relative; min-height:420px; background:var(--light-blue); }
+.director-photo img{ width:100%; height:100%; object-fit:cover; object-position:center top; display:block; transition:transform .6s ease; }
+.director-card:hover .director-photo img{ transform:scale(1.04); }
+.director-badge{ position:absolute; top:18px; inset-inline-start:18px; background:rgba(255,255,255,.92); color:var(--green); font-weight:700; font-size:.8rem; padding:6px 14px; border-radius:999px; backdrop-filter:blur(6px); }
+.director-info{ padding:44px 40px; display:flex; flex-direction:column; justify-content:center; }
+.director-info h3{ font-size:clamp(1.4rem,2.5vw,1.9rem); margin-bottom:6px; }
+.director-role{ color:var(--green); font-weight:600; font-size:1rem; margin-bottom:18px; }
+.director-bio{ color:var(--muted); font-size:.97rem; }
+
+/* الموظفون */
+.employees-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:26px; }
+.employee-card{ background:var(--card); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); text-align:center; transition:transform .35s ease, box-shadow .35s ease; border:1px solid var(--border); }
+.employee-card:hover{ transform:translateY(-8px); box-shadow:var(--shadow-hover); }
+.employee-photo{ aspect-ratio:1/1; overflow:hidden; background:var(--light-green); }
+.employee-photo img{ width:100%; height:100%; object-fit:cover; object-position:center; transition:transform .5s ease; }
+.employee-card:hover .employee-photo img{ transform:scale(1.08); }
+.employee-body{ padding:18px 16px 22px; }
+.employee-body h4{ font-size:1.1rem; margin-bottom:4px; }
+.employee-role{ color:var(--turq); font-weight:600; font-size:.88rem; margin-bottom:10px; }
+.employee-bio{ color:var(--muted); font-size:.85rem; margin:0; }
+
+/* فريق التطوير */
+.dev-section{ background:var(--light-blue); }
+.dev-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:26px; }
+.dev-card{ background:var(--card); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); transition:transform .35s ease, box-shadow .35s ease; position:relative; border-top:4px solid var(--green); }
+.dev-card:hover{ transform:translateY(-8px); box-shadow:var(--shadow-hover); border-top-color:var(--turq); }
+.dev-photo{ aspect-ratio:4/3; overflow:hidden; background:var(--light-green); }
+.dev-photo img{ width:100%; height:100%; object-fit:cover; object-position:center; transition:transform .5s ease; }
+.dev-card:hover .dev-photo img{ transform:scale(1.06); }
+.dev-body{ padding:20px; }
+.dev-body h4{ font-size:1.08rem; margin-bottom:4px; }
+.dev-role{ color:var(--green); font-weight:600; font-size:.88rem; margin-bottom:8px; }
+.dev-bio{ color:var(--muted); font-size:.85rem; margin:0; }
+
+/* الحركة */
+.reveal{ opacity:0; transform:translateY(20px); transition:opacity .7s, transform .7s; }
+.reveal.in{ opacity:1; transform:none; }
+@keyframes rise{ from{ opacity:0; transform:translateY(22px); } to{ opacity:1; transform:none; } }
+@keyframes fadeIn{ from{ opacity:0; transform:scale(.94); } to{ opacity:1; transform:none; } }
+@keyframes fadeDown{ from{ opacity:0; transform:translateY(-14px); } to{ opacity:1; transform:none; } }
+body.rm *,body.rm *::before,body.rm *::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+body.rm .reveal{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1; transform:none; }
+}
+
+/* =====================================================
+   التذييل
+   ===================================================== */
+.site-footer{ background:#06334f; color:#dbe9f3; padding:3.5rem 0 1.5rem; }
+html[data-theme="dark"] .site-footer{ background:#06121b; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:2rem; }
+.site-footer h3{ color:#fff; font-size:1.05rem; }
+.site-footer a{ color:#dbe9f3; text-decoration:none; }
+.site-footer a:hover{ color:#fff; text-decoration:underline; }
+.site-footer ul{ list-style:none; margin:0; padding:0; display:grid; gap:.4rem; }
+.footer-contact li{ display:flex; gap:.6rem; align-items:flex-start; }
+.footer-contact .icon{ width:20px; height:20px; margin-top:.3rem; color:var(--turq); }
+.footer-bottom{ border-top:1px solid rgba(255,255,255,.15); margin-top:2.5rem; padding-top:1.2rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; font-size:.9rem; }
+
+/* لوحة إمكانية الوصول */
+.a11y-fab{ position:fixed; inset-inline-start:18px; bottom:18px; z-index:250; width:54px; height:54px; border-radius:50%; border:0; background:var(--blue); color:#fff; cursor:pointer; box-shadow:0 8px 22px rgba(0,0,0,.28); display:grid; place-items:center; }
+.a11y-panel{ position:fixed; inset-inline-start:18px; bottom:84px; z-index:250; width:min(320px,calc(100vw - 36px)); background:var(--card); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow-hover); padding:1.2rem; display:none; }
+.a11y-panel.open{ display:block; }
+.a11y-panel h2{ font-size:1.05rem; }
+.a11y-row{ display:flex; gap:.5rem; margin-bottom:.8rem; flex-wrap:wrap; }
+.a11y-row .tool-btn{ flex:1; justify-content:center; }
+.a11y-link{ font-weight:600; }
+
+/* =====================================================
+   التجاوب
+   ===================================================== */
+@media (max-width:1060px){
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .nav-menu a,.nav-menu button.nav-more{ padding:.5rem .55rem; font-size:.88rem; }
+}
+@media (max-width:900px){
+  .menu-toggle{ display:inline-flex; }
+  .nav-menu{ display:none; position:absolute; inset-inline:0; top:100%; background:var(--card); flex-direction:column; align-items:stretch; padding:1rem 4%; border-bottom:1px solid var(--border); box-shadow:var(--shadow); max-height:75vh; overflow:auto; }
+  .nav-menu.open{ display:flex; }
+  .submenu{ position:static; box-shadow:none; border:0; padding-inline-start:1rem; }
+  .director-card{ grid-template-columns:1fr; }
+  .director-photo{ min-height:340px; aspect-ratio:4/3; }
+  .director-info{ padding:30px 26px; text-align:center; }
+}
+@media (max-width:560px){
+  .footer-grid{ grid-template-columns:1fr; }
+  .brand-logo img{ height:42px; }
+  .team-hero{ padding:60px 0 40px; }
+  .employees-grid{ grid-template-columns:repeat(2,1fr); gap:16px; }
+  .employee-body{ padding:14px 10px 18px; }
+  .employee-body h4{ font-size:.98rem; }
+  .employee-role{ font-size:.8rem; }
+  .dev-grid{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">تخطي إلى المحتوى الرئيسي</a>
+
+<!-- رموز SVG المشتركة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0l-3.5 6M12 14l3.5 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+</svg>
+
+<!-- ============ الترويسة ============ -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="مرساة — الصفحة الرئيسية" data-i18n-aria="brandAria">
+      <span class="brand-logo" id="brandLogo">
+        <img src="images/logo_mersah.png" alt="شعار مرساة لحاضنات الأعمال والتدريب" data-i18n-alt="logoAlt">
+        <span class="brand-fallback" data-i18n="brand">مرساة</span>
+      </span>
+    </a>
+
+    <nav aria-label="القائمة الرئيسية" data-i18n-aria="navLabel" style="display:contents">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+        <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+        <li><a href="programs.html" data-i18n="nav_programs">البرامج</a></li>
+        <li><a href="incubator.html" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+        <li><a href="tasks.html" data-i18n="nav_tasks">المهام الدراسية</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
+        <li class="has-sub" id="moreItem">
+          <button type="button" class="nav-more" id="moreBtn" aria-expanded="false" aria-haspopup="true" data-i18n="nav_more">المزيد ▾</button>
+          <ul class="submenu">
+            <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+            <li><a href="team.html" aria-current="page" data-i18n="nav_team">فريق العمل</a></li>
+            <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+                        <li><a href="accessibility.html" data-i18n="nav_access">إمكانية الوصول</a></li>
+
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-tools">
+      <button type="button" class="tool-btn theme-btn" id="themeBtn" aria-label="تفعيل الوضع الداكن">
+        <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button type="button" class="tool-btn" id="langBtn" aria-label="تغيير اللغة">
+        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+        <span id="langLabel">English</span>
+      </button>
+      <button type="button" class="tool-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu" data-i18n-aria="menuAria" aria-label="القائمة">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== Hero ===== -->
+  <section class="team-hero">
+    <div class="container">
+      <h1 data-i18n="team_title">فريق العمل</h1>
+      <p data-i18n="team_subtitle">الأشخاص الذين يقفون خلف مرساة — إدارة، موظفون، ومطورون يعملون معاً لخدمة رواد الأعمال.</p>
+    </div>
+  </section>
+
+  <!-- ===== المديرة العامة ===== -->
+  <section aria-labelledby="directorTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="h2" id="directorTitle" data-i18n="team_director_heading">المديرة العامة</h2>
+      </div>
+      <div class="director-wrap">
+        <article class="director-card reveal" id="directorCard"></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الموظفون ===== -->
+  <section class="section-alt" aria-labelledby="employeesTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="h2" id="employeesTitle" data-i18n="team_employees_heading">فريق الموظفين</h2>
+        <p data-i18n="team_employees_subtitle">فريق إداري وتشغيلي متكامل يدير البرامج والخدمات اليومية.</p>
+      </div>
+      <div class="employees-grid" id="employeesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== فريق التطوير ===== -->
+  <section class="dev-section" aria-labelledby="devTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="h2" id="devTitle" data-i18n="team_dev_heading">فريق تطوير الموقع — Website Development Team</h2>
+        <p data-i18n="team_dev_subtitle">الفريق التقني المسؤول عن برمجة وتطوير الموقع الإلكتروني.</p>
+      </div>
+      <div class="dev-grid" id="devGrid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ التذييل ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</h3>
+        <p data-i18n="foot_about">برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.</p>
+      </div>
+      <div>
+        <h3 data-i18n="foot_links">روابط الموقع</h3>
+        <ul>
+          <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+          <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+          <li><a href="programs.html" data-i18n="nav_programs">البرامج</a></li>
+          <li><a href="incubator.html" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+          <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_more">المزيد</h3>
+        <ul>
+          <li><a href="tasks.html" data-i18n="nav_tasks">المهام الدراسية</a></li>
+          <li><a href="team.html" data-i18n="nav_team">فريق العمل</a></li>
+          <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+          <li><a href="accessibility.html" data-i18n="nav_access">إمكانية الوصول</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_contact">معلومات التواصل</h3>
+        <ul class="footer-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="address">شارع الملكة رانيا، عمّان، الأردن</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+962788088441" dir="ltr">+962 7 8808 8441</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:mersahh765@gmail.com">mersahh765@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span><span data-i18n="rights">جميع الحقوق محفوظة</span> © <span id="year"></span> <span data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</span></span>
+      <a href="login.html" data-i18n="admin">دخول المسؤول</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ أدوات إمكانية الوصول ============ -->
+<button type="button" class="a11y-fab" id="a11yFab" aria-expanded="false" aria-controls="a11yPanel" data-i18n-aria="a11yOpen" aria-label="إعدادات إمكانية الوصول">
+  <svg class="icon" aria-hidden="true"><use href="#i-access"/></svg>
+</button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yTitle">
+  <h2 id="a11yTitle" data-i18n="a11y_title">إمكانية الوصول</h2>
+  <div class="a11y-row" role="group" aria-label="حجم الخط" data-i18n-aria="a11y_font">
+    <button type="button" class="tool-btn" id="fontMinus" data-i18n-aria="a11y_smaller" aria-label="تصغير الخط">A−</button>
+    <button type="button" class="tool-btn" id="fontReset" data-i18n="a11y_reset">الافتراضي</button>
+    <button type="button" class="tool-btn" id="fontPlus" data-i18n-aria="a11y_bigger" aria-label="تكبير الخط">A+</button>
+  </div>
+  <div class="a11y-row">
+    <button type="button" class="tool-btn" id="hcBtn" aria-pressed="false" data-i18n="a11y_contrast">تباين مرتفع</button>
+    <button type="button" class="tool-btn" id="rmBtn" aria-pressed="false" data-i18n="a11y_motion">تقليل الحركة</button>
+  </div>
+  <div class="a11y-row">
+    <button type="button" class="tool-btn theme-btn" id="themeBtn2" aria-pressed="false">
+      <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <span id="themeLabel2" data-i18n="a11y_dark">الوضع الداكن</span>
+    </button>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   MERSAH — team.html
+   نفس نظام about.html: اللغات، الوضع الداكن، إمكانية الوصول، التنقل، الحركة.
+   ===================================================== */
+(function(){
+  'use strict';
+
+  var I18N = {
+    ar:{
+      pageTitle:'فريق العمل — Our Team | مرساة', skip:'تخطي إلى المحتوى الرئيسي',
+      brand:'مرساة', brandFull:'مرساة لحاضنات الأعمال والتدريب', brandAria:'مرساة — الصفحة الرئيسية',
+      logoAlt:'شعار مرساة لحاضنات الأعمال والتدريب',
+      navLabel:'القائمة الرئيسية', langAria:'تغيير اللغة إلى الإنجليزية', menuAria:'فتح القائمة',
+      themeToDark:'تفعيل الوضع الداكن', themeToLight:'تفعيل الوضع الفاتح',
+      nav_home:'الرئيسية', nav_about:'عن مرساة', nav_services:'خدمات الطلاب', nav_programs:'البرامج',
+      nav_incubator:'حاضنة الأعمال', nav_tasks:'المهام الدراسية', nav_contact:'تواصل معنا', nav_more:'المزيد ▾',
+      nav_methodology:'منهجية الاحتضان', nav_branches:'الفروع الإقليمية', nav_team:'فريق العمل',
+      nav_gallery:'معرض الصور', nav_access:'إمكانية الوصول',
+      team_title:'فريق العمل',
+      team_subtitle:'الأشخاص الذين يقفون خلف مرساة — إدارة، موظفون، ومطورون يعملون معاً لخدمة رواد الأعمال.',
+      team_director_heading:'المديرة العامة',
+      team_employees_heading:'فريق الموظفين',
+      team_employees_subtitle:'فريق إداري وتشغيلي متكامل يدير البرامج والخدمات اليومية.',
+      team_dev_heading:'فريق تطوير الموقع — Website Development Team',
+      team_dev_subtitle:'الفريق التقني المسؤول عن برمجة وتطوير الموقع الإلكتروني.',
+      foot_about:'برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.',
+      foot_links:'روابط الموقع', foot_more:'المزيد', foot_contact:'معلومات التواصل',
+      address:'شارع الملكة رانيا، عمّان، الأردن', rights:'جميع الحقوق محفوظة', admin:'دخول المسؤول',
+      a11yOpen:'إعدادات إمكانية الوصول', a11y_title:'إمكانية الوصول', a11y_font:'حجم الخط',
+      a11y_smaller:'تصغير الخط', a11y_bigger:'تكبير الخط', a11y_reset:'الافتراضي',
+      a11y_contrast:'تباين مرتفع', a11y_motion:'تقليل الحركة', a11y_dark:'الوضع الداكن', a11y_light:'الوضع الفاتح',
+    },
+    en:{
+      pageTitle:'Our Team | MERSAH', skip:'Skip to main content',
+      brand:'MERSAH', brandFull:'MERSAH Business Incubators & Training', brandAria:'MERSAH — Home page',
+      logoAlt:'MERSAH Business Incubators & Training logo',
+      navLabel:'Main navigation', langAria:'Switch language to Arabic', menuAria:'Open menu',
+      themeToDark:'Switch to dark mode', themeToLight:'Switch to light mode',
+      nav_home:'Home', nav_about:'About', nav_services:'Student Services', nav_programs:'Programs',
+      nav_incubator:'Business Incubator', nav_tasks:'Study Tasks', nav_contact:'Contact', nav_more:'More ▾',
+      nav_methodology:'Incubation Methodology', nav_branches:'Regional Branches', nav_team:'Our Team',
+      nav_gallery:'Gallery', nav_access:'Accessibility',
+      team_title:'Our Team',
+      team_subtitle:'The people behind MERSAH — management, staff and developers working together to serve entrepreneurs.',
+      team_director_heading:'General Director',
+      team_employees_heading:'Our Staff',
+      team_employees_subtitle:'An integrated administrative and operational team managing programs and daily services.',
+      team_dev_heading:'Website Development Team',
+      team_dev_subtitle:'The technical team responsible for programming and developing the website.',
+      foot_about:'Training programs, diplomas accredited by Jordanian universities, youth empowerment and business incubators.',
+      foot_links:'Site links', foot_more:'More', foot_contact:'Contact information',
+      address:'Queen Rania St., Amman, Jordan', rights:'All rights reserved', admin:'Admin login',
+      a11yOpen:'Accessibility settings', a11y_title:'Accessibility', a11y_font:'Font size',
+      a11y_smaller:'Decrease font size', a11y_bigger:'Increase font size', a11y_reset:'Default',
+      a11y_contrast:'High contrast', a11y_motion:'Reduce motion', a11y_dark:'Dark mode', a11y_light:'Light mode',
+      a11y_more:'More settings'
+    }
+  };
+
+  var KEY_LANG='mersah_lang', KEY_A11Y='mersah_a11y', KEY_THEME='mersah_theme';
+  var lang='ar', theme='light';
+  var a11y={ font:100, hc:false, rm:false };
+  var root=document.documentElement;
+
+  function loadJSON(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+  function saveJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function loadStr(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function saveStr(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+  function applyLang(l){
+    lang = (l==='en') ? 'en' : 'ar';
+    var dict = I18N[lang];
+    root.lang = lang;
+    root.dir = lang==='ar' ? 'rtl' : 'ltr';
+    document.title = dict.pageTitle;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n')]; if(v!==undefined) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n-aria')]; if(v!==undefined) el.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n-alt')]; if(v!==undefined) el.setAttribute('alt', v);
+    });
+    document.getElementById('langLabel').textContent = lang==='ar' ? 'English' : 'العربية';
+    document.getElementById('langBtn').setAttribute('aria-label', dict.langAria);
+    applyTheme(theme, true);
+    renderAll();
+    saveStr(KEY_LANG, lang);
+  }
+
+  function applyTheme(t, skipSave){
+    theme = (t==='dark') ? 'dark' : 'light';
+    if(theme==='dark'){ root.setAttribute('data-theme','dark'); } else { root.removeAttribute('data-theme'); }
+    var dict = I18N[lang], dark = theme==='dark';
+    document.getElementById('themeBtn').setAttribute('aria-label', dark ? dict.themeToLight : dict.themeToDark);
+    document.getElementById('themeBtn2').setAttribute('aria-pressed', String(dark));
+    document.getElementById('themeLabel2').textContent = dark ? dict.a11y_light : dict.a11y_dark;
+    if(!skipSave) saveStr(KEY_THEME, theme);
+  }
+
+  function applyA11y(){
+    root.style.setProperty('--fs', a11y.font + '%');
+    document.body.classList.toggle('hc', a11y.hc);
+    document.body.classList.toggle('rm', a11y.rm);
+    document.getElementById('hcBtn').setAttribute('aria-pressed', String(a11y.hc));
+    document.getElementById('rmBtn').setAttribute('aria-pressed', String(a11y.rm));
+    saveJSON(KEY_A11Y, a11y);
+  }
+
+  var savedA11y = loadJSON(KEY_A11Y);
+  if(savedA11y && typeof savedA11y==='object'){
+    a11y.font = Math.min(150, Math.max(80, Number(savedA11y.font)||100));
+    a11y.hc = !!savedA11y.hc;
+    a11y.rm = !!savedA11y.rm;
+  }
+  theme = loadStr(KEY_THEME)==='dark' ? 'dark' : 'light';
+
+  /* ===== بيانات الفريق (مؤقتة — تُستبدل بـ API لاحقاً) ===== */
+  var TEMP_IMG = 'images/logo_mersah.png';
+  var teamData = {
+    director: {
+      id:'dir-1',
+      name:{ar:'الاسم التجريبي — المديرة العامة', en:'Placeholder — General Director'},
+      role:{ar:'المديرة العامة', en:'General Director'},
+      bio:{ar:'نبذة تعريفية مؤقتة. تُعدَّل هذه البيانات من لوحة الموظفين.', en:'Placeholder bio. Editable from staff dashboard.'},
+      image:TEMP_IMG, visible:true
+    },
+    employees: [
+      {id:'emp-1', name:{ar:'موظف ١', en:'Employee 1'}, role:{ar:'مسمى وظيفي', en:'Job Title'}, bio:{ar:'نبذة قصيرة.', en:'Short bio.'}, image:TEMP_IMG, visible:true},
+      {id:'emp-2', name:{ar:'موظف ٢', en:'Employee 2'}, role:{ar:'مسمى وظيفي', en:'Job Title'}, bio:{ar:'نبذة قصيرة.', en:'Short bio.'}, image:TEMP_IMG, visible:true},
+      {id:'emp-3', name:{ar:'موظف ٣', en:'Employee 3'}, role:{ar:'مسمى وظيفي', en:'Job Title'}, bio:{ar:'نبذة قصيرة.', en:'Short bio.'}, image:TEMP_IMG, visible:true},
+      {id:'emp-4', name:{ar:'موظف ٤', en:'Employee 4'}, role:{ar:'مسمى وظيفي', en:'Job Title'}, bio:{ar:'نبذة قصيرة.', en:'Short bio.'}, image:TEMP_IMG, visible:true},
+      {id:'emp-5', name:{ar:'موظف ٥', en:'Employee 5'}, role:{ar:'مسمى وظيفي', en:'Job Title'}, bio:{ar:'نبذة قصيرة.', en:'Short bio.'}, image:TEMP_IMG, visible:true}
+    ],
+    developers: [
+      {
+        id:'dev-1',
+        name:{ar:'عبد الرحمن بني عيسى', en:'Abdulrahman Bani Issa'},
+        role:{ar:'مطور الموقع', en:'Web Developer'},
+        bio:{ar:'مسؤول عن تطوير وبرمجة موقع مرساة.', en:'Responsible for developing and programming the MERSAH website.'},
+        image:'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23000"/><text x="200" y="140" text-anchor="middle" font-family="sans-serif" font-size="28" fill="%23fff"> عبد الرحمن</text><text x="200" y="180" text-anchor="middle" font-family="sans-serif" font-size="28" fill="%23fff"> بني عيسى</text></svg>',
+        visible:true
+      },
+      {
+        id:'dev-2',
+        name:{ar:'عمار كارم', en:'Ammar Karem'},
+        role:{ar:'مطور الموقع', en:'Web Developer'},
+        bio:{ar:'مسؤول الفريق وموزع الادوار و ساهم في تطوير الموقع', en:'Member of the website development team.'},
+        image:'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23000"/><text x="200" y="140" text-anchor="middle" font-family="sans-serif" font-size="28" fill="%23fff"> عمار</text><text x="200" y="180" text-anchor="middle" font-family="sans-serif" font-size="28" fill="%23fff"> كارم</text></svg>',
+        visible:true
+      },
+      {
+        id:'dev-3',
+        name:{ar:'عبد الرحمن الشيخ علي', en:'Abdulrahman Al-Sheikh Ali'},
+        role:{ar:'مطور الموقع', en:'Web Developer'},
+        bio:{ar:'عضو في فريق تطوير الموقع.', en:'Member of the website development team.'},
+        image:'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23000"/><text x="200" y="140" text-anchor="middle" font-family="sans-serif" font-size="28" fill="%23fff">عبد الرحمن</text><text x="200" y="180" text-anchor="middle" font-family="sans-serif" font-size="28" fill="%23fff">الشيخ علي</text></svg>',
+        visible:true
+      },
+      {
+        id:'dev-4',
+        name:{ar:'بشار عدنان برهم', en:'Bashar Adnan Barham'},
+        role:{ar:'مطور الموقع', en:'Web Developer'},
+        bio:{ar:'عضو في فريق تطوير الموقع.', en:'Member of the website development team.'},
+        image:'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23000"/><text x="200" y="140" text-anchor="middle" font-family="sans-serif" font-size="28" fill="%23fff">بشار عدنان</text><text x="200" y="180" text-anchor="middle" font-family="sans-serif" font-size="28" fill="%23fff">برهم</text></svg>',
+        visible:true
+      }
+    ]
+  };
+
+  function pick(obj){ return (obj && (obj[lang] || obj.ar)) || ''; }
+  function escapeHTML(str){ return String(str).replace(/[&<>"']/g, function(s){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]); }); }
+
+  function renderDirector(){
+    var d = teamData.director;
+    var card = document.getElementById('directorCard');
+    if(!d || !d.visible){ card.innerHTML=''; card.style.display='none'; return; }
+    card.style.display='';
+    card.innerHTML =
+      '<div class="director-photo">' +
+        '<img src="'+escapeHTML(d.image)+'" alt="'+escapeHTML(pick(d.name))+'" loading="lazy" />' +
+        '<span class="director-badge">'+(lang==='ar'?'إدارة':'Management')+'</span>' +
+      '</div>' +
+      '<div class="director-info">' +
+        '<h3>'+escapeHTML(pick(d.name))+'</h3>' +
+        '<div class="director-role">'+escapeHTML(pick(d.role))+'</div>' +
+        '<p class="director-bio">'+escapeHTML(pick(d.bio))+'</p>' +
+      '</div>';
+  }
+
+  function renderEmployees(){
+    var grid = document.getElementById('employeesGrid');
+    var list = teamData.employees.filter(function(p){ return p.visible; });
+    grid.innerHTML = list.map(function(p){
+      return '<article class="employee-card reveal">' +
+        '<div class="employee-photo"><img src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(pick(p.name))+'" loading="lazy" /></div>' +
+        '<div class="employee-body">' +
+          '<h4>'+escapeHTML(pick(p.name))+'</h4>' +
+          '<div class="employee-role">'+escapeHTML(pick(p.role))+'</div>' +
+          '<p class="employee-bio">'+escapeHTML(pick(p.bio))+'</p>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function renderDevelopers(){
+    var grid = document.getElementById('devGrid');
+    var list = teamData.developers.filter(function(p){ return p.visible; });
+    grid.innerHTML = list.map(function(p){
+      return '<article class="dev-card reveal">' +
+        '<div class="dev-photo"><img src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(pick(p.name))+'" loading="lazy" /></div>' +
+        '<div class="dev-body">' +
+          '<h4>'+escapeHTML(pick(p.name))+'</h4>' +
+          '<div class="dev-role">'+escapeHTML(pick(p.role))+'</div>' +
+          '<p class="dev-bio">'+escapeHTML(pick(p.bio))+'</p>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function renderAll(){ renderDirector(); renderEmployees(); renderDevelopers(); observeReveals(); }
+
+  /* حركة الظهور */
+  var revealObserver;
+  function observeReveals(){
+    if(!('IntersectionObserver' in window)){
+      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    if(revealObserver) revealObserver.disconnect();
+    revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); revealObserver.unobserve(e.target); }
+      });
+    }, { threshold:.12 });
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ revealObserver.observe(el); });
+  }
+
+  /* التهيئة */
+  applyLang(loadStr(KEY_LANG) || 'ar');
+  applyA11y();
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.getElementById('langBtn').addEventListener('click', function(){ applyLang(lang==='ar' ? 'en' : 'ar'); });
+  function toggleTheme(){ applyTheme(theme==='dark' ? 'light' : 'dark'); }
+  document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+  document.getElementById('themeBtn2').addEventListener('click', toggleTheme);
+
+  document.getElementById('fontPlus').addEventListener('click', function(){ a11y.font=Math.min(150,a11y.font+10); applyA11y(); });
+  document.getElementById('fontMinus').addEventListener('click', function(){ a11y.font=Math.max(80,a11y.font-10); applyA11y(); });
+  document.getElementById('fontReset').addEventListener('click', function(){ a11y.font=100; applyA11y(); });
+  document.getElementById('hcBtn').addEventListener('click', function(){ a11y.hc=!a11y.hc; applyA11y(); });
+  document.getElementById('rmBtn').addEventListener('click', function(){ a11y.rm=!a11y.rm; applyA11y(); });
+
+  /* التنقل */
+  var navMenu=document.getElementById('navMenu'), menuToggle=document.getElementById('menuToggle');
+  var moreItem=document.getElementById('moreItem'), moreBtn=document.getElementById('moreBtn');
+  var fab=document.getElementById('a11yFab'), panel=document.getElementById('a11yPanel');
+
+  menuToggle.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = navMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+  moreBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = moreItem.classList.toggle('open');
+    moreBtn.setAttribute('aria-expanded', String(open));
+  });
+  fab.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = panel.classList.toggle('open');
+    fab.setAttribute('aria-expanded', String(open));
+  });
+  panel.addEventListener('click', function(e){ e.stopPropagation(); });
+
+  function closeAll(){
+    moreItem.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false');
+    panel.classList.remove('open'); fab.setAttribute('aria-expanded','false');
+  }
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      closeAll();
+      navMenu.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* احتياط الشعار */
+  var box=document.getElementById('brandLogo');
+  if(box){
+    var img=box.querySelector('img');
+    function fail(){ box.classList.add('no-img'); }
+    img.addEventListener('error', fail);
+    if(img.complete && img.naturalWidth===0) fail();
+  }
+})();
+</script>
+<script src="js/accessibility.js"></script>
+<script src="js/a11y.js"></script>
+</body>
+</html>

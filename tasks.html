@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <link rel="stylesheet" href="css/accessibility.css" />
+  <link rel="stylesheet" href="css/a11y.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المهام الدراسية | مرساة لحاضنات الأعمال والتدريب</title>
+<meta name="description" content="تعرّف على خدمة المهام الدراسية في مرساة: كيف تساعدك، وكيف تستفسر وتتواصل بشأن احتياجاتك الدراسية.">
+
+<!-- تطبيق الوضع المحفوظ قبل أول رسم لتجنب وميض الألوان -->
+<script>
+try{ if(localStorage.getItem('mersah_theme')==='dark'){ document.documentElement.setAttribute('data-theme','dark'); } }catch(e){}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   المتغيرات والهوية البصرية (مشتركة مع بقية صفحات الموقع)
+   ===================================================== */
+:root{
+  --blue:#075A91; --green:#159B65; --turq:#35B8B0;
+  --light-blue:#EAF5FC; --light-green:#F0F8F3; --white:#FFFFFF; --text:#263746;
+  --head:#075A91;
+  --muted:#566776; --border:#d4e4ee; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:rgba(255,255,255,.94);
+  --radius:18px; --shadow:0 6px 22px rgba(7,90,145,.09); --shadow-hover:0 12px 30px rgba(7,90,145,.15);
+  --fs:100%; --font-head:'Cairo',sans-serif; --font-body:'IBM Plex Sans Arabic',sans-serif;
+}
+html[lang="en"]{ --font-head:'Inter',sans-serif; --font-body:'Inter',sans-serif; }
+html[data-theme="dark"]{
+  --light-blue:#0f2a3d; --light-green:#0f2b22; --text:#e5eef5; --head:#7cc7f2;
+  --muted:#a8bbc9; --border:#25445a; --bg:#0a1a26; --card:#112b3d; --header-bg:rgba(10,26,38,.94);
+  --shadow:0 6px 22px rgba(0,0,0,.35); --shadow-hover:0 12px 30px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+body.hc{
+  --blue:#003A63; --green:#006B3F; --turq:#007A74; --head:#003A63;
+  --light-blue:#FFFFFF; --light-green:#FFFFFF; --text:#000000; --muted:#000000;
+  --border:#000000; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:#FFFFFF; --shadow:none; --shadow-hover:none;
+}
+body.hc a{ text-decoration:underline; }
+body.hc .btn-primary,body.hc .site-footer,body.hc .cta,body.hc .tk-num{ background:#000 !important; color:#fff !important; }
+body.hc .cta *{ color:#fff !important; }
+body.hc .tk-sheet,body.hc .tk-list,body.hc .tk-card,body.hc .tk-row,body.hc .tk-board,body.hc .tk-note,body.hc .tk-faq details,body.hc .tk-callout,body.hc .a11y-panel{ border:2px solid #000; }
+body.hc .tk-hero::before{ display:none; }
+
+/* =====================================================
+   الأساسيات
+   ===================================================== */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ font-size:var(--fs); scroll-behavior:smooth; }
+body{ margin:0; font-family:var(--font-body); color:var(--text); background:var(--bg); line-height:1.8; transition:background .3s,color .3s; }
+h1,h2,h3,h4{ font-family:var(--font-head); line-height:1.35; margin:0 0 .6em; color:var(--head); }
+p{ margin:0 0 1em; }
+a{ color:var(--head); }
+img,svg{ max-width:100%; }
+.container{ width:min(1180px,92%); margin-inline:auto; }
+.icon{ width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+
+:focus-visible{ outline:3px solid var(--turq); outline-offset:3px; border-radius:6px; }
+body.hc :focus-visible{ outline:4px solid #000; }
+.skip-link{ position:absolute; inset-inline-start:12px; top:-60px; background:var(--blue); color:#fff; padding:10px 18px; border-radius:8px; z-index:300; text-decoration:none; }
+.skip-link:focus{ top:12px; }
+
+.btn{ display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1.6rem; border-radius:999px; font-family:var(--font-head); font-weight:700; font-size:1rem; text-decoration:none; border:2px solid transparent; cursor:pointer; transition:transform .2s, box-shadow .2s, background .2s; }
+.btn:hover{ transform:translateY(-2px); box-shadow:var(--shadow-hover); }
+.btn-primary{ background:var(--blue); color:#fff; }
+.btn-green{ background:var(--green); color:#fff; }
+.btn-outline{ background:transparent; color:var(--head); border-color:var(--head); }
+.btn-light{ background:#fff; color:#075A91; }
+.btn .icon{ width:20px; height:20px; }
+html[dir="rtl"] .btn .icon.dir{ transform:scaleX(-1); }
+
+/* =====================================================
+   الترويسة (مشتركة)
+   ===================================================== */
+.site-header{ position:sticky; top:0; z-index:200; background:var(--header-bg); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+body.hc .site-header{ border-bottom:2px solid #000; }
+.nav-wrap{ display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:76px; }
+.brand{ display:flex; align-items:center; text-decoration:none; }
+.brand-logo{ display:flex; align-items:center; background:#fff; border-radius:14px; padding:5px 10px; box-shadow:0 2px 10px rgba(7,90,145,.12); transition:transform .3s, box-shadow .3s; animation:fadeDown .7s ease both; }
+.brand:hover .brand-logo{ transform:scale(1.04); box-shadow:0 6px 18px rgba(7,90,145,.22); }
+.brand-logo img{ display:block; height:50px; width:auto; object-fit:contain; }
+.brand-fallback{ display:none; font:800 1.1rem var(--font-head); color:#075A91; padding:.3rem .4rem; }
+.brand-logo.no-img img{ display:none; }
+.brand-logo.no-img .brand-fallback{ display:block; }
+
+.nav-menu{ display:flex; align-items:center; gap:.1rem; list-style:none; margin:0; padding:0; }
+.nav-menu a,.nav-menu button.nav-more{ display:block; padding:.5rem .8rem; border-radius:10px; text-decoration:none; color:var(--text); font:500 .94rem var(--font-body); background:none; border:0; cursor:pointer; }
+.nav-menu a:hover,.nav-more:hover,.nav-menu a[aria-current="page"]{ background:var(--light-blue); color:var(--head); }
+.nav-menu a[aria-current="page"]{ font-weight:700; box-shadow:inset 0 -3px 0 var(--green); }
+.has-sub{ position:relative; }
+.submenu{ display:none; position:absolute; inset-inline-start:0; top:100%; min-width:210px; background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:.5rem; list-style:none; margin:0; }
+.has-sub.open .submenu{ display:block; }
+
+.nav-tools{ display:flex; align-items:center; gap:.5rem; }
+.tool-btn{ border:1.5px solid var(--border); background:var(--card); color:var(--head); border-radius:999px; padding:.45rem .9rem; font:600 .9rem var(--font-body); cursor:pointer; display:inline-flex; align-items:center; gap:.4rem; transition:background .2s; }
+.tool-btn:hover{ background:var(--light-blue); }
+.tool-btn[aria-pressed="true"]{ background:var(--blue); color:#fff; border-color:var(--blue); }
+.tool-btn .icon{ width:18px; height:18px; }
+.menu-toggle{ display:none; }
+.theme-btn .i-sun{ display:none; }
+html[data-theme="dark"] .theme-btn .i-sun{ display:block; }
+html[data-theme="dark"] .theme-btn .i-moon{ display:none; }
+
+/* =====================================================
+   بداية الصفحة: «مساحة عمل أكاديمية»
+   خلفية دفتر مسطّر + عنوان بحجم كبير + تركيب أوراق وقائمة مهام شكلية
+   ===================================================== */
+.tk-hero{ position:relative; overflow:hidden; padding:clamp(2.2rem,5vw,4rem) 0 clamp(3rem,6vw,5rem); background:var(--bg); }
+/* شبكة دفتر خفيفة تتلاشى نحو الأسفل */
+.tk-hero::before{ content:""; position:absolute; inset:0; background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px); background-size:34px 34px; opacity:.45; -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 90%); mask-image:linear-gradient(180deg,#000 0%,transparent 90%); }
+.tk-hero::after{ content:""; position:absolute; width:46%; height:130%; top:-15%; inset-inline-end:-8%; background:linear-gradient(160deg,var(--light-blue),var(--light-green)); transform:skewX(-8deg); opacity:.85; }
+.tk-hero-grid{ position:relative; z-index:1; display:grid; grid-template-columns:1fr 1.05fr; gap:3rem; align-items:center; }
+.tk-tab{ display:inline-flex; align-items:center; gap:.5rem; background:var(--card); border:1px solid var(--border); border-block-end:3px solid var(--turq); border-radius:10px 10px 0 0; padding:.35rem 1rem; font:700 .88rem var(--font-body); color:var(--head); margin-bottom:1.2rem; }
+.tk-tab .icon{ width:18px; height:18px; color:var(--green); }
+.tk-title{ font-size:clamp(2.2rem,5.2vw,3.8rem); font-weight:800; line-height:1.2; margin-bottom:.5em; }
+.tk-mark{ position:relative; display:inline-block; z-index:0; color:var(--head); }
+.tk-mark::after{ content:""; position:absolute; z-index:-1; inset-inline:-.15em; bottom:.06em; height:.42em; background:linear-gradient(90deg,rgba(53,184,176,.55),rgba(21,155,101,.4)); border-radius:6px; transform-origin:right; animation:mark 1s .5s ease both; }
+html[dir="ltr"] .tk-mark::after{ transform-origin:left; }
+.tk-lead{ font-size:1.1rem; color:var(--muted); max-width:520px; }
+.tk-cta-row{ display:flex; flex-wrap:wrap; align-items:center; gap:1.2rem; margin-top:1.6rem; }
+.tk-link{ font-weight:700; text-decoration:none; border-bottom:2px solid var(--turq); padding-bottom:2px; }
+.tk-link:hover{ border-color:var(--green); }
+.tk-copy > *{ animation:rise .8s ease both; }
+.tk-copy > :nth-child(2){ animation-delay:.1s; } .tk-copy > :nth-child(3){ animation-delay:.2s; } .tk-copy > :nth-child(4){ animation-delay:.3s; }
+
+/* تركيب بصري: ورقة + قائمة مهام + ملاحظة + أدوات (كله شكلي) */
+.tk-desk{ position:relative; width:min(520px,100%); aspect-ratio:1.08; margin-inline:auto; }
+.tk-sheet{ position:absolute; inset-block-start:2%; inset-inline-start:6%; width:66%; height:84%; background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:0 18px 44px rgba(7,90,145,.18); transform:rotate(-4deg); animation:drift 9s ease-in-out infinite; padding:1.2rem 1rem 1rem 1rem; overflow:hidden;
+  background-image:repeating-linear-gradient(transparent 0 25px,var(--border) 25px 26px); background-position:0 62px; background-repeat:repeat-y; }
+.tk-sheet::before{ content:""; position:absolute; inset-block:0; inset-inline-start:2.4rem; width:2px; background:rgba(53,184,176,.6); }
+.tk-sheet .h{ display:block; height:14px; width:58%; border-radius:6px; background:var(--head); opacity:.85; margin:0 0 .5rem 0; margin-inline-start:3.2rem; }
+.tk-sheet .h2{ display:block; height:9px; width:38%; border-radius:5px; background:var(--green); opacity:.7; margin-inline-start:3.2rem; }
+.tk-sheet .ph{ position:absolute; inset-inline-start:3.2rem; inset-inline-end:1rem; display:block; height:8px; border-radius:4px; background:var(--muted); opacity:.28; }
+.tk-list{ position:absolute; inset-block-end:2%; inset-inline-end:0; width:58%; background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:0 18px 44px rgba(7,90,145,.2); padding:1rem 1.1rem; transform:rotate(3deg); animation:drift 7s -2s ease-in-out infinite reverse; }
+.tk-list h3{ font-size:.92rem; margin:0 0 .6rem; display:flex; align-items:center; gap:.4rem; }
+.tk-list ul{ list-style:none; margin:0; padding:0; display:grid; gap:.5rem; }
+.tk-list li{ display:flex; align-items:center; gap:.55rem; font-size:.85rem; color:var(--text); }
+.tk-box{ width:20px; height:20px; border-radius:6px; border:2px solid var(--turq); display:grid; place-items:center; flex:none; color:#fff; }
+.tk-box.on{ background:var(--green); border-color:var(--green); }
+.tk-box .icon{ width:13px; height:13px; stroke-width:3; }
+.tk-list li.done span{ text-decoration:line-through; color:var(--muted); }
+.tk-float{ position:absolute; display:grid; place-items:center; border-radius:16px; box-shadow:var(--shadow); animation:float 6s ease-in-out infinite; }
+.tk-float .icon{ width:28px; height:28px; }
+.tk-float.cap{ inset-block-start:0; inset-inline-end:8%; width:58px; height:58px; background:linear-gradient(135deg,var(--blue),var(--green)); color:#fff; border-radius:50%; }
+.tk-float.book{ inset-block-end:30%; inset-inline-start:0; width:54px; height:54px; background:var(--card); border:1px solid var(--border); color:var(--green); animation-delay:-2s; }
+.tk-float.pen{ inset-block-start:38%; inset-inline-end:-2%; width:46px; height:46px; background:var(--turq); color:#fff; border-radius:12px; transform:rotate(12deg); animation-delay:-4s; }
+.tk-float.tag{ inset-block-end:0; inset-inline-start:14%; width:auto; padding:.35rem .9rem; background:var(--light-green); color:var(--green); border:1px solid var(--green); border-radius:999px; font:700 .82rem var(--font-body); animation-delay:-1s; }
+
+/* =====================================================
+   الأقسام
+   ===================================================== */
+section{ padding:clamp(3rem,6vw,5rem) 0; }
+.section-alt{ background:var(--light-blue); }
+.section-head{ max-width:720px; margin:0 auto 2.4rem; text-align:center; }
+.h2{ font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; }
+.section-head p{ color:var(--muted); }
+.kicker{ color:var(--green); font-weight:700; font-size:.95rem; display:block; margin-bottom:.3rem; }
+
+/* المقدمة: اقتباس كبير + نص */
+.tk-intro{ display:grid; grid-template-columns:.9fr 1.1fr; gap:3rem; align-items:center; }
+.tk-quote{ position:relative; padding-inline-start:1.6rem; border-inline-start:5px solid var(--turq); font:800 clamp(1.5rem,3vw,2.2rem)/1.4 var(--font-head); color:var(--head); }
+.tk-intro p{ color:var(--muted); font-size:1.05rem; }
+
+/* ملاحظات تنبيهية */
+.tk-callout{ display:flex; gap:.7rem; align-items:flex-start; max-width:820px; margin:1.8rem auto 0; background:var(--card); border:1px dashed var(--turq); border-radius:14px; padding:.9rem 1.2rem; font-size:.9rem; color:var(--muted); }
+.tk-callout .icon{ color:var(--turq); width:22px; height:22px; margin-top:.15rem; }
+
+/* مجالات المساعدة */
+.tk-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+.tk-card{ position:relative; overflow:hidden; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem 1.3rem; box-shadow:var(--shadow); transition:transform .25s, box-shadow .25s, border-color .25s; }
+.tk-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-hover); border-color:var(--turq); }
+.tk-card::after{ content:""; position:absolute; inset-inline-end:0; top:0; width:44px; height:44px; background:linear-gradient(135deg,transparent 50%,var(--light-green) 50%); }
+.tk-card .ico{ width:52px; height:52px; border-radius:15px; display:grid; place-items:center; background:var(--light-blue); color:var(--head); margin-bottom:1rem; }
+.tk-card:nth-child(even) .ico{ background:var(--light-green); color:var(--green); }
+.tk-card h3{ font-size:1.07rem; }
+.tk-card p{ color:var(--muted); font-size:.93rem; margin:0; line-height:1.7; }
+
+/* الخطوات: شرائح «تذاكر» */
+.tk-rows{ display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; counter-reset:step; }
+.tk-row{ display:flex; align-items:stretch; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); transition:transform .25s, box-shadow .25s; }
+.tk-row:hover{ transform:translateY(-4px); box-shadow:var(--shadow-hover); }
+.tk-num{ flex:none; width:84px; display:grid; place-items:center; background:linear-gradient(160deg,var(--blue),var(--green)); color:#fff; font:800 2rem var(--font-head); border-inline-end:2px dashed rgba(255,255,255,.6); }
+.tk-row-body{ padding:1.1rem 1.2rem; }
+.tk-row h3{ font-size:1.05rem; margin-bottom:.2rem; }
+.tk-row p{ color:var(--muted); font-size:.92rem; margin:0; line-height:1.65; }
+
+/* لوحة فوائد التنظيم */
+.tk-board{ display:grid; grid-template-columns:.9fr 1.1fr; gap:0; background:var(--card); border:1px solid var(--border); border-radius:26px; overflow:hidden; box-shadow:var(--shadow); }
+.tk-board-side{ padding:2rem; background:linear-gradient(150deg,var(--blue),#0b7bb8 60%,var(--turq)); color:#fff; display:flex; flex-direction:column; justify-content:center; }
+.tk-board-side h2{ color:#fff; font-size:clamp(1.5rem,2.6vw,2rem); }
+.tk-board-side p{ margin:0; color:rgba(255,255,255,.92); }
+.tk-checks{ list-style:none; margin:0; padding:1.4rem 1.6rem; display:grid; gap:.4rem; }
+.tk-checks li{ display:flex; align-items:center; gap:.9rem; padding:.75rem .4rem; border-bottom:1px dashed var(--border); font-weight:600; }
+.tk-checks li:last-child{ border-bottom:0; }
+.tk-checks .tk-box{ width:28px; height:28px; border-radius:50%; background:var(--green); border-color:var(--green); }
+.tk-checks .tk-box .icon{ width:16px; height:16px; }
+
+/* إرشادات: ملاحظات لاصقة */
+.tk-notes{ display:grid; grid-template-columns:repeat(5,1fr); gap:1.2rem; padding-top:.6rem; }
+.tk-note{ position:relative; border:1px solid var(--border); border-radius:6px 6px 18px 6px; padding:1.6rem 1.1rem 1.2rem; box-shadow:0 10px 24px rgba(7,90,145,.12); transition:transform .3s; background:var(--light-blue); }
+.tk-note:nth-child(2){ background:var(--light-green); } .tk-note:nth-child(3){ background:rgba(53,184,176,.16); } .tk-note:nth-child(4){ background:var(--light-blue); } .tk-note:nth-child(5){ background:var(--light-green); }
+.tk-note:nth-child(odd){ transform:rotate(-1.6deg); } .tk-note:nth-child(even){ transform:rotate(1.4deg); }
+.tk-note:hover{ transform:rotate(0) translateY(-6px); }
+.tk-note::before{ content:""; position:absolute; top:-9px; inset-inline-start:50%; width:18px; height:18px; margin-inline-start:-9px; border-radius:50%; background:var(--green); box-shadow:0 3px 6px rgba(0,0,0,.25); }
+.tk-note .n{ font:800 1.8rem/1 var(--font-head); color:var(--green); display:block; margin-bottom:.5rem; }
+.tk-note p{ margin:0; font-weight:600; color:var(--text); font-size:.98rem; line-height:1.6; }
+
+/* الأسئلة الشائعة */
+.tk-faq{ max-width:820px; margin-inline:auto; display:grid; gap:.8rem; }
+.tk-faq details{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:0 1.2rem; transition:border-color .2s; }
+.tk-faq details[open]{ border-color:var(--turq); }
+.tk-faq summary{ cursor:pointer; list-style:none; padding:1rem 0; font:700 1rem var(--font-head); color:var(--head); display:flex; justify-content:space-between; gap:1rem; align-items:center; }
+.tk-faq summary::-webkit-details-marker{ display:none; }
+.tk-faq summary::after{ content:"+"; font-size:1.4rem; line-height:1; color:var(--green); flex:none; }
+.tk-faq details[open] summary::after{ content:"−"; }
+.tk-faq details p{ color:var(--muted); padding-bottom:1rem; margin:0; }
+
+.cta{ background:linear-gradient(120deg,var(--blue),var(--green)); color:#fff; text-align:center; border-radius:30px; padding:clamp(2rem,5vw,3.5rem); }
+.cta h2{ color:#fff; font-size:clamp(1.5rem,3vw,2.1rem); }
+.cta p{ max-width:560px; margin-inline:auto; }
+.cta .row{ display:flex; justify-content:center; flex-wrap:wrap; gap:.8rem; margin-top:1.4rem; }
+
+/* =====================================================
+   التذييل (مشترك)
+   ===================================================== */
+.site-footer{ background:#06334f; color:#dbe9f3; padding:3.5rem 0 1.5rem; }
+html[data-theme="dark"] .site-footer{ background:#06121b; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:2rem; }
+.site-footer h3{ color:#fff; font-size:1.05rem; }
+.site-footer a{ color:#dbe9f3; text-decoration:none; }
+.site-footer a:hover{ color:#fff; text-decoration:underline; }
+.site-footer ul{ list-style:none; margin:0; padding:0; display:grid; gap:.4rem; }
+.footer-contact li{ display:flex; gap:.6rem; align-items:flex-start; }
+.footer-contact .icon{ width:20px; height:20px; margin-top:.3rem; color:var(--turq); }
+.footer-bottom{ border-top:1px solid rgba(255,255,255,.15); margin-top:2.5rem; padding-top:1.2rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; font-size:.9rem; }
+
+/* لوحة إمكانية الوصول */
+.a11y-fab{ position:fixed; inset-inline-start:18px; bottom:18px; z-index:250; width:54px; height:54px; border-radius:50%; border:0; background:var(--blue); color:#fff; cursor:pointer; box-shadow:0 8px 22px rgba(0,0,0,.28); display:grid; place-items:center; }
+.a11y-panel{ position:fixed; inset-inline-start:18px; bottom:84px; z-index:250; width:min(320px,calc(100vw - 36px)); background:var(--card); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow-hover); padding:1.2rem; display:none; }
+.a11y-panel.open{ display:block; }
+.a11y-panel h2{ font-size:1.05rem; }
+.a11y-row{ display:flex; gap:.5rem; margin-bottom:.8rem; flex-wrap:wrap; }
+.a11y-row .tool-btn{ flex:1; justify-content:center; }
+.a11y-link{ font-weight:600; }
+
+/* الحركة */
+.reveal{ opacity:0; transform:translateY(20px); transition:opacity .7s, transform .7s; }
+.reveal.in{ opacity:1; transform:none; }
+.tk-cards .reveal:nth-child(2),.tk-rows .reveal:nth-child(2){ transition-delay:.08s; } .tk-cards .reveal:nth-child(3),.tk-rows .reveal:nth-child(3){ transition-delay:.16s; } .tk-cards .reveal:nth-child(4),.tk-rows .reveal:nth-child(4){ transition-delay:.24s; } .tk-cards .reveal:nth-child(5){ transition-delay:.32s; }
+@keyframes rise{ from{ opacity:0; transform:translateY(22px); } to{ opacity:1; transform:none; } }
+@keyframes fadeDown{ from{ opacity:0; transform:translateY(-14px); } to{ opacity:1; transform:none; } }
+@keyframes float{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-10px); } }
+@keyframes drift{ 0%,100%{ translate:0 0; } 50%{ translate:0 -8px; } }
+@keyframes mark{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+body.rm *,body.rm *::before,body.rm *::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+body.rm .reveal{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1; transform:none; }
+}
+
+/* =====================================================
+   التجاوب
+   ===================================================== */
+@media (max-width:1060px){
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .nav-menu a,.nav-menu button.nav-more{ padding:.5rem .55rem; font-size:.88rem; }
+  .tk-notes{ grid-template-columns:repeat(3,1fr); }
+}
+@media (max-width:900px){
+  .menu-toggle{ display:inline-flex; }
+  .nav-menu{ display:none; position:absolute; inset-inline:0; top:100%; background:var(--card); flex-direction:column; align-items:stretch; padding:1rem 4%; border-bottom:1px solid var(--border); box-shadow:var(--shadow); max-height:75vh; overflow:auto; }
+  .nav-menu.open{ display:flex; }
+  .submenu{ position:static; box-shadow:none; border:0; padding-inline-start:1rem; }
+  .tk-hero-grid,.tk-intro,.tk-board{ grid-template-columns:1fr; gap:2.2rem; }
+  .tk-board{ gap:0; }
+  .tk-hero::after{ width:80%; inset-inline-end:-20%; opacity:.6; }
+  .tk-cards{ grid-template-columns:1fr 1fr; }
+  .tk-rows{ grid-template-columns:1fr; }
+}
+@media (max-width:640px){
+  .footer-grid{ grid-template-columns:1fr; }
+  .brand-logo img{ height:42px; }
+  .tk-cards,.tk-notes{ grid-template-columns:1fr; }
+  .tk-num{ width:64px; font-size:1.6rem; }
+  .tk-list{ width:66%; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">تخطي إلى المحتوى الرئيسي</a>
+
+<!-- رموز SVG المشتركة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6M9 11h6"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="i-present" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12l3-3 3 2 3-4"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0l-3.5 6M12 14l3.5 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- ============ الترويسة (مشتركة، «المهام الدراسية» هي الصفحة النشطة) ============ -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="مرساة — الصفحة الرئيسية" data-i18n-aria="brandAria">
+      <span class="brand-logo" id="brandLogo">
+        <img src="images/logo_mersah.png" alt="شعار مرساة لحاضنات الأعمال والتدريب" data-i18n-alt="logoAlt">
+        <span class="brand-fallback" data-i18n="brand">مرساة</span>
+      </span>
+    </a>
+
+    <nav aria-label="القائمة الرئيسية" data-i18n-aria="navLabel" style="display:contents">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+        <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+        <li><a href="programs.html" data-i18n="nav_programs">البرامج</a></li>
+        <li><a href="incubator.html" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+        <li><a href="tasks.html" aria-current="page" data-i18n="nav_tasks">المهام الدراسية</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
+        <li class="has-sub" id="moreItem">
+          <button type="button" class="nav-more" id="moreBtn" aria-expanded="false" aria-haspopup="true" data-i18n="nav_more">المزيد ▾</button>
+          <ul class="submenu">
+            <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+            <li><a href="team.html" data-i18n="nav_team">فريق العمل</a></li>
+            <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+                        <li><a href="accessibility.html" data-i18n="nav_access">إمكانية الوصول</a></li>
+
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-tools">
+      <button type="button" class="tool-btn theme-btn" id="themeBtn" aria-label="تفعيل الوضع الداكن">
+        <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button type="button" class="tool-btn" id="langBtn" aria-label="تغيير اللغة">
+        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+        <span id="langLabel">English</span>
+      </button>
+      <button type="button" class="tool-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu" data-i18n-aria="menuAria" aria-label="القائمة">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ بداية الصفحة: مساحة عمل أكاديمية ============ -->
+  <section class="tk-hero" aria-labelledby="heroTitle">
+    <div class="container tk-hero-grid">
+      <div class="tk-copy">
+        <span class="tk-tab"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span data-i18n="tab">المهام الدراسية · Academic Tasks</span></span>
+        <h1 class="tk-title" id="heroTitle"><span data-i18n="hero_a">مهامك الدراسية تبدأ</span> <span class="tk-mark" data-i18n="hero_b">بخطوة منظمة</span></h1>
+        <p class="tk-lead" data-i18n="hero_lead">تعرّف على المساعدة التي يمكن أن تحصل عليها في مهامك الدراسية، وكيف تستفسر وتتواصل مع مرساة بشأن ما تحتاجه.</p>
+        <div class="tk-cta-row">
+          <a class="btn btn-primary" href="contact.html"><span data-i18n="hero_btn">تواصل واستفسر</span><svg class="icon dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="tk-link" href="#help" data-i18n="hero_link">كيف يمكن أن تساعدك الخدمة؟</a>
+        </div>
+      </div>
+
+      <!-- تركيب بصري شكلي (غير تفاعلي، ولا يمثل نظاماً حقيقياً لإدارة المهام) -->
+      <div class="tk-desk" aria-hidden="true">
+        <div class="tk-sheet">
+          <span class="h"></span><span class="h2"></span>
+          <span class="ph" style="top:5.6rem"></span><span class="ph" style="top:7.1rem;inset-inline-end:2.4rem"></span>
+          <span class="ph" style="top:8.6rem"></span><span class="ph" style="top:10.1rem;inset-inline-end:3.4rem"></span>
+          <span class="ph" style="top:11.6rem"></span><span class="ph" style="top:13.1rem;inset-inline-end:1.8rem"></span>
+        </div>
+        <div class="tk-list">
+          <h3><svg class="icon" style="width:18px;height:18px;color:var(--green)"><use href="#i-check"/></svg><span data-i18n="list_title">قائمة الخطوات</span></h3>
+          <ul>
+            <li class="done"><span class="tk-box on"><svg class="icon"><use href="#i-check"/></svg></span><span data-i18n="li1">قراءة التعليمات</span></li>
+            <li class="done"><span class="tk-box on"><svg class="icon"><use href="#i-check"/></svg></span><span data-i18n="li2">تحديد المطلوب</span></li>
+            <li><span class="tk-box"></span><span data-i18n="li3">ترتيب الأفكار</span></li>
+            <li><span class="tk-box"></span><span data-i18n="li4">المراجعة قبل التسليم</span></li>
+          </ul>
+        </div>
+        <span class="tk-float cap"><svg class="icon"><use href="#i-cap"/></svg></span>
+        <span class="tk-float book"><svg class="icon"><use href="#i-book"/></svg></span>
+        <span class="tk-float pen"><svg class="icon"><use href="#i-pencil"/></svg></span>
+        <span class="tk-float tag" data-i18n="tag">خطوة بخطوة</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 1) مقدمة ============ -->
+  <section aria-labelledby="introTitle">
+    <div class="container tk-intro">
+      <div class="reveal"><h2 class="tk-quote" id="introTitle" data-i18n="intro_quote">المهمة الجيدة تبدأ بفهم واضح لما هو مطلوب.</h2></div>
+      <div class="reveal">
+        <p data-i18n="intro_p1">تنظيم المهام الدراسية يوفّر على الطالب الوقت والجهد، ويجعل عمله أوضح وأدق. وحين يحتاج إلى توجيه في أي خطوة، فإن الاستفسار مبكراً يقلّل الارتباك ويساعده على المضي بثقة.</p>
+        <p data-i18n="intro_p2">هذه الصفحة موجهة للطلاب، وتوضح المساعدة التي يمكن الاستفسار عنها لدى مرساة وكيفية التواصل معها.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2) كيف يمكن أن تساعدك الخدمة؟ ============ -->
+  <section class="section-alt" id="help" aria-labelledby="helpTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="help_kicker">مجالات المساعدة</span>
+        <h2 class="h2" id="helpTitle" data-i18n="help_title">كيف يمكن أن تساعدك الخدمة؟</h2>
+        <p data-i18n="help_sub">مجالات عامة يمكن الاستفسار عنها بخصوص مهامك الدراسية.</p>
+      </div>
+      <div class="tk-cards">
+        <article class="tk-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></div><h3 data-i18n="c1_t">فهم متطلبات المهمة</h3><p data-i18n="c1_d">مساعدتك على استيعاب ما تطلبه المهمة الدراسية.</p></article>
+        <article class="tk-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div><h3 data-i18n="c2_t">تنظيم الأفكار والمعلومات</h3><p data-i18n="c2_d">ترتيب ما لديك من أفكار ومعلومات بصورة واضحة.</p></article>
+        <article class="tk-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></div><h3 data-i18n="c3_t">الإرشاد إلى طريقة الإعداد</h3><p data-i18n="c3_d">توجيهك إلى كيفية إعداد الأعمال الدراسية.</p></article>
+        <article class="tk-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></div><h3 data-i18n="c4_t">ترتيب محتوى التقارير</h3><p data-i18n="c4_d">المساعدة في تنظيم أقسام التقرير ومحتواه.</p></article>
+        <article class="tk-card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-present"/></svg></div><h3 data-i18n="c5_t">المشاريع والعروض الدراسية</h3><p data-i18n="c5_d">التوجيه في إعداد المشاريع والعروض التقديمية.</p></article>
+      </div>
+      <p class="tk-callout reveal"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="help_note">هذه مجالات عامة. المساعدة المتاحة فعلياً وشروطها تؤكدها مرساة عند التواصل.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ 3) خطوات الاستفادة ============ -->
+  <section aria-labelledby="stepsTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="steps_kicker">الخطوات</span>
+        <h2 class="h2" id="stepsTitle" data-i18n="steps_title">خطوات الاستفادة من الخدمة</h2>
+      </div>
+      <div class="tk-rows">
+        <div class="tk-row reveal"><span class="tk-num" aria-hidden="true">1</span><div class="tk-row-body"><h3 data-i18n="st1_t">تواصل مع مرساة</h3><p data-i18n="st1_d">عبر الهاتف أو البريد الإلكتروني أو صفحة التواصل.</p></div></div>
+        <div class="tk-row reveal"><span class="tk-num" aria-hidden="true">2</span><div class="tk-row-body"><h3 data-i18n="st2_t">وضّح نوع المهمة</h3><p data-i18n="st2_d">اشرح المهمة الدراسية التي تحتاج إليها.</p></div></div>
+        <div class="tk-row reveal"><span class="tk-num" aria-hidden="true">3</span><div class="tk-row-body"><h3 data-i18n="st3_t">استفسر عن المساعدة المناسبة</h3><p data-i18n="st3_d">اسأل عن إمكانية تقديم المساعدة التي تناسب احتياجك.</p></div></div>
+        <div class="tk-row reveal"><span class="tk-num" aria-hidden="true">4</span><div class="tk-row-body"><h3 data-i18n="st4_t">اعرف التفاصيل والخطوات التالية</h3><p data-i18n="st4_d">يوضح لك فريق الشركة التفاصيل والخطوات التالية.</p></div></div>
+      </div>
+      <p class="tk-callout reveal"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="steps_note">خطوات توضيحية مقترحة، وليست إجراءات تسجيل أو قبول رسمية، ولا يوجد على هذا الموقع نظام لتسليم المهام أو متابعتها.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ 4) لماذا التنظيم مهم؟ ============ -->
+  <section class="section-alt" aria-labelledby="whyTitle">
+    <div class="container">
+      <div class="tk-board reveal">
+        <div class="tk-board-side">
+          <h2 id="whyTitle" data-i18n="why_title">لماذا التنظيم مهم في المهام الدراسية؟</h2>
+          <p data-i18n="why_sub">فوائد الاستعداد الجيد قبل البدء بأي مهمة.</p>
+        </div>
+        <ul class="tk-checks">
+          <li><span class="tk-box on"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i18n="w1">فهم المطلوب قبل البدء</span></li>
+          <li><span class="tk-box on"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i18n="w2">ترتيب الأفكار والمعلومات</span></li>
+          <li><span class="tk-box on"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i18n="w3">إدارة الوقت بشكل أفضل</span></li>
+          <li><span class="tk-box on"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i18n="w4">تقديم عمل واضح ومنظم</span></li>
+          <li><span class="tk-box on"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i18n="w5">تقليل الأخطاء الناتجة عن الاستعجال</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5) إرشادات للطلاب ============ -->
+  <section aria-labelledby="tipsTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="tips_kicker">نصائح سريعة</span>
+        <h2 class="h2" id="tipsTitle" data-i18n="tips_title">إرشادات للطلاب</h2>
+      </div>
+      <div class="tk-notes">
+        <div class="tk-note reveal"><span class="n" aria-hidden="true">1</span><p data-i18n="t1">اقرأ تعليمات المهمة جيداً.</p></div>
+        <div class="tk-note reveal"><span class="n" aria-hidden="true">2</span><p data-i18n="t2">حدّد المطلوب قبل أن تبدأ.</p></div>
+        <div class="tk-note reveal"><span class="n" aria-hidden="true">3</span><p data-i18n="t3">اجمع المعلومات من مصادر مناسبة.</p></div>
+        <div class="tk-note reveal"><span class="n" aria-hidden="true">4</span><p data-i18n="t4">رتّب أفكارك قبل كتابة التقرير.</p></div>
+        <div class="tk-note reveal"><span class="n" aria-hidden="true">5</span><p data-i18n="t5">راجع عملك قبل تسليمه.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6) الأسئلة الشائعة ============ -->
+  <section class="section-alt" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="faq_kicker">أسئلة شائعة</span>
+        <h2 class="h2" id="faqTitle" data-i18n="faq_title">الأسئلة الشائعة</h2>
+      </div>
+      <div class="tk-faq reveal">
+        <details><summary data-i18n="q1">ما المقصود بالمهام الدراسية؟</summary><p data-i18n="a1">هي الأعمال التي يُطلب من الطالب إنجازها خلال دراسته، مثل التقارير والمشاريع والعروض. وتعرّف هذه الصفحة بالمساعدة التي يمكن الاستفسار عنها لدى مرساة.</p></details>
+        <details><summary data-i18n="q2">كيف يمكنني الاستفسار عن الخدمة؟</summary><p data-i18n="a2">تواصل مع مرساة عبر الهاتف +962 7 8808 8441 أو البريد mersahh765@gmail.com أو صفحة التواصل.</p></details>
+        <details><summary data-i18n="q3">هل يمكنني التواصل قبل تحديد نوع المساعدة المطلوبة؟</summary><p data-i18n="a3">نعم، يمكنك التواصل وشرح ما تواجهه، وسيوضح لك الفريق الخيارات المتاحة.</p></details>
+        <details><summary data-i18n="q4">كيف أعرف إن كانت الخدمة مناسبة لاحتياجي؟</summary><p data-i18n="a4">اشرح احتياجك لفريق مرساة وسيبيّن لك إن كانت المساعدة المتاحة مناسبة. لا تُعرض هنا أسعار أو شروط أو مواعيد أو ضمانات.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7) القسم الختامي ============ -->
+  <section aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta reveal">
+        <h2 id="ctaTitle" data-i18n="cta_title">هل تحتاج إلى مساعدة في مهمتك الدراسية؟</h2>
+        <p data-i18n="cta_text">تواصل مع مرساة لمعرفة التفاصيل المتاحة وكيف يمكنك البدء.</p>
+        <div class="row"><a class="btn btn-light" href="contact.html" data-i18n="cta_btn">تواصل معنا</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ التذييل (مشترك) ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</h3>
+        <p data-i18n="foot_about">برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.</p>
+      </div>
+      <div>
+        <h3 data-i18n="foot_links">روابط الموقع</h3>
+        <ul>
+          <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+          <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+          <li><a href="programs.html" data-i18n="nav_programs">البرامج</a></li>
+          <li><a href="incubator.html" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+          <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_more">المزيد</h3>
+        <ul>
+          <li><a href="tasks.html" data-i18n="nav_tasks">المهام الدراسية</a></li>
+          <li><a href="team.html" data-i18n="nav_team">فريق العمل</a></li>
+          <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+          <li><a href="accessibility.html" data-i18n="nav_access">إمكانية الوصول</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_contact">معلومات التواصل</h3>
+        <ul class="footer-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="address">شارع الملكة رانيا، عمّان، الأردن</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+962788088441" dir="ltr">+962 7 8808 8441</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:mersahh765@gmail.com">mersahh765@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span><span data-i18n="rights">جميع الحقوق محفوظة</span> © <span id="year"></span> <span data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</span></span>
+      <a href="login.html" data-i18n="admin">دخول المسؤول</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ أدوات إمكانية الوصول (مشتركة) ============ -->
+<button type="button" class="a11y-fab" id="a11yFab" aria-expanded="false" aria-controls="a11yPanel" data-i18n-aria="a11yOpen" aria-label="إعدادات إمكانية الوصول">
+  <svg class="icon" aria-hidden="true"><use href="#i-access"/></svg>
+</button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yTitle">
+  <h2 id="a11yTitle" data-i18n="a11y_title">إمكانية الوصول</h2>
+  <div class="a11y-row" role="group" aria-label="حجم الخط" data-i18n-aria="a11y_font">
+    <button type="button" class="tool-btn" id="fontMinus" data-i18n-aria="a11y_smaller" aria-label="تصغير الخط">A−</button>
+    <button type="button" class="tool-btn" id="fontReset" data-i18n="a11y_reset">الافتراضي</button>
+    <button type="button" class="tool-btn" id="fontPlus" data-i18n-aria="a11y_bigger" aria-label="تكبير الخط">A+</button>
+  </div>
+  <div class="a11y-row">
+    <button type="button" class="tool-btn" id="hcBtn" aria-pressed="false" data-i18n="a11y_contrast">تباين مرتفع</button>
+    <button type="button" class="tool-btn" id="rmBtn" aria-pressed="false" data-i18n="a11y_motion">تقليل الحركة</button>
+  </div>
+  <div class="a11y-row">
+    <button type="button" class="tool-btn theme-btn" id="themeBtn2" aria-pressed="false">
+      <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <span id="themeLabel2" data-i18n="a11y_dark">الوضع الداكن</span>
+    </button>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   MERSAH — tasks.html
+   نفس نظام بقية الصفحات: اللغات، الوضع الداكن، إمكانية الوصول، التنقل، الحركة.
+   المفاتيح المشتركة في localStorage: mersah_lang / mersah_theme / mersah_a11y
+   لتعديل أي نص: غيّر قيمته في القاموس I18N أدناه (عربي + إنجليزي).
+   ===================================================== */
+(function(){
+  'use strict';
+
+  var I18N = {
+    ar:{
+      pageTitle:'المهام الدراسية | مرساة لحاضنات الأعمال والتدريب', skip:'تخطي إلى المحتوى الرئيسي',
+      brand:'مرساة', brandFull:'مرساة لحاضنات الأعمال والتدريب', brandAria:'مرساة — الصفحة الرئيسية',
+      logoAlt:'شعار مرساة لحاضنات الأعمال والتدريب',
+      navLabel:'القائمة الرئيسية', langAria:'تغيير اللغة إلى الإنجليزية', menuAria:'فتح القائمة',
+      themeToDark:'تفعيل الوضع الداكن', themeToLight:'تفعيل الوضع الفاتح',
+      nav_home:'الرئيسية', nav_about:'عن مرساة', nav_services:'خدمات الطلاب', nav_programs:'البرامج',
+      nav_incubator:'حاضنة الأعمال', nav_tasks:'المهام الدراسية', nav_contact:'تواصل معنا', nav_more:'المزيد ▾',
+      nav_methodology:'منهجية الاحتضان', nav_branches:'الفروع الإقليمية', nav_team:'فريق العمل',
+      nav_gallery:'معرض الصور', nav_access:'إمكانية الوصول',
+      tab:'المهام الدراسية · Academic Tasks', hero_a:'مهامك الدراسية تبدأ', hero_b:'بخطوة منظمة',
+      hero_lead:'تعرّف على المساعدة التي يمكن أن تحصل عليها في مهامك الدراسية، وكيف تستفسر وتتواصل مع مرساة بشأن ما تحتاجه.',
+      hero_btn:'تواصل واستفسر', hero_link:'كيف يمكن أن تساعدك الخدمة؟',
+      list_title:'قائمة الخطوات', li1:'قراءة التعليمات', li2:'تحديد المطلوب', li3:'ترتيب الأفكار', li4:'المراجعة قبل التسليم', tag:'خطوة بخطوة',
+      intro_quote:'المهمة الجيدة تبدأ بفهم واضح لما هو مطلوب.',
+      intro_p1:'تنظيم المهام الدراسية يوفّر على الطالب الوقت والجهد، ويجعل عمله أوضح وأدق. وحين يحتاج إلى توجيه في أي خطوة، فإن الاستفسار مبكراً يقلّل الارتباك ويساعده على المضي بثقة.',
+      intro_p2:'هذه الصفحة موجهة للطلاب، وتوضح المساعدة التي يمكن الاستفسار عنها لدى مرساة وكيفية التواصل معها.',
+      help_kicker:'مجالات المساعدة', help_title:'كيف يمكن أن تساعدك الخدمة؟', help_sub:'مجالات عامة يمكن الاستفسار عنها بخصوص مهامك الدراسية.',
+      c1_t:'فهم متطلبات المهمة', c1_d:'مساعدتك على استيعاب ما تطلبه المهمة الدراسية.',
+      c2_t:'تنظيم الأفكار والمعلومات', c2_d:'ترتيب ما لديك من أفكار ومعلومات بصورة واضحة.',
+      c3_t:'الإرشاد إلى طريقة الإعداد', c3_d:'توجيهك إلى كيفية إعداد الأعمال الدراسية.',
+      c4_t:'ترتيب محتوى التقارير', c4_d:'المساعدة في تنظيم أقسام التقرير ومحتواه.',
+      c5_t:'المشاريع والعروض الدراسية', c5_d:'التوجيه في إعداد المشاريع والعروض التقديمية.',
+      help_note:'هذه مجالات عامة. المساعدة المتاحة فعلياً وشروطها تؤكدها مرساة عند التواصل.',
+      steps_kicker:'الخطوات', steps_title:'خطوات الاستفادة من الخدمة',
+      st1_t:'تواصل مع مرساة', st1_d:'عبر الهاتف أو البريد الإلكتروني أو صفحة التواصل.',
+      st2_t:'وضّح نوع المهمة', st2_d:'اشرح المهمة الدراسية التي تحتاج إليها.',
+      st3_t:'استفسر عن المساعدة المناسبة', st3_d:'اسأل عن إمكانية تقديم المساعدة التي تناسب احتياجك.',
+      st4_t:'اعرف التفاصيل والخطوات التالية', st4_d:'يوضح لك فريق الشركة التفاصيل والخطوات التالية.',
+      steps_note:'خطوات توضيحية مقترحة، وليست إجراءات تسجيل أو قبول رسمية، ولا يوجد على هذا الموقع نظام لتسليم المهام أو متابعتها.',
+      why_title:'لماذا التنظيم مهم في المهام الدراسية؟', why_sub:'فوائد الاستعداد الجيد قبل البدء بأي مهمة.',
+      w1:'فهم المطلوب قبل البدء', w2:'ترتيب الأفكار والمعلومات', w3:'إدارة الوقت بشكل أفضل', w4:'تقديم عمل واضح ومنظم', w5:'تقليل الأخطاء الناتجة عن الاستعجال',
+      tips_kicker:'نصائح سريعة', tips_title:'إرشادات للطلاب',
+      t1:'اقرأ تعليمات المهمة جيداً.', t2:'حدّد المطلوب قبل أن تبدأ.', t3:'اجمع المعلومات من مصادر مناسبة.', t4:'رتّب أفكارك قبل كتابة التقرير.', t5:'راجع عملك قبل تسليمه.',
+      faq_kicker:'أسئلة شائعة', faq_title:'الأسئلة الشائعة',
+      q1:'ما المقصود بالمهام الدراسية؟',
+      a1:'هي الأعمال التي يُطلب من الطالب إنجازها خلال دراسته، مثل التقارير والمشاريع والعروض. وتعرّف هذه الصفحة بالمساعدة التي يمكن الاستفسار عنها لدى مرساة.',
+      q2:'كيف يمكنني الاستفسار عن الخدمة؟',
+      a2:'تواصل مع مرساة عبر الهاتف +962 7 8808 8441 أو البريد mersahh765@gmail.com أو صفحة التواصل.',
+      q3:'هل يمكنني التواصل قبل تحديد نوع المساعدة المطلوبة؟',
+      a3:'نعم، يمكنك التواصل وشرح ما تواجهه، وسيوضح لك الفريق الخيارات المتاحة.',
+      q4:'كيف أعرف إن كانت الخدمة مناسبة لاحتياجي؟',
+      a4:'اشرح احتياجك لفريق مرساة وسيبيّن لك إن كانت المساعدة المتاحة مناسبة. لا تُعرض هنا أسعار أو شروط أو مواعيد أو ضمانات.',
+      cta_title:'هل تحتاج إلى مساعدة في مهمتك الدراسية؟', cta_text:'تواصل مع مرساة لمعرفة التفاصيل المتاحة وكيف يمكنك البدء.', cta_btn:'تواصل معنا',
+      foot_about:'برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.',
+      foot_links:'روابط الموقع', foot_more:'المزيد', foot_contact:'معلومات التواصل',
+      address:'شارع الملكة رانيا، عمّان، الأردن', rights:'جميع الحقوق محفوظة', admin:'دخول المسؤول',
+      a11yOpen:'إعدادات إمكانية الوصول', a11y_title:'إمكانية الوصول', a11y_font:'حجم الخط',
+      a11y_smaller:'تصغير الخط', a11y_bigger:'تكبير الخط', a11y_reset:'الافتراضي',
+      a11y_contrast:'تباين مرتفع', a11y_motion:'تقليل الحركة', a11y_dark:'الوضع الداكن', a11y_light:'الوضع الفاتح',
+    },
+    en:{
+      pageTitle:'Academic Tasks | MERSAH Business Incubators & Training', skip:'Skip to main content',
+      brand:'MERSAH', brandFull:'MERSAH Business Incubators & Training', brandAria:'MERSAH — Home page',
+      logoAlt:'MERSAH Business Incubators & Training logo',
+      navLabel:'Main navigation', langAria:'Switch language to Arabic', menuAria:'Open menu',
+      themeToDark:'Switch to dark mode', themeToLight:'Switch to light mode',
+      nav_home:'Home', nav_about:'About', nav_services:'Student Services', nav_programs:'Programs',
+      nav_incubator:'Business Incubator', nav_tasks:'Study Tasks', nav_contact:'Contact', nav_more:'More ▾',
+      nav_methodology:'Incubation Methodology', nav_branches:'Regional Branches', nav_team:'Our Team',
+      nav_gallery:'Gallery', nav_access:'Accessibility',
+      tab:'Academic Tasks · المهام الدراسية', hero_a:'Your academic tasks start', hero_b:'with an organized step',
+      hero_lead:'Learn about the help you can get with your academic tasks, and how to ask and get in touch with MERSAH about what you need.',
+      hero_btn:'Contact & inquire', hero_link:'How can the service help you?',
+      list_title:'Steps list', li1:'Read the instructions', li2:'Define what is required', li3:'Organize your ideas', li4:'Review before submitting', tag:'Step by step',
+      intro_quote:'A good task starts with a clear understanding of what is required.',
+      intro_p1:'Organizing academic tasks saves students time and effort and makes their work clearer and more accurate. When you need guidance at any step, asking early reduces confusion and helps you move forward with confidence.',
+      intro_p2:'This page is for students. It explains the help you can ask MERSAH about and how to get in touch.',
+      help_kicker:'Areas of help', help_title:'How can the service help you?', help_sub:'General areas you can ask about regarding your academic tasks.',
+      c1_t:'Understanding task requirements', c1_d:'Helping you grasp what the academic task asks for.',
+      c2_t:'Organizing ideas and information', c2_d:'Arranging your ideas and information clearly.',
+      c3_t:'Guidance on how to prepare', c3_d:'Guiding you on how to prepare academic work.',
+      c4_t:'Structuring report content', c4_d:'Help organizing a report\'s sections and content.',
+      c5_t:'Academic projects & presentations', c5_d:'Guidance on preparing projects and presentations.',
+      help_note:'These are general areas. The help actually available and its terms are confirmed by MERSAH when you get in touch.',
+      steps_kicker:'Steps', steps_title:'Steps to use the service',
+      st1_t:'Contact MERSAH', st1_d:'By phone, email or the contact page.',
+      st2_t:'Describe the type of task', st2_d:'Explain the academic task you need help with.',
+      st3_t:'Ask about suitable help', st3_d:'Ask whether help that suits your need is available.',
+      st4_t:'Learn the details and next steps', st4_d:'The company team explains the details and next steps.',
+      steps_note:'Suggested explanatory steps, not official registration or admission procedures. This website has no system for submitting or tracking tasks.',
+      why_title:'Why does organization matter in academic tasks?', why_sub:'The benefits of good preparation before starting any task.',
+      w1:'Understanding what is required before starting', w2:'Organizing ideas and information', w3:'Managing time better', w4:'Delivering clear, well-organized work', w5:'Fewer mistakes caused by rushing',
+      tips_kicker:'Quick tips', tips_title:'Tips for students',
+      t1:'Read the task instructions carefully.', t2:'Define what is required before you start.', t3:'Gather information from suitable sources.', t4:'Organize your ideas before writing the report.', t5:'Review your work before submitting it.',
+      faq_kicker:'FAQ', faq_title:'Frequently asked questions',
+      q1:'What are academic tasks?',
+      a1:'They are the work students are asked to complete during their studies, such as reports, projects and presentations. This page explains the help you can ask MERSAH about.',
+      q2:'How can I ask about the service?',
+      a2:'Contact MERSAH by phone at +962 7 8808 8441, by email at mersahh765@gmail.com, or through the contact page.',
+      q3:'Can I get in touch before I decide what kind of help I need?',
+      a3:'Yes, you can get in touch and explain what you are facing, and the team will explain the available options.',
+      q4:'How do I know if the service suits my need?',
+      a4:'Explain your need to the MERSAH team and they will tell you whether the available help is suitable. Prices, terms, dates or guarantees are not shown here.',
+      cta_title:'Do you need help with your academic task?', cta_text:'Get in touch with MERSAH to learn the available details and how you can begin.', cta_btn:'Contact us',
+      foot_about:'Training programs, diplomas accredited by Jordanian universities, youth empowerment and business incubators.',
+      foot_links:'Site links', foot_more:'More', foot_contact:'Contact information',
+      address:'Queen Rania St., Amman, Jordan', rights:'All rights reserved', admin:'Admin login',
+      a11yOpen:'Accessibility settings', a11y_title:'Accessibility', a11y_font:'Font size',
+      a11y_smaller:'Decrease font size', a11y_bigger:'Increase font size', a11y_reset:'Default',
+      a11y_contrast:'High contrast', a11y_motion:'Reduce motion', a11y_dark:'Dark mode', a11y_light:'Light mode',
+      a11y_more:'More settings'
+    }
+  };
+
+  var KEY_LANG='mersah_lang', KEY_A11Y='mersah_a11y', KEY_THEME='mersah_theme';
+  var lang='ar', theme='light';
+  var a11y={ font:100, hc:false, rm:false };
+  var root=document.documentElement;
+
+  function loadJSON(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+  function saveJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function loadStr(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function saveStr(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+  function applyLang(l){
+    lang = (l==='en') ? 'en' : 'ar';
+    var dict = I18N[lang];
+    root.lang = lang;
+    root.dir = lang==='ar' ? 'rtl' : 'ltr';
+    document.title = dict.pageTitle;
+    document.querySelectorAll('[data-i18n]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n')]; if(v!==undefined) n.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n-aria')]; if(v!==undefined) n.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n-alt')]; if(v!==undefined) n.setAttribute('alt', v);
+    });
+    document.getElementById('langLabel').textContent = lang==='ar' ? 'English' : 'العربية';
+    document.getElementById('langBtn').setAttribute('aria-label', dict.langAria);
+    document.querySelector('meta[name="description"]').setAttribute('content', dict.hero_lead);
+    applyTheme(theme, true);
+    saveStr(KEY_LANG, lang);
+  }
+
+  function applyTheme(th, skipSave){
+    theme = (th==='dark') ? 'dark' : 'light';
+    if(theme==='dark'){ root.setAttribute('data-theme','dark'); } else { root.removeAttribute('data-theme'); }
+    var dict = I18N[lang], dark = theme==='dark';
+    document.getElementById('themeBtn').setAttribute('aria-label', dark ? dict.themeToLight : dict.themeToDark);
+    document.getElementById('themeBtn2').setAttribute('aria-pressed', String(dark));
+    document.getElementById('themeLabel2').textContent = dark ? dict.a11y_light : dict.a11y_dark;
+    if(!skipSave) saveStr(KEY_THEME, theme);
+  }
+
+  function applyA11y(){
+    root.style.setProperty('--fs', a11y.font + '%');
+    document.body.classList.toggle('hc', a11y.hc);
+    document.body.classList.toggle('rm', a11y.rm);
+    document.getElementById('hcBtn').setAttribute('aria-pressed', String(a11y.hc));
+    document.getElementById('rmBtn').setAttribute('aria-pressed', String(a11y.rm));
+    saveJSON(KEY_A11Y, a11y);
+  }
+
+  var savedA11y = loadJSON(KEY_A11Y);
+  if(savedA11y && typeof savedA11y==='object'){
+    a11y.font = Math.min(150, Math.max(80, Number(savedA11y.font)||100));
+    a11y.hc = !!savedA11y.hc;
+    a11y.rm = !!savedA11y.rm;
+  }
+  theme = loadStr(KEY_THEME)==='dark' ? 'dark' : 'light';
+  applyLang(loadStr(KEY_LANG) || 'ar');
+  applyA11y();
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.getElementById('langBtn').addEventListener('click', function(){ applyLang(lang==='ar' ? 'en' : 'ar'); });
+  function toggleTheme(){ applyTheme(theme==='dark' ? 'light' : 'dark'); }
+  document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+  document.getElementById('themeBtn2').addEventListener('click', toggleTheme);
+  document.getElementById('fontPlus').addEventListener('click', function(){ a11y.font=Math.min(150,a11y.font+10); applyA11y(); });
+  document.getElementById('fontMinus').addEventListener('click', function(){ a11y.font=Math.max(80,a11y.font-10); applyA11y(); });
+  document.getElementById('fontReset').addEventListener('click', function(){ a11y.font=100; applyA11y(); });
+  document.getElementById('hcBtn').addEventListener('click', function(){ a11y.hc=!a11y.hc; applyA11y(); });
+  document.getElementById('rmBtn').addEventListener('click', function(){ a11y.rm=!a11y.rm; applyA11y(); });
+
+  /* التنقل */
+  var navMenu=document.getElementById('navMenu'), menuToggle=document.getElementById('menuToggle');
+  var moreItem=document.getElementById('moreItem'), moreBtn=document.getElementById('moreBtn');
+  var fab=document.getElementById('a11yFab'), panel=document.getElementById('a11yPanel');
+  menuToggle.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = navMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+  moreBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = moreItem.classList.toggle('open');
+    moreBtn.setAttribute('aria-expanded', String(open));
+  });
+  fab.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = panel.classList.toggle('open');
+    fab.setAttribute('aria-expanded', String(open));
+  });
+  panel.addEventListener('click', function(e){ e.stopPropagation(); });
+  function closeAll(){
+    moreItem.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false');
+    panel.classList.remove('open'); fab.setAttribute('aria-expanded','false');
+  }
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      closeAll();
+      navMenu.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* حركة الظهور عند التمرير */
+  var items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold:.12 });
+    items.forEach(function(n){ io.observe(n); });
+  } else {
+    items.forEach(function(n){ n.classList.add('in'); });
+  }
+
+  /* احتياط الشعار: إن لم تُحمَّل الصورة يظهر اسم الشركة نصاً */
+  var bl=document.getElementById('brandLogo');
+  if(bl){
+    var img=bl.querySelector('img');
+    function fail(){ bl.classList.add('no-img'); }
+    img.addEventListener('error', fail);
+    if(img.complete && img.naturalWidth===0) fail();
+  }
+})();
+</script>
+<script src="js/a11y.js"></script>
+<script src="js/accessibility.js"></script>
+
+</body>
+</html>

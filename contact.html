@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تواصل معنا | مرساة لحاضنات الأعمال والتدريب</title>
+<meta name="description" content="تواصل مع مرساة لحاضنات الأعمال والتدريب: الهاتف والبريد الإلكتروني والعنوان ونموذج الاستفسار.">
+
+<!-- تطبيق الوضع المحفوظ قبل أول رسم لتجنب وميض الألوان -->
+<script>
+try{ if(localStorage.getItem('mersah_theme')==='dark'){ document.documentElement.setAttribute('data-theme','dark'); } }catch(e){}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/accessibility.css" />
+<link rel="stylesheet" href="css/a11y.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   المتغيرات والهوية البصرية (مشتركة مع بقية صفحات الموقع)
+   ===================================================== */
+:root{
+  --blue:#075A91; --green:#159B65; --turq:#35B8B0;
+  --light-blue:#EAF5FC; --light-green:#F0F8F3; --white:#FFFFFF; --text:#263746;
+  --head:#075A91;
+  --muted:#566776; --border:#d4e4ee; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:rgba(255,255,255,.94);
+  --danger:#b3261e;
+  --radius:18px; --shadow:0 6px 22px rgba(7,90,145,.09); --shadow-hover:0 12px 30px rgba(7,90,145,.15);
+  --fs:100%; --font-head:'Cairo',sans-serif; --font-body:'IBM Plex Sans Arabic',sans-serif;
+}
+html[lang="en"]{ --font-head:'Inter',sans-serif; --font-body:'Inter',sans-serif; }
+html[data-theme="dark"]{
+  --light-blue:#0f2a3d; --light-green:#0f2b22; --text:#e5eef5; --head:#7cc7f2; --danger:#ff9a92;
+  --muted:#a8bbc9; --border:#25445a; --bg:#0a1a26; --card:#112b3d; --header-bg:rgba(10,26,38,.94);
+  --shadow:0 6px 22px rgba(0,0,0,.35); --shadow-hover:0 12px 30px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+body.hc{
+  --blue:#003A63; --green:#006B3F; --turq:#007A74; --head:#003A63; --danger:#8c0000;
+  --light-blue:#FFFFFF; --light-green:#FFFFFF; --text:#000000; --muted:#000000;
+  --border:#000000; --bg:#FFFFFF; --card:#FFFFFF; --header-bg:#FFFFFF; --shadow:none; --shadow-hover:none;
+}
+body.hc a{ text-decoration:underline; }
+body.hc .btn-primary,body.hc .btn-green,body.hc .site-footer,body.hc .cta{ background:#000 !important; color:#fff !important; }
+body.hc .cta *{ color:#fff !important; }
+body.hc .ct-panel,body.hc .ct-ch,body.hc .ct-form,body.hc .ct-side,body.hc .ct-loc,body.hc .ct-faq details,body.hc .ct-status,body.hc .a11y-panel{ border:2px solid #000; }
+body.hc .ct-hero::before{ display:none; }
+
+/* =====================================================
+   الأساسيات
+   ===================================================== */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ font-size:var(--fs); scroll-behavior:smooth; }
+body{ margin:0; font-family:var(--font-body); color:var(--text); background:var(--bg); line-height:1.8; transition:background .3s,color .3s; }
+h1,h2,h3,h4{ font-family:var(--font-head); line-height:1.35; margin:0 0 .6em; color:var(--head); }
+p{ margin:0 0 1em; }
+a{ color:var(--head); }
+img,svg{ max-width:100%; }
+.container{ width:min(1180px,92%); margin-inline:auto; }
+.icon{ width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+:focus-visible{ outline:3px solid var(--turq); outline-offset:3px; border-radius:6px; }
+body.hc :focus-visible{ outline:4px solid #000; }
+.skip-link{ position:absolute; inset-inline-start:12px; top:-60px; background:var(--blue); color:#fff; padding:10px 18px; border-radius:8px; z-index:300; text-decoration:none; }
+.skip-link:focus{ top:12px; }
+
+.btn{ display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1.6rem; border-radius:999px; font-family:var(--font-head); font-weight:700; font-size:1rem; text-decoration:none; border:2px solid transparent; cursor:pointer; transition:transform .2s, box-shadow .2s, background .2s; }
+.btn:hover{ transform:translateY(-2px); box-shadow:var(--shadow-hover); }
+.btn-primary{ background:var(--blue); color:#fff; }
+.btn-green{ background:var(--green); color:#fff; }
+.btn-outline{ background:transparent; color:var(--head); border-color:var(--head); }
+.btn-light{ background:#fff; color:#075A91; }
+.btn .icon{ width:20px; height:20px; }
+html[dir="rtl"] .icon.dir{ transform:scaleX(-1); }
+
+/* =====================================================
+   الترويسة (مشتركة)
+   ===================================================== */
+.site-header{ position:sticky; top:0; z-index:200; background:var(--header-bg); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+body.hc .site-header{ border-bottom:2px solid #000; }
+.nav-wrap{ display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:76px; }
+.brand{ display:flex; align-items:center; text-decoration:none; }
+.brand-logo{ display:flex; align-items:center; background:#fff; border-radius:14px; padding:5px 10px; box-shadow:0 2px 10px rgba(7,90,145,.12); transition:transform .3s, box-shadow .3s; animation:fadeDown .7s ease both; }
+.brand:hover .brand-logo{ transform:scale(1.04); box-shadow:0 6px 18px rgba(7,90,145,.22); }
+.brand-logo img{ display:block; height:50px; width:auto; object-fit:contain; }
+.brand-fallback{ display:none; font:800 1.1rem var(--font-head); color:#075A91; padding:.3rem .4rem; }
+.brand-logo.no-img img{ display:none; }
+.brand-logo.no-img .brand-fallback{ display:block; }
+
+.nav-menu{ display:flex; align-items:center; gap:.1rem; list-style:none; margin:0; padding:0; }
+.nav-menu a,.nav-menu button.nav-more{ display:block; padding:.5rem .8rem; border-radius:10px; text-decoration:none; color:var(--text); font:500 .94rem var(--font-body); background:none; border:0; cursor:pointer; }
+.nav-menu a:hover,.nav-more:hover,.nav-menu a[aria-current="page"]{ background:var(--light-blue); color:var(--head); }
+.nav-menu a[aria-current="page"]{ font-weight:700; box-shadow:inset 0 -3px 0 var(--green); }
+.has-sub{ position:relative; }
+.submenu{ display:none; position:absolute; inset-inline-start:0; top:100%; min-width:210px; background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:.5rem; list-style:none; margin:0; }
+.has-sub.open .submenu{ display:block; }
+
+.nav-tools{ display:flex; align-items:center; gap:.5rem; }
+.tool-btn{ border:1.5px solid var(--border); background:var(--card); color:var(--head); border-radius:999px; padding:.45rem .9rem; font:600 .9rem var(--font-body); cursor:pointer; display:inline-flex; align-items:center; gap:.4rem; transition:background .2s; }
+.tool-btn:hover{ background:var(--light-blue); }
+.tool-btn[aria-pressed="true"]{ background:var(--blue); color:#fff; border-color:var(--blue); }
+.tool-btn .icon{ width:18px; height:18px; }
+.menu-toggle{ display:none; }
+.theme-btn .i-sun{ display:none; }
+html[data-theme="dark"] .theme-btn .i-sun{ display:block; }
+html[data-theme="dark"] .theme-btn .i-moon{ display:none; }
+
+/* =====================================================
+   بداية الصفحة: «مركز التواصل» (تكوين غير متماثل)
+   عنوان ضخم بخطوط فاصلة على جهة البداية + لوحة اتصال متراكبة على الجهة المقابلة
+   ===================================================== */
+.ct-hero{ position:relative; padding:clamp(2.4rem,5vw,4.2rem) 0 clamp(2rem,4vw,3rem); background:var(--bg); }
+.ct-hero::before{ content:""; position:absolute; inset-block:0; inset-inline-end:0; width:44%; background:linear-gradient(160deg,var(--light-blue),var(--light-green)); clip-path:polygon(18% 0,100% 0,100% 100%,0 100%); }
+html[dir="rtl"] .ct-hero::before{ clip-path:polygon(0 0,82% 0,100% 100%,0 100%); }
+.ct-hero-grid{ position:relative; z-index:1; display:grid; grid-template-columns:1.15fr .85fr; gap:3.5rem; align-items:start; }
+.ct-label{ display:flex; align-items:center; gap:.7rem; font:700 .9rem var(--font-body); color:var(--green); letter-spacing:.02em; margin-bottom:1.1rem; }
+.ct-label::before{ content:""; width:42px; height:2px; background:var(--green); }
+.ct-title{ font-size:clamp(2.6rem,7vw,5.2rem); font-weight:800; line-height:1.12; margin:0 0 .35em; }
+.ct-title .l2{ display:block; background:linear-gradient(90deg,var(--green),var(--turq)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.ct-rule{ height:1px; background:var(--border); margin:1.4rem 0; max-width:520px; position:relative; }
+.ct-rule::after{ content:""; position:absolute; inset-inline-start:0; top:-1px; width:90px; height:3px; background:var(--turq); border-radius:3px; }
+.ct-lead{ font-size:1.1rem; color:var(--muted); max-width:500px; }
+.ct-quick{ display:flex; flex-wrap:wrap; gap:.8rem 1.8rem; margin-top:1.6rem; }
+.ct-quick a{ display:inline-flex; align-items:center; gap:.5rem; font:700 1.05rem var(--font-head); text-decoration:none; color:var(--head); }
+.ct-quick a:hover{ text-decoration:underline; }
+.ct-quick .icon{ color:var(--green); width:22px; height:22px; }
+.ct-copy > *{ animation:rise .8s ease both; }
+.ct-copy > :nth-child(2){ animation-delay:.08s; } .ct-copy > :nth-child(3){ animation-delay:.16s; } .ct-copy > :nth-child(4){ animation-delay:.24s; } .ct-copy > :nth-child(5){ animation-delay:.32s; }
+
+/* لوحة معلومات الاتصال */
+.ct-panel{ background:var(--card); border:1px solid var(--border); border-radius:22px; box-shadow:0 20px 50px rgba(7,90,145,.16); overflow:hidden; margin-bottom:-4.5rem; animation:rise .9s .2s ease both; }
+.ct-panel-head{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.4rem; background:linear-gradient(120deg,var(--blue),var(--green)); color:#fff; }
+.ct-panel-head h2{ color:#fff; font-size:1.05rem; margin:0; }
+.ct-panel-head .dot{ width:10px; height:10px; border-radius:50%; background:#9ff0c6; box-shadow:0 0 0 4px rgba(159,240,198,.3); }
+.ct-rows{ margin:0; padding:.3rem 1.4rem .6rem; }
+.ct-row{ display:grid; grid-template-columns:auto 1fr auto; gap:.9rem; align-items:center; padding:.95rem 0; border-bottom:1px solid var(--border); }
+.ct-row:last-child{ border-bottom:0; }
+.ct-row .ico{ width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:var(--light-blue); color:var(--head); }
+.ct-row:nth-child(even) .ico{ background:var(--light-green); color:var(--green); }
+.ct-row dt{ font-size:.78rem; font-weight:700; color:var(--green); text-transform:uppercase; letter-spacing:.04em; }
+.ct-row dd{ margin:0; font:700 1.02rem var(--font-head); word-break:break-word; }
+.ct-row dd a{ text-decoration:none; color:var(--text); }
+.ct-row dd a:hover{ color:var(--head); text-decoration:underline; }
+.ct-row dd.plain{ font-weight:600; font-family:var(--font-body); font-size:.98rem; }
+.ct-copybtn{ width:36px; height:36px; border-radius:10px; border:1.5px solid var(--border); background:var(--card); color:var(--head); cursor:pointer; display:grid; place-items:center; transition:background .2s; }
+.ct-copybtn:hover{ background:var(--light-blue); }
+.ct-copybtn .icon{ width:18px; height:18px; }
+
+/* =====================================================
+   الأقسام
+   ===================================================== */
+section{ padding:clamp(3rem,6vw,5rem) 0; }
+.section-alt{ background:var(--light-blue); }
+.ct-after-hero{ padding-top:clamp(6rem,9vw,8rem); }
+.section-head{ max-width:720px; margin:0 auto 2.4rem; text-align:center; }
+.h2{ font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; }
+.section-head p{ color:var(--muted); }
+.kicker{ color:var(--green); font-weight:700; font-size:.95rem; display:block; margin-bottom:.3rem; }
+
+/* طرق التواصل: صفوف كبيرة قابلة للنقر */
+.ct-channels{ display:grid; gap:.9rem; max-width:900px; margin-inline:auto; }
+.ct-ch{ display:grid; grid-template-columns:auto 1fr auto; gap:1.2rem; align-items:center; padding:1.2rem 1.5rem; background:var(--card); border:1px solid var(--border); border-radius:20px; text-decoration:none; color:var(--text); transition:transform .25s, box-shadow .25s, border-color .25s; position:relative; overflow:hidden; }
+a.ct-ch:hover{ transform:translateX(-6px); box-shadow:var(--shadow-hover); border-color:var(--turq); }
+html[dir="ltr"] a.ct-ch:hover{ transform:translateX(6px); }
+a.ct-ch::before{ content:""; position:absolute; inset-block:0; inset-inline-start:0; width:5px; background:linear-gradient(180deg,var(--blue),var(--green)); transform:scaleY(0); transition:transform .25s; }
+a.ct-ch:hover::before{ transform:scaleY(1); }
+.ct-ch .ico{ width:56px; height:56px; border-radius:16px; display:grid; place-items:center; background:var(--light-blue); color:var(--head); }
+.ct-ch:nth-child(even) .ico{ background:var(--light-green); color:var(--green); }
+.ct-ch h3{ font-size:1.12rem; margin:0 0 .1rem; }
+.ct-ch .v{ display:block; font-weight:600; color:var(--text); direction:ltr; unicode-bidi:plaintext; }
+.ct-ch .d{ display:block; color:var(--muted); font-size:.9rem; }
+.ct-ch .go{ color:var(--green); }
+.ct-ch.static{ cursor:default; }
+
+/* النموذج */
+.ct-formgrid{ display:grid; grid-template-columns:1.25fr .75fr; gap:2rem; align-items:start; }
+.ct-form{ background:var(--card); border:1px solid var(--border); border-radius:24px; padding:clamp(1.3rem,3vw,2rem); box-shadow:var(--shadow); }
+.ct-form h2{ font-size:1.4rem; }
+.ct-notice{ display:flex; gap:.7rem; align-items:flex-start; background:var(--light-green); border:1px dashed var(--green); border-radius:14px; padding:.8rem 1rem; font-size:.92rem; margin-bottom:1.3rem; color:var(--text); }
+.ct-notice .icon{ color:var(--green); width:22px; height:22px; margin-top:.15rem; }
+.ct-fields{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.ct-field{ display:flex; flex-direction:column; gap:.3rem; }
+.ct-field.full{ grid-column:1 / -1; }
+.ct-field label{ font-weight:700; font-size:.92rem; }
+.ct-field .opt{ font-weight:500; color:var(--muted); font-size:.82rem; }
+.ct-field input,.ct-field select,.ct-field textarea{ font:inherit; color:var(--text); background:var(--bg); border:2px solid var(--border); border-radius:12px; padding:.7rem .9rem; width:100%; transition:border-color .2s, box-shadow .2s; }
+.ct-field textarea{ min-height:150px; resize:vertical; }
+.ct-field input:focus,.ct-field select:focus,.ct-field textarea:focus{ outline:none; border-color:var(--turq); box-shadow:0 0 0 4px rgba(53,184,176,.25); }
+.ct-field [aria-invalid="true"]{ border-color:var(--danger); }
+.ct-err{ color:var(--danger); font-size:.84rem; font-weight:600; min-height:1.2em; display:flex; gap:.35rem; align-items:center; }
+.ct-err:empty{ display:none; }
+.ct-err::before{ content:"!"; display:inline-grid; place-items:center; width:16px; height:16px; border-radius:50%; background:var(--danger); color:var(--bg); font-size:.7rem; font-weight:800; flex:none; }
+.ct-actions{ display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.3rem; align-items:center; }
+.ct-summary{ display:none; margin-bottom:1rem; padding:.8rem 1rem; border:2px solid var(--danger); border-radius:12px; color:var(--danger); font-weight:700; }
+.ct-summary.show{ display:block; }
+.ct-status{ display:none; margin-top:1.2rem; padding:1rem 1.1rem; border:1px solid var(--turq); background:var(--light-blue); border-radius:14px; }
+.ct-status.show{ display:block; }
+.ct-status strong{ display:block; color:var(--head); margin-bottom:.3rem; }
+.ct-status p{ margin:0 0 .7rem; font-size:.94rem; }
+.ct-side{ background:var(--card); border:1px solid var(--border); border-radius:24px; padding:1.5rem; }
+.ct-side h3{ font-size:1.1rem; }
+.ct-side ol{ list-style:none; margin:0; padding:0; display:grid; gap:1rem; counter-reset:s; }
+.ct-side li{ display:flex; gap:.8rem; align-items:flex-start; counter-increment:s; font-size:.94rem; color:var(--muted); }
+.ct-side li::before{ content:counter(s); flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg,var(--blue),var(--green)); color:#fff; font:700 .9rem var(--font-head); }
+.ct-side li strong{ color:var(--text); display:block; }
+
+/* الموقع */
+.ct-loc{ display:grid; grid-template-columns:1fr 1fr; background:var(--card); border:1px solid var(--border); border-radius:26px; overflow:hidden; box-shadow:var(--shadow); }
+.ct-loc-art{ position:relative; min-height:260px; background:
+  linear-gradient(135deg,var(--light-blue),var(--light-green));
+  display:grid; place-items:center; overflow:hidden; }
+.ct-loc-art::before,.ct-loc-art::after{ content:""; position:absolute; background:var(--border); opacity:.8; }
+.ct-loc-art::before{ width:140%; height:14px; top:38%; left:-20%; transform:rotate(-14deg); }
+.ct-loc-art::after{ width:14px; height:140%; left:62%; top:-20%; transform:rotate(18deg); }
+.ct-pin{ position:relative; z-index:1; width:82px; height:82px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:linear-gradient(135deg,var(--blue),var(--green)); display:grid; place-items:center; box-shadow:0 14px 30px rgba(7,90,145,.35); animation:float 5s ease-in-out infinite; }
+.ct-pin .icon{ transform:rotate(45deg); color:#fff; width:34px; height:34px; }
+.ct-loc-body{ padding:2rem; display:flex; flex-direction:column; justify-content:center; }
+.ct-loc-body address{ font:700 1.2rem var(--font-head); font-style:normal; color:var(--head); margin-bottom:.8rem; }
+.ct-loc-body p{ color:var(--muted); }
+
+/* الأسئلة الشائعة */
+.ct-faq{ max-width:820px; margin-inline:auto; display:grid; gap:.8rem; }
+.ct-faq details{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:0 1.2rem; transition:border-color .2s; }
+.ct-faq details[open]{ border-color:var(--turq); }
+.ct-faq summary{ cursor:pointer; list-style:none; padding:1rem 0; font:700 1rem var(--font-head); color:var(--head); display:flex; justify-content:space-between; gap:1rem; align-items:center; }
+.ct-faq summary::-webkit-details-marker{ display:none; }
+.ct-faq summary::after{ content:"+"; font-size:1.4rem; line-height:1; color:var(--green); flex:none; }
+.ct-faq details[open] summary::after{ content:"−"; }
+.ct-faq details p{ color:var(--muted); padding-bottom:1rem; margin:0; }
+
+.cta{ background:linear-gradient(120deg,var(--blue),var(--green)); color:#fff; text-align:center; border-radius:30px; padding:clamp(2rem,5vw,3.5rem); }
+.cta h2{ color:#fff; font-size:clamp(1.5rem,3vw,2.1rem); }
+.cta p{ max-width:560px; margin-inline:auto; }
+.cta .row{ display:flex; justify-content:center; flex-wrap:wrap; gap:.8rem; margin-top:1.4rem; }
+
+/* =====================================================
+   التذييل (مشترك)
+   ===================================================== */
+.site-footer{ background:#06334f; color:#dbe9f3; padding:3.5rem 0 1.5rem; }
+html[data-theme="dark"] .site-footer{ background:#06121b; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:2rem; }
+.site-footer h3{ color:#fff; font-size:1.05rem; }
+.site-footer a{ color:#dbe9f3; text-decoration:none; }
+.site-footer a:hover{ color:#fff; text-decoration:underline; }
+.site-footer ul{ list-style:none; margin:0; padding:0; display:grid; gap:.4rem; }
+.footer-contact li{ display:flex; gap:.6rem; align-items:flex-start; }
+.footer-contact .icon{ width:20px; height:20px; margin-top:.3rem; color:var(--turq); }
+.footer-bottom{ border-top:1px solid rgba(255,255,255,.15); margin-top:2.5rem; padding-top:1.2rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; font-size:.9rem; }
+
+/* لوحة إمكانية الوصول */
+.a11y-fab{ position:fixed; inset-inline-start:18px; bottom:18px; z-index:250; width:54px; height:54px; border-radius:50%; border:0; background:var(--blue); color:#fff; cursor:pointer; box-shadow:0 8px 22px rgba(0,0,0,.28); display:grid; place-items:center; }
+.a11y-panel{ position:fixed; inset-inline-start:18px; bottom:84px; z-index:250; width:min(320px,calc(100vw - 36px)); background:var(--card); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow-hover); padding:1.2rem; display:none; }
+.a11y-panel.open{ display:block; }
+.a11y-panel h2{ font-size:1.05rem; }
+.a11y-row{ display:flex; gap:.5rem; margin-bottom:.8rem; flex-wrap:wrap; }
+.a11y-row .tool-btn{ flex:1; justify-content:center; }
+.a11y-link{ font-weight:600; }
+
+/* الحركة */
+.reveal{ opacity:0; transform:translateY(20px); transition:opacity .7s, transform .7s; }
+.reveal.in{ opacity:1; transform:none; }
+@keyframes rise{ from{ opacity:0; transform:translateY(22px); } to{ opacity:1; transform:none; } }
+@keyframes fadeDown{ from{ opacity:0; transform:translateY(-14px); } to{ opacity:1; transform:none; } }
+@keyframes float{ 0%,100%{ translate:0 0; } 50%{ translate:0 -10px; } }
+body.rm *,body.rm *::before,body.rm *::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+body.rm .reveal{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1; transform:none; }
+}
+
+/* =====================================================
+   التجاوب
+   ===================================================== */
+@media (max-width:1060px){
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .nav-menu a,.nav-menu button.nav-more{ padding:.5rem .55rem; font-size:.88rem; }
+}
+@media (max-width:900px){
+  .menu-toggle{ display:inline-flex; }
+  .nav-menu{ display:none; position:absolute; inset-inline:0; top:100%; background:var(--card); flex-direction:column; align-items:stretch; padding:1rem 4%; border-bottom:1px solid var(--border); box-shadow:var(--shadow); max-height:75vh; overflow:auto; }
+  .nav-menu.open{ display:flex; }
+  .submenu{ position:static; box-shadow:none; border:0; padding-inline-start:1rem; }
+  .ct-hero-grid,.ct-formgrid,.ct-loc{ grid-template-columns:1fr; gap:2rem; }
+  .ct-hero::before{ width:100%; inset-block-start:auto; height:42%; clip-path:none !important; opacity:.8; }
+  .ct-panel{ margin-bottom:0; }
+  .ct-after-hero{ padding-top:clamp(3rem,6vw,5rem); }
+}
+@media (max-width:640px){
+  .footer-grid{ grid-template-columns:1fr; }
+  .brand-logo img{ height:42px; }
+  .ct-fields{ grid-template-columns:1fr; }
+  .ct-ch{ grid-template-columns:auto 1fr; padding:1rem; }
+  .ct-ch .go{ display:none; }
+  .ct-row{ grid-template-columns:auto 1fr; }
+  .ct-row .ct-copybtn{ grid-column:2; justify-self:start; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">تخطي إلى المحتوى الرئيسي</a>
+
+<!-- رموز SVG المشتركة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 11l7 2.5L12.5 21z"/><path d="M10 13.5L21 3"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14m0 0l-3.5 6M12 14l3.5 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- ============ الترويسة (مشتركة، «تواصل معنا» هي الصفحة النشطة) ============ -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="مرساة — الصفحة الرئيسية" data-i18n-aria="brandAria">
+      <span class="brand-logo" id="brandLogo">
+        <img src="images/logo_mersah.png" alt="شعار مرساة لحاضنات الأعمال والتدريب" data-i18n-alt="logoAlt">
+        <span class="brand-fallback" data-i18n="brand">مرساة</span>
+      </span>
+    </a>
+
+    <nav aria-label="القائمة الرئيسية" data-i18n-aria="navLabel" style="display:contents">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+        <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+        <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+        <li><a href="programs.html" data-i18n="nav_programs">البرامج</a></li>
+        <li><a href="incubator.html" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+        <li><a href="tasks.html" data-i18n="nav_tasks">المهام الدراسية</a></li>
+        <li><a href="contact.html" aria-current="page" data-i18n="nav_contact">تواصل معنا</a></li>
+        <li class="has-sub" id="moreItem">
+          <button type="button" class="nav-more" id="moreBtn" aria-expanded="false" aria-haspopup="true" data-i18n="nav_more">المزيد ▾</button>
+          <ul class="submenu">
+            <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+            <li><a href="team.html" data-i18n="nav_team">فريق العمل</a></li>
+            <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+                        <li><a href="accessibility.html" data-i18n="nav_access">إمكانية الوصول</a></li>
+
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-tools">
+      <button type="button" class="tool-btn theme-btn" id="themeBtn" aria-label="تفعيل الوضع الداكن">
+        <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button type="button" class="tool-btn" id="langBtn" aria-label="تغيير اللغة">
+        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+        <span id="langLabel">English</span>
+      </button>
+      <button type="button" class="tool-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu" data-i18n-aria="menuAria" aria-label="القائمة">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ بداية الصفحة: مركز التواصل ============ -->
+  <section class="ct-hero" aria-labelledby="heroTitle">
+    <div class="container ct-hero-grid">
+      <div class="ct-copy">
+        <span class="ct-label" data-i18n="label">مركز التواصل · Contact Hub</span>
+        <h1 class="ct-title" id="heroTitle"><span data-i18n="hero_a">يسعدنا</span> <span class="l2" data-i18n="hero_b">أن نسمع منك</span></h1>
+        <div class="ct-rule" aria-hidden="true"></div>
+        <p class="ct-lead" data-i18n="hero_lead">سواء كان لديك سؤال عن البرامج أو الحاضنة أو خدمات الطلاب، فريق مرساة يرحّب باستفساراتك.</p>
+        <div class="ct-quick">
+          <a href="tel:+962788088441" dir="ltr"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+962 7 8808 8441</span></a>
+          <a href="mailto:mersahh765@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>mersahh765@gmail.com</span></a>
+        </div>
+      </div>
+
+      <aside class="ct-panel" aria-labelledby="panelTitle">
+        <div class="ct-panel-head"><h2 id="panelTitle" data-i18n="panel_title">معلومات الاتصال</h2><span class="dot" aria-hidden="true"></span></div>
+        <dl class="ct-rows">
+          <div class="ct-row">
+            <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <div><dt data-i18n="k_phone">الهاتف</dt><dd dir="ltr" style="text-align:start"><a href="tel:+962788088441">+962 7 8808 8441</a></dd></div>
+            <button type="button" class="ct-copybtn" data-copy="+962 7 8808 8441" data-i18n-aria="copy_phone" aria-label="نسخ رقم الهاتف"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+          </div>
+          <div class="ct-row">
+            <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <div><dt data-i18n="k_mail">البريد الإلكتروني</dt><dd><a href="mailto:mersahh765@gmail.com">mersahh765@gmail.com</a></dd></div>
+            <button type="button" class="ct-copybtn" data-copy="mersahh765@gmail.com" data-i18n-aria="copy_mail" aria-label="نسخ البريد الإلكتروني"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+          </div>
+          <div class="ct-row">
+            <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <div><dt data-i18n="k_addr">العنوان</dt><dd class="plain" data-i18n="address">شارع الملكة رانيا، عمّان، الأردن</dd></div>
+            <span></span>
+          </div>
+          <div class="ct-row">
+            <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <div><dt data-i18n="k_web">حساب انستغرام </dt><dd dir="ltr" style="text-align:start"><a href="https://www.instagram.com/mersat.jo/" target="_blank" rel="noopener noreferrer">https://www.instagram.com/mersat.jo/</a></dd></div>
+            <span></span>
+          </div>
+          
+        </dl>
+      </aside>
+    </div>
+    <span class="sr-only" id="copyLive" role="status" aria-live="polite"></span>
+  </section>
+
+  <!-- ============ اختر طريقة التواصل ============ -->
+  <section class="ct-after-hero" aria-labelledby="chTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="ch_kicker">طرق التواصل</span>
+        <h2 class="h2" id="chTitle" data-i18n="ch_title">اختر طريقة التواصل المناسبة</h2>
+      </div>
+      <div class="ct-channels">
+        <a class="ct-ch reveal" href="tel:+962788088441">
+          <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+          <span><h3 data-i18n="ch1_t">الاتصال الهاتفي</h3><span class="v">+962 7 8808 8441</span><span class="d" data-i18n="ch1_d">للاستفسار المباشر.</span></span>
+          <svg class="icon go dir" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="ct-ch reveal" href="mailto:mersahh765@gmail.com">
+          <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+          <span><h3 data-i18n="ch2_t">البريد الإلكتروني</h3><span class="v">mersahh765@gmail.com</span><span class="d" data-i18n="ch2_d">لإرسال استفسارك كتابةً.</span></span>
+          <svg class="icon go dir" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="ct-ch reveal" href="https://www.instagram.com/mersat.jo/" target="_blank" rel="noopener noreferrer">
+          <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+          <span><h3 data-i18n="ch3_t">حساب الانستغرام </h3><span class="v">https://www.instagram.com/mersat.jo/</span><span class="d" data-i18n="ch3_d">الموقع الرسمي الحالي للشركة (يفتح في تبويب جديد).</span></span>
+          <svg class="icon go dir" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <div class="ct-ch static reveal">
+          <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+          <span><h3 data-i18n="ch4_t">العنوان</h3><span class="v" style="direction:inherit" data-i18n="address">شارع الملكة رانيا، عمّان، الأردن</span><span class="d" data-i18n="ch4_d">العنوان المنشور على مستوى الشارع والمدينة.</span></span>
+          <span></span>
+        </div>
+                <a class="ct-ch reveal" href="mersatjo.com" target="_blank" rel="noopener noreferrer">
+          <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+          <span><h3 data-i18n="ch3_d">الموقع الالكتروني  </h3><span class="v">mersatjo.com</span><span class="d" data-i18n="ch3_d">الموقع الرسمي الحالي للشركة</span></span>
+          <svg class="icon go dir" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+                        <a class="ct-ch reveal" href="https://www.facebook.com/share/1DkSRC6Hee/" target="_blank" rel="noopener noreferrer">
+          <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+          <span><h3 data-i18n="ch3_u">الموقع الالكتروني  </h3><span class="v">https://www.facebook.com/</span><span class="d" data-i18n="ch3_d">  صفحة الفيسبوك الرسمية </span></span>
+          <svg class="icon go dir" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+
+
+      </div>
+    </div>
+  </section>
+
+<!-- ============ نموذج الاستفسار ============ -->
+  <section class="section-alt" id="form" aria-labelledby="formTitle">
+    <div class="container ct-formgrid">
+      <form class="ct-form reveal in" id="inquiryForm" novalidate aria-labelledby="formTitle">
+        <h2 id="formTitle" data-i18n="form_title">أرسل استفسارك</h2>
+        <p class="ct-notice"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="form_notice">الإرسال المباشر عبر الموقع غير متاح حالياً. عند الضغط على الزر سيُجهَّز استفسارك في تطبيق البريد لديك (أو عبر Gmail) لتقوم بإرساله إلى mersahh765@gmail.com.</span></p>
+        <div class="ct-summary" id="errSummary" role="alert" tabindex="-1"></div>
+        <div class="ct-fields">
+          <div class="ct-field">
+            <label for="fName" data-i18n="f_name">الاسم</label>
+            <input type="text" id="fName" name="name" autocomplete="name" maxlength="80" required aria-describedby="eName">
+            <span class="ct-err" id="eName"></span>
+          </div>
+          <div class="ct-field">
+            <label for="fEmail" data-i18n="f_email">البريد الإلكتروني</label>
+            <input type="email" id="fEmail" name="email" autocomplete="email" dir="ltr" maxlength="120" required aria-describedby="eEmail">
+            <span class="ct-err" id="eEmail"></span>
+          </div>
+          <div class="ct-field">
+            <label for="fPhone"><span data-i18n="f_phone">رقم الهاتف</span> <span class="opt" data-i18n="f_optional">(اختياري)</span></label>
+            <input type="tel" id="fPhone" name="phone" autocomplete="tel" dir="ltr" maxlength="25" aria-describedby="ePhone">
+            <span class="ct-err" id="ePhone"></span>
+          </div>
+          <div class="ct-field">
+            <label for="fTopic" data-i18n="f_topic">موضوع الرسالة</label>
+            <select id="fTopic" name="topic" required aria-describedby="eTopic"></select>
+            <span class="ct-err" id="eTopic"></span>
+          </div>
+          <div class="ct-field full">
+            <label for="fMsg" data-i18n="f_msg">نص الرسالة</label>
+            <textarea id="fMsg" name="message" maxlength="2000" required aria-describedby="eMsg"></textarea>
+            <span class="ct-err" id="eMsg"></span>
+          </div>
+        </div>
+        <div class="ct-actions">
+          <button type="submit" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span data-i18n="f_submit">إرسال عبر البريد الإلكتروني</span></button>
+        </div>
+        <div class="ct-status" id="statusBox" role="status" aria-live="polite"></div>
+      </form>
+
+      <aside class="ct-side reveal in" aria-labelledby="sideTitle">
+        <h3 id="sideTitle" data-i18n="side_title">كيف يعمل النموذج؟</h3>
+        <ol>
+          <li><span><strong data-i18n="s1_t">املأ الحقول</strong><span data-i18n="s1_d">أدخل بياناتك واكتب استفسارك.</span></span></li>
+          <li><span><strong data-i18n="s2_t">جهّز الرسالة</strong><span data-i18n="s2_d">اضغط الزر لفتح تطبيق البريد أو Gmail برسالة جاهزة.</span></span></li>
+          <li><span><strong data-i18n="s3_t">أرسلها من بريدك</strong><span data-i18n="s3_d">لا تُرسل الرسالة إلا حين تضغط «إرسال» في بريدك إلى mersahh765@gmail.com.</span></span></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+  <!-- ============ موقعنا ============ -->
+  <section aria-labelledby="locTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="loc_kicker">الموقع</span>
+        <h2 class="h2" id="locTitle" data-i18n="loc_title">موقعنا</h2>
+      </div>
+      <div class="ct-loc reveal">
+        <div class="ct-loc-art" aria-hidden="true"><span class="ct-pin"><svg class="icon"><use href="#i-pin"/></svg></span></div>
+        <div class="ct-loc-body">
+          <address data-i18n="address">شارع الملكة رانيا، عمّان، الأردن</address>
+          <p data-i18n="loc_note">اضغط على الزر أدناه لفتح موقع الشركة على خرائط جوجل.</p>
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/cbyQqdnoUTzNfDMVA" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span>افتح الموقع على خرائط جوجل</span>
+          </a>
+        </div>
+      </div>
+    </div>
+<!-- ============ قسم الانتشار الإقليمي (معزول عن الهيدر وشريط المهام) ============ -->
+<style>
+/* ==========================================================
+   MERSAH — Regional Expansion Section
+   منظم ومعزول: كل الأنماط محصورة داخل .mersah-region
+   ========================================================== */
+.mersah-region{
+  --mr-blue:#075A91;
+  --mr-green:#159B65;
+  --mr-turq:#35B8B0;
+  --mr-light-blue:#EAF5FC;
+  --mr-light-green:#F0F8F3;
+  --mr-text:#263746;
+  --mr-muted:#566776;
+  --mr-border:#d4e4ee;
+  --mr-card:#FFFFFF;
+  --mr-bg:#FFFFFF;
+  --mr-radius:20px;
+  --mr-shadow:0 6px 22px rgba(7,90,145,.09);
+  --mr-shadow-hover:0 14px 34px rgba(7,90,145,.18);
+  --mr-font-head:'Cairo',sans-serif;
+  --mr-font-body:'IBM Plex Sans Arabic',sans-serif;
+
+  padding:clamp(2.5rem,6vw,4.5rem) 0;
+  background:linear-gradient(180deg,var(--mr-bg) 0%,var(--mr-light-blue) 100%);
+  font-family:var(--mr-font-body);
+  color:var(--mr-text);
+  direction:rtl;
+}
+
+html[data-theme="dark"] .mersah-region{
+  --mr-light-blue:#0f2a3d;
+  --mr-light-green:#0f2b22;
+  --mr-text:#e5eef5;
+  --mr-muted:#a8bbc9;
+  --mr-border:#25445a;
+  --mr-card:#112b3d;
+  --mr-bg:#0a1a26;
+  --mr-shadow:0 6px 22px rgba(0,0,0,.35);
+  --mr-shadow-hover:0 14px 34px rgba(0,0,0,.5);
+  background:linear-gradient(180deg,var(--mr-bg) 0%,#0d2333 100%);
+}
+
+.mersah-region__container{
+  width:min(1180px,92%);
+  margin-inline:auto;
+}
+
+/* ---------- الترويسة ---------- */
+.mersah-region__head{
+  text-align:center;
+  max-width:760px;
+  margin:0 auto 2.4rem;
+}
+.mersah-region__badge{
+  display:inline-block;
+  background:var(--mr-card);
+  border:1px solid var(--mr-border);
+  color:var(--mr-green);
+  font-weight:700;
+  font-size:.88rem;
+  padding:.35rem 1.1rem;
+  border-radius:999px;
+  margin-bottom:.9rem;
+  box-shadow:var(--mr-shadow);
+}
+.mersah-region__title{
+  font-family:var(--mr-font-head);
+  font-size:clamp(1.5rem,3vw,2.1rem);
+  font-weight:800;
+  color:var(--mr-blue);
+  margin:0 0 .5rem;
+  line-height:1.35;
+}
+html[data-theme="dark"] .mersah-region__title{ color:#7cc7f2; }
+.mersah-region__desc{
+  color:var(--mr-muted);
+  font-size:1.02rem;
+  margin:0;
+  line-height:1.75;
+}
+
+/* ---------- الشبكة ---------- */
+.mersah-region__grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.3rem;
+  margin-bottom:2rem;
+}
+
+/* ---------- البطاقة ---------- */
+.mersah-region__card{
+  position:relative;
+  background:var(--mr-card);
+  border:1.5px solid var(--mr-border);
+  border-radius:var(--mr-radius);
+  padding:1.5rem 1.3rem 1.4rem;
+  box-shadow:var(--mr-shadow);
+  cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease,
+             border-color .25s ease, background .25s ease;
+  outline:none;
+  overflow:hidden;
+}
+.mersah-region__card::before{
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  top:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--mr-blue),var(--mr-green),var(--mr-turq));
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.mersah-region__card:hover,
+.mersah-region__card:focus-visible,
+.mersah-region__card.is-active{
+  transform:translateY(-6px);
+  box-shadow:var(--mr-shadow-hover);
+  border-color:var(--mr-turq);
+}
+.mersah-region__card:hover::before,
+.mersah-region__card:focus-visible::before,
+.mersah-region__card.is-active::before{
+  opacity:1;
+}
+.mersah-region__card:focus-visible{
+  outline:3px solid var(--mr-turq);
+  outline-offset:3px;
+}
+
+/* رمز الدولة */
+.mersah-region__code{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:52px;
+  height:32px;
+  padding:0 .8rem;
+  border-radius:999px;
+  background:var(--mr-light-blue);
+  color:var(--mr-blue);
+  font-family:'Inter',sans-serif;
+  font-weight:800;
+  font-size:.82rem;
+  letter-spacing:.04em;
+  margin-bottom:.9rem;
+  border:1px solid var(--mr-border);
+}
+.mersah-region__card:nth-child(even) .mersah-region__code{
+  background:var(--mr-light-green);
+  color:var(--mr-green);
+  border-color:rgba(21,155,101,.25);
+}
+
+.mersah-region__country{
+  font-family:var(--mr-font-head);
+  font-size:1.08rem;
+  font-weight:800;
+  color:var(--mr-blue);
+  margin:0 0 .35rem;
+  line-height:1.4;
+}
+html[data-theme="dark"] .mersah-region__country{ color:#7cc7f2; }
+
+.mersah-region__city{
+  font-size:.88rem;
+  font-weight:600;
+  color:var(--mr-green);
+  margin-bottom:.6rem;
+}
+
+.mersah-region__text{
+  font-size:.92rem;
+  color:var(--mr-muted);
+  line-height:1.7;
+  margin:0;
+}
+
+/* ---------- لوحة التفاصيل ---------- */
+.mersah-region__detail{
+  background:var(--mr-card);
+  border:1.5px solid var(--mr-border);
+  border-radius:var(--mr-radius);
+  box-shadow:var(--mr-shadow);
+  padding:1.4rem 1.6rem;
+  min-height:0;
+  transition:all .3s ease;
+  display:none;
+}
+.mersah-region__detail.is-open{ display:block; animation:fadeInRegion .35s ease both; }
+
+.mersah-region__detail-head{
+  display:flex;
+  align-items:center;
+  gap:.85rem;
+  padding-bottom:.9rem;
+  margin-bottom:.9rem;
+  border-bottom:2px dashed var(--mr-border);
+  flex-wrap:wrap;
+}
+.mersah-region__detail-flag{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:46px;
+  height:30px;
+  padding:0 .7rem;
+  border-radius:8px;
+  background:var(--mr-blue);
+  color:#fff;
+  font-family:'Inter',sans-serif;
+  font-weight:800;
+  font-size:.78rem;
+}
+.mersah-region__detail-title{
+  font-family:var(--mr-font-head);
+  font-size:1.1rem;
+  font-weight:800;
+  color:var(--mr-blue);
+  margin:0;
+}
+html[data-theme="dark"] .mersah-region__detail-title{ color:#7cc7f2; }
+.mersah-region__detail-sub{
+  font-size:.86rem;
+  color:var(--mr-green);
+  font-weight:600;
+  margin-inline-start:auto;
+}
+.mersah-region__detail-body{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1rem;
+}
+.mersah-region__detail-item{
+  background:var(--mr-light-blue);
+  border-radius:12px;
+  padding:.9rem 1rem;
+  border:1px solid var(--mr-border);
+}
+.mersah-region__detail-item:nth-child(even){
+  background:var(--mr-light-green);
+}
+.mersah-region__detail-item h4{
+  font-family:var(--mr-font-head);
+  font-size:.92rem;
+  font-weight:700;
+  color:var(--mr-blue);
+  margin:0 0 .3rem;
+}
+html[data-theme="dark"] .mersah-region__detail-item h4{ color:#7cc7f2; }
+.mersah-region__detail-item p{
+  font-size:.86rem;
+  color:var(--mr-muted);
+  line-height:1.65;
+  margin:0;
+}
+
+/* ---------- الحركة ---------- */
+@keyframes fadeInRegion{
+  from{ opacity:0; transform:translateY(10px); }
+  to{ opacity:1; transform:none; }
+}
+
+/* ---------- التجاوب ---------- */
+@media (max-width:1060px){
+  .mersah-region__grid{ grid-template-columns:repeat(2,1fr); }
+  .mersah-region__detail-body{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:640px){
+  .mersah-region__grid{ grid-template-columns:1fr; }
+  .mersah-region__detail-body{ grid-template-columns:1fr; }
+  .mersah-region__detail-sub{ margin-inline-start:0; }
+}
+
+/* ---------- تقليل الحركة ---------- */
+@media (prefers-reduced-motion:reduce){
+  .mersah-region__card,
+  .mersah-region__detail{ transition:none; }
+  .mersah-region__detail.is-open{ animation:none; }
+}
+</style>
+
+<!-- ============ قسم الانتشار الإقليمي (معزول عن الهيدر وشريط المهام) ============ -->
+<style>
+/* ==========================================================
+   MERSAH — Regional Expansion Section (i18n Ready)
+   ========================================================== */
+.mersah-region{
+  --mr-blue:#075A91;
+  --mr-green:#159B65;
+  --mr-turq:#35B8B0;
+  --mr-light-blue:#EAF5FC;
+  --mr-light-green:#F0F8F3;
+  --mr-text:#263746;
+  --mr-muted:#566776;
+  --mr-border:#d4e4ee;
+  --mr-card:#FFFFFF;
+  --mr-bg:#FFFFFF;
+  --mr-radius:20px;
+  --mr-shadow:0 6px 22px rgba(7,90,145,.09);
+  --mr-shadow-hover:0 14px 34px rgba(7,90,145,.18);
+  --mr-font-head:'Cairo',sans-serif;
+  --mr-font-body:'IBM Plex Sans Arabic',sans-serif;
+
+  padding:clamp(2.5rem,6vw,4.5rem) 0;
+  background:linear-gradient(180deg,var(--mr-bg) 0%,var(--mr-light-blue) 100%);
+  font-family:var(--mr-font-body);
+  color:var(--mr-text);
+  direction:rtl;
+}
+html[lang="en"] .mersah-region{
+  direction:ltr;
+  --mr-font-head:'Inter',sans-serif;
+  --mr-font-body:'Inter',sans-serif;
+}
+
+html[data-theme="dark"] .mersah-region{
+  --mr-light-blue:#0f2a3d;
+  --mr-light-green:#0f2b22;
+  --mr-text:#e5eef5;
+  --mr-muted:#a8bbc9;
+  --mr-border:#25445a;
+  --mr-card:#112b3d;
+  --mr-bg:#0a1a26;
+  --mr-shadow:0 6px 22px rgba(0,0,0,.35);
+  --mr-shadow-hover:0 14px 34px rgba(0,0,0,.5);
+  background:linear-gradient(180deg,var(--mr-bg) 0%,#0d2333 100%);
+}
+
+.mersah-region__container{
+  width:min(1180px,92%);
+  margin-inline:auto;
+}
+
+/* ---------- الترويسة ---------- */
+.mersah-region__head{
+  text-align:center;
+  max-width:760px;
+  margin:0 auto 2.4rem;
+}
+.mersah-region__badge{
+  display:inline-block;
+  background:var(--mr-card);
+  border:1px solid var(--mr-border);
+  color:var(--mr-green);
+  font-weight:700;
+  font-size:.88rem;
+  padding:.35rem 1.1rem;
+  border-radius:999px;
+  margin-bottom:.9rem;
+  box-shadow:var(--mr-shadow);
+}
+.mersah-region__title{
+  font-family:var(--mr-font-head);
+  font-size:clamp(1.5rem,3vw,2.1rem);
+  font-weight:800;
+  color:var(--mr-blue);
+  margin:0 0 .5rem;
+  line-height:1.35;
+}
+html[data-theme="dark"] .mersah-region__title{ color:#7cc7f2; }
+.mersah-region__desc{
+  color:var(--mr-muted);
+  font-size:1.02rem;
+  margin:0;
+  line-height:1.75;
+}
+
+/* ---------- الشبكة ---------- */
+.mersah-region__grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.3rem;
+  margin-bottom:2rem;
+}
+
+/* ---------- البطاقة ---------- */
+.mersah-region__card{
+  position:relative;
+  background:var(--mr-card);
+  border:1.5px solid var(--mr-border);
+  border-radius:var(--mr-radius);
+  padding:1.5rem 1.3rem 1.4rem;
+  box-shadow:var(--mr-shadow);
+  cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease,
+             border-color .25s ease, background .25s ease;
+  outline:none;
+  overflow:hidden;
+}
+.mersah-region__card::before{
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  top:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--mr-blue),var(--mr-green),var(--mr-turq));
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.mersah-region__card:hover,
+.mersah-region__card:focus-visible,
+.mersah-region__card.is-active{
+  transform:translateY(-6px);
+  box-shadow:var(--mr-shadow-hover);
+  border-color:var(--mr-turq);
+}
+.mersah-region__card:hover::before,
+.mersah-region__card:focus-visible::before,
+.mersah-region__card.is-active::before{
+  opacity:1;
+}
+.mersah-region__card:focus-visible{
+  outline:3px solid var(--mr-turq);
+  outline-offset:3px;
+}
+
+.mersah-region__code{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:52px;
+  height:32px;
+  padding:0 .8rem;
+  border-radius:999px;
+  background:var(--mr-light-blue);
+  color:var(--mr-blue);
+  font-family:'Inter',sans-serif;
+  font-weight:800;
+  font-size:.82rem;
+  letter-spacing:.04em;
+  margin-bottom:.9rem;
+  border:1px solid var(--mr-border);
+}
+.mersah-region__card:nth-child(even) .mersah-region__code{
+  background:var(--mr-light-green);
+  color:var(--mr-green);
+  border-color:rgba(21,155,101,.25);
+}
+
+.mersah-region__country{
+  font-family:var(--mr-font-head);
+  font-size:1.08rem;
+  font-weight:800;
+  color:var(--mr-blue);
+  margin:0 0 .35rem;
+  line-height:1.4;
+}
+html[data-theme="dark"] .mersah-region__country{ color:#7cc7f2; }
+
+.mersah-region__city{
+  font-size:.88rem;
+  font-weight:600;
+  color:var(--mr-green);
+  margin-bottom:.6rem;
+}
+
+.mersah-region__text{
+  font-size:.92rem;
+  color:var(--mr-muted);
+  line-height:1.7;
+  margin:0;
+}
+
+/* ---------- لوحة التفاصيل ---------- */
+.mersah-region__detail{
+  background:var(--mr-card);
+  border:1.5px solid var(--mr-border);
+  border-radius:var(--mr-radius);
+  box-shadow:var(--mr-shadow);
+  padding:1.4rem 1.6rem;
+  min-height:0;
+  transition:all .3s ease;
+  display:none;
+}
+.mersah-region__detail.is-open{ display:block; animation:fadeInRegion .35s ease both; }
+
+.mersah-region__detail-head{
+  display:flex;
+  align-items:center;
+  gap:.85rem;
+  padding-bottom:.9rem;
+  margin-bottom:.9rem;
+  border-bottom:2px dashed var(--mr-border);
+  flex-wrap:wrap;
+}
+.mersah-region__detail-flag{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:46px;
+  height:30px;
+  padding:0 .7rem;
+  border-radius:8px;
+  background:var(--mr-blue);
+  color:#fff;
+  font-family:'Inter',sans-serif;
+  font-weight:800;
+  font-size:.78rem;
+}
+.mersah-region__detail-title{
+  font-family:var(--mr-font-head);
+  font-size:1.1rem;
+  font-weight:800;
+  color:var(--mr-blue);
+  margin:0;
+}
+html[data-theme="dark"] .mersah-region__detail-title{ color:#7cc7f2; }
+.mersah-region__detail-sub{
+  font-size:.86rem;
+  color:var(--mr-green);
+  font-weight:600;
+  margin-inline-start:auto;
+}
+.mersah-region__detail-body{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1rem;
+}
+.mersah-region__detail-item{
+  background:var(--mr-light-blue);
+  border-radius:12px;
+  padding:.9rem 1rem;
+  border:1px solid var(--mr-border);
+}
+.mersah-region__detail-item:nth-child(even){
+  background:var(--mr-light-green);
+}
+.mersah-region__detail-item h4{
+  font-family:var(--mr-font-head);
+  font-size:.92rem;
+  font-weight:700;
+  color:var(--mr-blue);
+  margin:0 0 .3rem;
+}
+html[data-theme="dark"] .mersah-region__detail-item h4{ color:#7cc7f2; }
+.mersah-region__detail-item p{
+  font-size:.86rem;
+  color:var(--mr-muted);
+  line-height:1.65;
+  margin:0;
+}
+
+/* ---------- الحركة ---------- */
+@keyframes fadeInRegion{
+  from{ opacity:0; transform:translateY(10px); }
+  to{ opacity:1; transform:none; }
+}
+
+/* ---------- التجاوب ---------- */
+@media (max-width:1060px){
+  .mersah-region__grid{ grid-template-columns:repeat(2,1fr); }
+  .mersah-region__detail-body{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:640px){
+  .mersah-region__grid{ grid-template-columns:1fr; }
+  .mersah-region__detail-body{ grid-template-columns:1fr; }
+  .mersah-region__detail-sub{ margin-inline-start:0; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .mersah-region__card,
+  .mersah-region__detail{ transition:none; }
+  .mersah-region__detail.is-open{ animation:none; }
+}
+</style>
+
+<section class="mersah-region" aria-labelledby="mersahRegionTitle">
+  <div class="mersah-region__container">
+    <div class="mersah-region__head">
+      <span class="mersah-region__badge" data-i18n="region_badge">الانتشار الإقليمي</span>
+      <h2 class="mersah-region__title" id="mersahRegionTitle" data-i18n="region_title">شبكة مكاتب وحاضنات مرساة الإقليمية</h2>
+      <p class="mersah-region__desc" data-i18n="region_desc">
+        نربط رواد الأعمال في أربعة أقطار عربية رئيسية لتسهيل التبادل المعرفي والاستثماري
+      </p>
+    </div>
+
+    <div class="mersah-region__grid" id="mersahRegionGrid">
+      <!-- SY -->
+      <article class="mersah-region__card" tabindex="0" role="button" aria-expanded="false" aria-controls="mersahRegionDetail" data-country="sy">
+        <div class="mersah-region__code">SY</div>
+        <h3 class="mersah-region__country" data-i18n="sy_country">الجمهورية العربية السورية</h3>
+        <div class="mersah-region__city" data-i18n="sy_city">دمشق — برامج التأهيل</div>
+        <p class="mersah-region__text" data-i18n="sy_text">
+          برامج بناء القدرات والمهارات التخصصية، ومساندة المشاريع الحرفية والريادية الصاعدة.
+        </p>
+      </article>
+
+      <!-- EG -->
+      <article class="mersah-region__card" tabindex="0" role="button" aria-expanded="false" aria-controls="mersahRegionDetail" data-country="eg">
+        <div class="mersah-region__code">EG</div>
+        <h3 class="mersah-region__country" data-i18n="eg_country">جمهورية مصر العربية</h3>
+        <div class="mersah-region__city" data-i18n="eg_city">القاهرة — مركز الأعمال</div>
+        <p class="mersah-region__text" data-i18n="eg_text">
+          ملتقى الاستشارات الإدارية الكبرى، حاضنات الاقتصاد الأخضر، وربط المشاريع برؤوس الأموال الجريئة.
+        </p>
+      </article>
+
+      <!-- IQ -->
+      <article class="mersah-region__card" tabindex="0" role="button" aria-expanded="false" aria-controls="mersahRegionDetail" data-country="iq">
+        <div class="mersah-region__code">IQ</div>
+        <h3 class="mersah-region__country" data-i18n="iq_country">جمهورية العراق</h3>
+        <div class="mersah-region__city" data-i18n="iq_city">بغداد &amp; أربيل</div>
+        <p class="mersah-region__text" data-i18n="iq_text">
+          مراكز التدريب المهني المتقدم، مسرعات الأعمال التقنية، وبرامج تمكين الكفاءات الوطنية.
+        </p>
+      </article>
+
+      <!-- JO -->
+      <article class="mersah-region__card" tabindex="0" role="button" aria-expanded="false" aria-controls="mersahRegionDetail" data-country="jo">
+        <div class="mersah-region__code">JO</div>
+        <h3 class="mersah-region__country" data-i18n="jo_country">المملكة الأردنية الهاشمية</h3>
+        <div class="mersah-region__city" data-i18n="jo_city">عمّان — الإدارة الإقليمية</div>
+        <p class="mersah-region__text" data-i18n="jo_text">
+          المقر الاستراتيجي لبرامج الاعتماد، إدارة الحاضنات، وتطوير الشراكات الاستثمارية الدولية.
+        </p>
+      </article>
+    </div>
+
+    <div class="mersah-region__detail" id="mersahRegionDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<script>
+/* ==========================================================
+   MERSAH — Regional Expansion (i18n + تفاعل)
+   ========================================================== */
+(function(){
+  'use strict';
+
+  var DATA = {
+    sy: {
+      code:'SY',
+      country:{ ar:'الجمهورية العربية السورية', en:'Syrian Arab Republic' },
+      city:{ ar:'دمشق — برامج التأهيل', en:'Damascus — Training Programs' },
+      details:[
+        { title:{ ar:'التدريب والتأهيل', en:'Training & Qualification' },
+          text:{ ar:'برامج بناء القدرات والمهارات التخصصية في الإدارة والتقنية والريادة.', en:'Capacity-building programs and specialized skills in management, technology, and entrepreneurship.' }},
+        { title:{ ar:'دعم المشاريع الحرفية', en:'Supporting Craft Projects' },
+          text:{ ar:'مساندة المشاريع الحرفية والريادية الصاعدة لتعزيز الاستدامة المحلية.', en:'Supporting emerging craft and entrepreneurial projects to enhance local sustainability.' }},
+        { title:{ ar:'الشراكات المحلية', en:'Local Partnerships' },
+          text:{ ar:'ربط الخريجين بالفرص التدريبية والاستثمارية داخل السوق السوري.', en:'Connecting graduates with training and investment opportunities within the Syrian market.' }}
+      ]
+    },
+    eg: {
+      code:'EG',
+      country:{ ar:'جمهورية مصر العربية', en:'Arab Republic of Egypt' },
+      city:{ ar:'القاهرة — مركز الأعمال', en:'Cairo — Business Hub' },
+      details:[
+        { title:{ ar:'الاستشارات الإدارية', en:'Management Consultancy' },
+          text:{ ar:'ملتقى الاستشارات الإدارية الكبرى وربط المشاريع برؤوس الأموال الجريئة.', en:'A major hub for management consultancy and connecting projects with venture capital.' }},
+        { title:{ ar:'حاضنات الاقتصاد الأخضر', en:'Green Economy Incubators' },
+          text:{ ar:'دعم المشاريع الصديقة للبيئة والحلول المستدامة في الاقتصاد الأخضر.', en:'Supporting eco-friendly projects and sustainable solutions in the green economy.' }},
+        { title:{ ar:'التمويل والاستثمار', en:'Finance & Investment' },
+          text:{ ar:'تسهيل وصول الشركات الناشئة إلى المستثمرين وبرامج التمويل الإقليمية.', en:'Facilitating startups’ access to investors and regional funding programs.' }}
+      ]
+    },
+    iq: {
+      code:'IQ',
+      country:{ ar:'جمهورية العراق', en:'Republic of Iraq' },
+      city:{ ar:'بغداد & أربيل', en:'Baghdad & Erbil' },
+      details:[
+        { title:{ ar:'التدريب المهني المتقدم', en:'Advanced Vocational Training' },
+          text:{ ar:'مراكز تدريب متخصصة في المهن التقنية والإدارية الحديثة.', en:'Specialized training centers in modern technical and administrative professions.' }},
+        { title:{ ar:'مسرعات الأعمال التقنية', en:'Tech Business Accelerators' },
+          text:{ ar:'تسريع نمو الشركات التقنية الناشئة وربطها بالأسواق الإقليمية.', en:'Accelerating the growth of tech startups and connecting them to regional markets.' }},
+        { title:{ ar:'تمكين الكفاءات', en:'Talent Empowerment' },
+          text:{ ar:'برامج لتمكين الكفاءات الوطنية وإعدادها لسوق العمل الحر.', en:'Programs to empower national talent and prepare them for the freelance market.' }}
+      ]
+    },
+    jo: {
+      code:'JO',
+      country:{ ar:'المملكة الأردنية الهاشمية', en:'Hashemite Kingdom of Jordan' },
+      city:{ ar:'عمّان — الإدارة الإقليمية', en:'Amman — Regional HQ' },
+      details:[
+        { title:{ ar:'برامج الاعتماد', en:'Accreditation Programs' },
+          text:{ ar:'المقر الاستراتيجي لبرامج الاعتماد الأكاديمي والمهني.', en:'The strategic headquarters for academic and professional accreditation programs.' }},
+        { title:{ ar:'إدارة الحاضنات', en:'Incubator Management' },
+          text:{ ar:'إدارة الحاضنات ومسرعات الأعمال على المستوى الإقليمي.', en:'Managing incubators and business accelerators at the regional level.' }},
+        { title:{ ar:'الشراكات الدولية', en:'International Partnerships' },
+          text:{ ar:'تطوير الشراكات الاستثمارية الدولية وربط الأسواق العربية.', en:'Developing international investment partnerships and linking Arab markets.' }}
+      ]
+    }
+  };
+
+  var I18N = {
+    ar: {
+      region_badge:'الانتشار الإقليمي',
+      region_title:'شبكة مكاتب وحاضنات مرساة الإقليمية',
+      region_desc:'نربط رواد الأعمال في أربعة أقطار عربية رئيسية لتسهيل التبادل المعرفي والاستثماري',
+      sy_country:'الجمهورية العربية السورية',
+      sy_city:'دمشق — برامج التأهيل',
+      sy_text:'برامج بناء القدرات والمهارات التخصصية، ومساندة المشاريع الحرفية والريادية الصاعدة.',
+      eg_country:'جمهورية مصر العربية',
+      eg_city:'القاهرة — مركز الأعمال',
+      eg_text:'ملتقى الاستشارات الإدارية الكبرى، حاضنات الاقتصاد الأخضر، وربط المشاريع برؤوس الأموال الجريئة.',
+      iq_country:'جمهورية العراق',
+      iq_city:'بغداد & أربيل',
+      iq_text:'مراكز التدريب المهني المتقدم، مسرعات الأعمال التقنية، وبرامج تمكين الكفاءات الوطنية.',
+      jo_country:'المملكة الأردنية الهاشمية',
+      jo_city:'عمّان — الإدارة الإقليمية',
+      jo_text:'المقر الاستراتيجي لبرامج الاعتماد، إدارة الحاضنات، وتطوير الشراكات الاستثمارية الدولية.'
+    },
+    en: {
+      region_badge:'Regional Expansion',
+      region_title:'Mersah Regional Offices & Incubators Network',
+      region_desc:'We connect entrepreneurs across four major Arab countries to facilitate knowledge and investment exchange.',
+      sy_country:'Syrian Arab Republic',
+      sy_city:'Damascus — Training Programs',
+      sy_text:'Capacity-building programs and specialized skills, alongside support for emerging craft and entrepreneurial projects.',
+      eg_country:'Arab Republic of Egypt',
+      eg_city:'Cairo — Business Hub',
+      eg_text:'A major hub for management consultancy, green economy incubators, and connecting projects with venture capital.',
+      iq_country:'Republic of Iraq',
+      iq_city:'Baghdad & Erbil',
+      iq_text:'Advanced vocational training centers, tech business accelerators, and national talent empowerment programs.',
+      jo_country:'Hashemite Kingdom of Jordan',
+      jo_city:'Amman — Regional HQ',
+      jo_text:'The strategic headquarters for accreditation programs, incubator management, and international investment partnerships.'
+    }
+  };
+
+  function getLang(){ return document.documentElement.lang === 'en' ? 'en' : 'ar'; }
+
+  function applyI18n(lang){
+    var dict = I18N[lang] || I18N.ar;
+    document.querySelectorAll('.mersah-region [data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if(dict[key] != null) el.textContent = dict[key];
+    });
+  }
+
+  var grid = document.getElementById('mersahRegionGrid');
+  var detail = document.getElementById('mersahRegionDetail');
+  if(!grid || !detail) return;
+
+  var activeCountry = null;
+
+  function buildDetail(country, lang){
+    var d = DATA[country];
+    if(!d) return '';
+
+    var items = d.details.map(function(item){
+      var title = (item.title && item.title[lang]) ? item.title[lang] : item.title.ar;
+      var text  = (item.text  && item.text[lang])  ? item.text[lang]  : item.text.ar;
+      return '<div class="mersah-region__detail-item">' +
+               '<h4>' + title + '</h4>' +
+               '<p>' + text + '</p>' +
+             '</div>';
+    }).join('');
+
+    var countryTxt = (d.country && d.country[lang]) ? d.country[lang] : d.country.ar;
+    var cityTxt    = (d.city && d.city[lang])       ? d.city[lang]    : d.city.ar;
+
+    return '' +
+      '<div class="mersah-region__detail-head">' +
+        '<span class="mersah-region__detail-flag">' + d.code + '</span>' +
+        '<h3 class="mersah-region__detail-title">' + countryTxt + '</h3>' +
+        '<span class="mersah-region__detail-sub">' + cityTxt + '</span>' +
+      '</div>' +
+      '<div class="mersah-region__detail-body">' + items + '</div>';
+  }
+
+  function clearActive(){
+    grid.querySelectorAll('.mersah-region__card').forEach(function(card){
+      card.classList.remove('is-active');
+      card.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function activate(card){
+    var country = card.getAttribute('data-country');
+    if(!country) return;
+
+    if(activeCountry === country){
+      activeCountry = null;
+      clearActive();
+      detail.classList.remove('is-open');
+      detail.innerHTML = '';
+      return;
+    }
+
+    activeCountry = country;
+    clearActive();
+    card.classList.add('is-active');
+    card.setAttribute('aria-expanded', 'true');
+    detail.innerHTML = buildDetail(country, getLang());
+    detail.classList.add('is-open');
+  }
+
+  grid.addEventListener('click', function(e){
+    var card = e.target.closest('.mersah-region__card');
+    if(!card) return;
+    activate(card);
+  });
+
+  grid.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest('.mersah-region__card');
+    if(!card) return;
+    e.preventDefault();
+    activate(card);
+  });
+
+  /* تطبيق اللغة الحالية + إعادة بناء التفاصيل المفتوحة */
+  applyI18n(getLang());
+
+  new MutationObserver(function(mutations){
+    mutations.forEach(function(m){
+      if(m.attributeName === 'lang'){
+        var lang = getLang();
+        applyI18n(lang);
+        if(activeCountry && detail.classList.contains('is-open')){
+          detail.innerHTML = buildDetail(activeCountry, lang);
+        }
+      }
+    });
+  }).observe(document.documentElement, { attributes:true });
+})();
+</script>
+<script>
+/* ==========================================================
+   MERSAH — Regional Expansion Behavior
+   - عرض تفاصيل الدولة عند النقر أو Enter
+   - إغلاق عند النقر على نفس البطاقة
+   - يعمل مع الوضع الداكن وعدم كسر أي شيء
+   ========================================================== */
+(function(){
+  'use strict';
+
+  var DATA = {
+    sy: {
+      code: 'SY',
+      country: 'الجمهورية العربية السورية',
+      city: 'دمشق — برامج التأهيل',
+      details: [
+        { title: 'التدريب والتأهيل', text: 'برامج بناء القدرات والمهارات التخصصية في الإدارة والتقنية والريادة.' },
+        { title: 'دعم المشاريع الحرفية', text: 'مساندة المشاريع الحرفية والريادية الصاعدة لتعزيز الاستدامة المحلية.' },
+        { title: 'الشراكات المحلية', text: 'ربط الخريجين بالفرص التدريبية والاستثمارية داخل السوق السوري.' }
+      ]
+    },
+    eg: {
+      code: 'EG',
+      country: 'جمهورية مصر العربية',
+      city: 'القاهرة — مركز الأعمال',
+      details: [
+        { title: 'الاستشارات الإدارية', text: 'ملتقى الاستشارات الإدارية الكبرى وربط المشاريع برؤوس الأموال الجريئة.' },
+        { title: 'حاضنات الاقتصاد الأخضر', text: 'دعم المشاريع الصديقة للبيئة والحلول المستدامة في الاقتصاد الأخضر.' },
+        { title: 'التمويل والاستثمار', text: 'تسهيل وصول الشركات الناشئة إلى المستثمرين وبرامج التمويل الإقليمية.' }
+      ]
+    },
+    iq: {
+      code: 'IQ',
+      country: 'جمهورية العراق',
+      city: 'بغداد & أربيل',
+      details: [
+        { title: 'التدريب المهني المتقدم', text: 'مراكز تدريب متخصصة في المهن التقنية والإدارية الحديثة.' },
+        { title: 'مسرعات الأعمال التقنية', text: 'تسريع نمو الشركات التقنية الناشئة وربطها بالأسواق الإقليمية.' },
+        { title: 'تمكين الكفاءات', text: 'برامج لتمكين الكفاءات الوطنية وإعدادها لسوق العمل الحر.' }
+      ]
+    },
+    jo: {
+      code: 'JO',
+      country: 'المملكة الأردنية الهاشمية',
+      city: 'عمّان — الإدارة الإقليمية',
+      details: [
+        { title: 'برامج الاعتماد', text: 'المقر الاستراتيجي لبرامج الاعتماد الأكاديمي والمهني.' },
+        { title: 'إدارة الحاضنات', text: 'إدارة الحاضنات ومسرعات الأعمال على المستوى الإقليمي.' },
+        { title: 'الشراكات الدولية', text: 'تطوير الشراكات الاستثمارية الدولية وربط الأسواق العربية.' }
+      ]
+    }
+  };
+
+  var grid = document.getElementById('mersahRegionGrid');
+  var detail = document.getElementById('mersahRegionDetail');
+  if(!grid || !detail) return;
+
+  var activeCountry = null;
+
+  function buildDetail(country){
+    var d = DATA[country];
+    if(!d) return '';
+
+    var items = d.details.map(function(item){
+      return '<div class="mersah-region__detail-item">' +
+               '<h4>' + item.title + '</h4>' +
+               '<p>' + item.text + '</p>' +
+             '</div>';
+    }).join('');
+
+    return '' +
+      '<div class="mersah-region__detail-head">' +
+        '<span class="mersah-region__detail-flag">' + d.code + '</span>' +
+        '<h3 class="mersah-region__detail-title">' + d.country + '</h3>' +
+        '<span class="mersah-region__detail-sub">' + d.city + '</span>' +
+      '</div>' +
+      '<div class="mersah-region__detail-body">' + items + '</div>';
+  }
+
+  function clearActive(){
+    grid.querySelectorAll('.mersah-region__card').forEach(function(card){
+      card.classList.remove('is-active');
+      card.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function activate(card){
+    var country = card.getAttribute('data-country');
+    if(!country) return;
+
+    // نفس البطاقة → إغلاق
+    if(activeCountry === country){
+      activeCountry = null;
+      clearActive();
+      detail.classList.remove('is-open');
+      detail.innerHTML = '';
+      return;
+    }
+
+    activeCountry = country;
+    clearActive();
+    card.classList.add('is-active');
+    card.setAttribute('aria-expanded', 'true');
+    detail.innerHTML = buildDetail(country);
+    detail.classList.add('is-open');
+  }
+
+  // نقر / لوحة مفاتيح
+  grid.addEventListener('click', function(e){
+    var card = e.target.closest('.mersah-region__card');
+    if(!card) return;
+    activate(card);
+  });
+
+  grid.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest('.mersah-region__card');
+    if(!card) return;
+    e.preventDefault();
+    activate(card);
+  });
+})();
+</script>  
+  </section>
+    <!-- ============ أسئلة شائعة ============ -->
+  <section class="section-alt" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="faq_kicker">أسئلة شائعة</span>
+        <h2 class="h2" id="faqTitle" data-i18n="faq_title">أسئلة حول التواصل</h2>
+      </div>
+      <div class="ct-faq reveal">
+        <details><summary data-i18n="q1">كيف يمكنني التواصل مع مرساة؟</summary><p data-i18n="a1">عبر الهاتف +962 7 8808 8441 أو البريد الإلكتروني mersahh765@gmail.com، أو من خلال نموذج الاستفسار في هذه الصفحة.</p></details>
+        <details><summary data-i18n="q2">هل يمكنني إرسال استفسار عبر البريد الإلكتروني؟</summary><p data-i18n="a2">نعم، يمكنك مراسلة mersahh765@gmail.com مباشرة، أو استخدام النموذج الذي يجهّز لك رسالة جاهزة في تطبيق البريد.</p></details>
+        <details><summary data-i18n="q3">أين يقع مقر الشركة؟</summary><p data-i18n="a3">في شارع الملكة رانيا، عمّان، الأردن. لم تُنشر هنا ساعات دوام أو أوقات لاستقبال الزوار؛ تواصل معنا للاستفسار.</p></details>
+        <details><summary data-i18n="q4">كيف يمكنني الاستفسار عن البرامج التدريبية؟</summary><p data-i18n="a4">اختر «البرامج والدبلومات» كموضوع في النموذج، أو تواصل هاتفياً، أو زر صفحة البرامج.</p></details>
+        <details><summary data-i18n="q5">كيف يمكنني الاستفسار عن حاضنة الأعمال؟</summary><p data-i18n="a5">اختر «حاضنة الأعمال» كموضوع في النموذج، أو تواصل معنا مباشرة، أو اطّلع على صفحة حاضنة الأعمال.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ دعوة ختامية ============ -->
+  <section aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta reveal">
+        <h2 id="ctaTitle" data-i18n="cta_title">خطوتك القادمة تبدأ بالتواصل</h2>
+        <p data-i18n="cta_text">تواصل مع فريق مرساة للاستفسار عن الخدمات والبرامج والحاضنة.</p>
+        <div class="row">
+          <a class="btn btn-light" href="#form" data-i18n="cta_btn1">أرسل استفسارك</a>
+          <a class="btn btn-outline" style="color:#fff;border-color:#fff" href="tel:+962788088441" dir="ltr">+962 7 8808 8441</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ التذييل (مشترك) ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</h3>
+        <p data-i18n="foot_about">برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.</p>
+      </div>
+      <div>
+        <h3 data-i18n="foot_links">روابط الموقع</h3>
+        <ul>
+          <li><a href="about.html" data-i18n="nav_about">عن مرساة</a></li>
+          <li><a href="services.html" data-i18n="nav_services">خدمات الطلاب</a></li>
+          <li><a href="programs.html" data-i18n="nav_programs">البرامج</a></li>
+          <li><a href="incubator.html" data-i18n="nav_incubator">حاضنة الأعمال</a></li>
+          <li><a href="methodology.html" data-i18n="nav_methodology">منهجية الاحتضان</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_more">المزيد</h3>
+        <ul>
+          <li><a href="tasks.html" data-i18n="nav_tasks">المهام الدراسية</a></li>
+          <li><a href="team.html" data-i18n="nav_team">فريق العمل</a></li>
+          <li><a href="gallery.html" data-i18n="nav_gallery">معرض الصور</a></li>
+          <li><a href="accessibility.html" data-i18n="nav_access">إمكانية الوصول</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot_contact">معلومات التواصل</h3>
+        <ul class="footer-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="address">شارع الملكة رانيا، عمّان، الأردن</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+962788088441" dir="ltr">+962 7 8808 8441</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:mersahh765@gmail.com">mersahh765@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span><span data-i18n="rights">جميع الحقوق محفوظة</span> © <span id="year"></span> <span data-i18n="brandFull">مرساة لحاضنات الأعمال والتدريب</span></span>
+      <a href="login.html" data-i18n="admin">دخول المسؤول</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ أدوات إمكانية الوصول (مشتركة) ============ -->
+<button type="button" class="a11y-fab" id="a11yFab" aria-expanded="false" aria-controls="a11yPanel" data-i18n-aria="a11yOpen" aria-label="إعدادات إمكانية الوصول">
+  <svg class="icon" aria-hidden="true"><use href="#i-access"/></svg>
+</button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yTitle">
+  <h2 id="a11yTitle" data-i18n="a11y_title">إمكانية الوصول</h2>
+  <div class="a11y-row" role="group" aria-label="حجم الخط" data-i18n-aria="a11y_font">
+    <button type="button" class="tool-btn" id="fontMinus" data-i18n-aria="a11y_smaller" aria-label="تصغير الخط">A−</button>
+    <button type="button" class="tool-btn" id="fontReset" data-i18n="a11y_reset">الافتراضي</button>
+    <button type="button" class="tool-btn" id="fontPlus" data-i18n-aria="a11y_bigger" aria-label="تكبير الخط">A+</button>
+  </div>
+  <div class="a11y-row">
+    <button type="button" class="tool-btn" id="hcBtn" aria-pressed="false" data-i18n="a11y_contrast">تباين مرتفع</button>
+    <button type="button" class="tool-btn" id="rmBtn" aria-pressed="false" data-i18n="a11y_motion">تقليل الحركة</button>
+  </div>
+  <div class="a11y-row">
+    <button type="button" class="tool-btn theme-btn" id="themeBtn2" aria-pressed="false">
+      <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <span id="themeLabel2" data-i18n="a11y_dark">الوضع الداكن</span>
+    </button>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  'use strict';
+
+  var FORM_CONFIG = { mode:'mailto', to:'mersahh765@gmail.com', endpoint:null };
+  var TOPICS = ['general','programs','incubator','students','tasks','other'];
+
+  var I18N = {
+    ar:{
+      pageTitle:'تواصل معنا | مرساة لحاضنات الأعمال والتدريب', skip:'تخطي إلى المحتوى الرئيسي',
+      brand:'مرساة', brandFull:'مرساة لحاضنات الأعمال والتدريب', brandAria:'مرساة — الصفحة الرئيسية',
+      logoAlt:'شعار مرساة لحاضنات الأعمال والتدريب',
+      navLabel:'القائمة الرئيسية', langAria:'تغيير اللغة إلى الإنجليزية', menuAria:'فتح القائمة',
+      themeToDark:'تفعيل الوضع الداكن', themeToLight:'تفعيل الوضع الفاتح',
+      nav_home:'الرئيسية', nav_about:'عن مرساة', nav_services:'خدمات الطلاب', nav_programs:'البرامج',
+      nav_incubator:'حاضنة الأعمال', nav_tasks:'المهام الدراسية', nav_contact:'تواصل معنا', nav_more:'المزيد ▾',
+      nav_methodology:'منهجية الاحتضان', nav_branches:'الفروع الإقليمية', nav_team:'فريق العمل',
+      nav_gallery:'معرض الصور', nav_access:'إمكانية الوصول',
+      label:'مركز التواصل · Contact Hub', hero_a:'يسعدنا', hero_b:'أن نسمع منك',
+      hero_lead:'سواء كان لديك سؤال عن البرامج أو الحاضنة أو خدمات الطلاب، فريق مرساة يرحّب باستفساراتك.',
+      panel_title:'معلومات الاتصال', k_phone:'الهاتف', k_mail:'البريد الإلكتروني', k_addr:'العنوان', k_web:'حساب انستغرام',
+      copy_phone:'نسخ رقم الهاتف', copy_mail:'نسخ البريد الإلكتروني', copied:'تم النسخ', copy_failed:'تعذّر النسخ، انسخ النص يدوياً.',
+      address:'شارع الملكة رانيا، عمّان، الأردن',
+      ch_kicker:'طرق التواصل', ch_title:'اختر طريقة التواصل المناسبة',
+      ch1_t:'الاتصال الهاتفي', ch1_d:'للاستفسار المباشر.',
+      ch2_t:'البريد الإلكتروني', ch2_d:'لإرسال استفسارك كتابةً.',
+      ch3_t:'حساب انستغرام', ch3_d:'الحساب الرسمي للشركة (يفتح في تبويب جديد).',
+      ch4_t:'العنوان', ch4_d:'العنوان المنشور على مستوى الشارع والمدينة.',
+      ch_web_t:'الموقع الإلكتروني', ch_web_d:'الموقع الرسمي الحالي للشركة',
+      ch_fb_t:'صفحة الفيسبوك', ch_fb_d:'صفحة الفيسبوك الرسمية',
+      form_title:'أرسل استفسارك',
+      form_notice:'الإرسال المباشر عبر الموقع غير متاح حالياً. عند الضغط على الزر سيُجهَّز استفسارك في تطبيق البريد لديك (أو عبر Gmail) لتقوم بإرساله إلى mersahh765@gmail.com.',
+      f_name:'الاسم', f_email:'البريد الإلكتروني', f_phone:'رقم الهاتف', f_optional:'(اختياري)', f_topic:'موضوع الرسالة', f_msg:'نص الرسالة',
+      f_submit:'إرسال عبر البريد الإلكتروني',
+      topic_ph:'اختر الموضوع', topic_general:'استفسار عام', topic_programs:'البرامج والدبلومات', topic_incubator:'حاضنة الأعمال',
+      topic_students:'خدمات الطلاب', topic_tasks:'المهام الدراسية', topic_other:'موضوع آخر',
+      err_name:'يرجى إدخال اسمك (حرفان على الأقل).', err_email:'يرجى إدخال بريد إلكتروني صحيح.',
+      err_phone:'رقم الهاتف غير صحيح. استخدم أرقاماً مع + أو مسافات فقط.', err_topic:'يرجى اختيار موضوع الرسالة.',
+      err_msg:'يرجى كتابة رسالتك (10 أحرف على الأقل).', err_summary:'يرجى تصحيح الحقول المحددة قبل المتابعة.',
+      mail_name:'الاسم', mail_email:'البريد الإلكتروني', mail_phone:'الهاتف', mail_topic:'الموضوع', mail_msg:'الرسالة', mail_subject:'استفسار من الموقع',
+      st_prepared_t:'تم تجهيز رسالتك إلى mersahh765@gmail.com',
+      st_prepared_p:'لم تُرسل الرسالة تلقائياً من الصفحة. اضغط «إرسال» داخل تطبيق البريد أو افتح Gmail مباشرة من الرابط أدناه.',
+      st_gmail_link:'فتح الرسالة في Gmail مباشرة',
+      st_copy:'نسخ نص الرسالة', st_sent_t:'تم استلام رسالتك', st_sent_p:'أكّد الخادم استلام استفسارك.',
+      st_fail_t:'تعذّر الإرسال', st_fail_p:'لم تصل الرسالة. حاول لاحقاً أو راسلنا على mersahh765@gmail.com.',
+      side_title:'كيف يعمل النموذج؟',
+      s1_t:'املأ الحقول', s1_d:'أدخل بياناتك واكتب استفسارك.',
+      s2_t:'جهّز الرسالة', s2_d:'اضغط الزر لفتح تطبيق البريد أو Gmail برسالة جاهزة.',
+      s3_t:'أرسلها من بريدك', s3_d:'لا تُرسل الرسالة إلا حين تضغط «إرسال» في بريدك إلى mersahh765@gmail.com.',
+      loc_kicker:'الموقع', loc_title:'موقعنا',
+      faq_kicker:'أسئلة شائعة', faq_title:'أسئلة حول التواصل',
+      q1:'كيف يمكنني التواصل مع مرساة؟', a1:'عبر الهاتف +962 7 8808 8441 أو البريد الإلكتروني mersahh765@gmail.com، أو من خلال نموذج الاستفسار في هذه الصفحة.',
+      q2:'هل يمكنني إرسال استفسار عبر البريد الإلكتروني؟', a2:'نعم، يمكنك مراسلة mersahh765@gmail.com مباشرة، أو استخدام النموذج الذي يجهّز لك رسالة جاهزة في تطبيق البريد أو Gmail.',
+      q3:'أين يقع مقر الشركة؟', a3:'في شارع الملكة رانيا، عمّان، الأردن. لم تُنشر هنا ساعات دوام أو أوقات لاستقبال الزوار؛ تواصل معنا للاستفسار.',
+      q4:'كيف يمكنني الاستفسار عن البرامج التدريبية؟', a4:'اختر «البرامج والدبلومات» كموضوع في النموذج، أو تواصل هاتفياً، أو زر صفحة البرامج.',
+      q5:'كيف يمكنني الاستفسار عن حاضنة الأعمال؟', a5:'اختر «حاضنة الأعمال» كموضوع في النموذج، أو تواصل معنا مباشرة، أو اطّلع على صفحة حاضنة الأعمال.',
+      cta_title:'خطوتك القادمة تبدأ بالتواصل', cta_text:'تواصل مع فريق مرساة للاستفسار عن الخدمات والبرامج والحاضنة.', cta_btn1:'أرسل استفسارك',
+      foot_about:'برامج تدريب، ودبلومات معتمدة من الجامعات الأردنية، وتمكين الشباب، وحاضنات لدعم الأعمال.',
+      foot_links:'روابط الموقع', foot_more:'المزيد', foot_contact:'معلومات التواصل',
+      rights:'جميع الحقوق محفوظة', admin:'دخول المسؤول',
+      a11yOpen:'إعدادات إمكانية الوصول', a11y_title:'إمكانية الوصول', a11y_font:'حجم الخط',
+      a11y_smaller:'تصغير الخط', a11y_bigger:'تكبير الخط', a11y_reset:'الافتراضي',
+      a11y_contrast:'تباين مرتفع', a11y_motion:'تقليل الحركة', a11y_dark:'الوضع الداكن', a11y_light:'الوضع الفاتح'
+    },
+    en:{
+      pageTitle:'Contact Us | MERSAH Business Incubators & Training', skip:'Skip to main content',
+      brand:'MERSAH', brandFull:'MERSAH Business Incubators & Training', brandAria:'MERSAH — Home page',
+      logoAlt:'MERSAH Business Incubators & Training logo',
+      navLabel:'Main navigation', langAria:'Switch language to Arabic', menuAria:'Open menu',
+      themeToDark:'Switch to dark mode', themeToLight:'Switch to light mode',
+      nav_home:'Home', nav_about:'About', nav_services:'Student Services', nav_programs:'Programs',
+      nav_incubator:'Business Incubator', nav_tasks:'Study Tasks', nav_contact:'Contact', nav_more:'More ▾',
+      nav_methodology:'Incubation Methodology', nav_branches:'Regional Branches', nav_team:'Our Team',
+      nav_gallery:'Gallery', nav_access:'Accessibility',
+      label:'Contact Hub · مركز التواصل', hero_a:'We\'d love', hero_b:'to hear from you',
+      hero_lead:'Whether you have a question about programs, the incubator or student services, the MERSAH team welcomes your inquiries.',
+      panel_title:'Contact information', k_phone:'Phone', k_mail:'Email', k_addr:'Address', k_web:'Instagram',
+      copy_phone:'Copy phone number', copy_mail:'Copy email address', copied:'Copied', copy_failed:'Copy failed, please copy the text manually.',
+      address:'Queen Rania St., Amman, Jordan',
+      ch_kicker:'Ways to reach us', ch_title:'Choose the way that suits you',
+      ch1_t:'Phone call', ch1_d:'For direct inquiries.',
+      ch2_t:'Email', ch2_d:'To send your inquiry in writing.',
+      ch3_t:'Instagram', ch3_d:'Official Instagram account (opens in a new tab).',
+      ch4_t:'Address', ch4_d:'The published address, at street and city level.',
+      ch_web_t:'Website', ch_web_d:'The company\'s current official website',
+      ch_fb_t:'Facebook', ch_fb_d:'Official Facebook page',
+      form_title:'Send your inquiry',
+      form_notice:'Direct sending through the website is not available at the moment. Pressing the button prepares your inquiry in your email app (or Gmail) to mersahh765@gmail.com.',
+      f_name:'Name', f_email:'Email', f_phone:'Phone number', f_optional:'(optional)', f_topic:'Message subject', f_msg:'Message',
+      f_submit:'Send via email',
+      topic_ph:'Choose a subject', topic_general:'General inquiry', topic_programs:'Programs & diplomas', topic_incubator:'Business incubator',
+      topic_students:'Student services', topic_tasks:'Academic tasks', topic_other:'Other',
+      err_name:'Please enter your name (at least 2 characters).', err_email:'Please enter a valid email address.',
+      err_phone:'The phone number is not valid. Use digits with + or spaces only.', err_topic:'Please choose a subject.',
+      err_msg:'Please write your message (at least 10 characters).', err_summary:'Please correct the highlighted fields before continuing.',
+      mail_name:'Name', mail_email:'Email', mail_phone:'Phone', mail_topic:'Subject', mail_msg:'Message', mail_subject:'Website inquiry',
+      st_prepared_t:'Your message to mersahh765@gmail.com is ready',
+      st_prepared_p:'Press Send in your email app or open Gmail directly using the link below.',
+      st_gmail_link:'Open directly in Gmail',
+      st_copy:'Copy message text', st_sent_t:'Your message was received', st_sent_p:'The server confirmed receipt of your inquiry.',
+      st_fail_t:'Sending failed', st_fail_p:'The message did not go through. Please try later or email us at mersahh765@gmail.com.',
+      side_title:'How does the form work?',
+      s1_t:'Fill in the fields', s1_d:'Enter your details and write your inquiry.',
+      s2_t:'Prepare the message', s2_d:'Press the button to open your email app or Gmail with a ready message.',
+      s3_t:'Send it from your email', s3_d:'The message is only sent when you press Send in your email to mersahh765@gmail.com.',
+      loc_kicker:'Location', loc_title:'Our location',
+      loc_note:'The address currently available is at street and city level only, so no map is shown. The office location will be added to a map once the exact address is confirmed.',
+      faq_kicker:'FAQ', faq_title:'Questions about contacting us',
+      q1:'How can I contact MERSAH?', a1:'By phone at +962 7 8808 8441, by email at mersahh765@gmail.com, or through the inquiry form on this page.',
+      q2:'Can I send an inquiry by email?', a2:'Yes, you can email mersahh765@gmail.com directly, or use the form, which prepares a ready message in your email app or Gmail.',
+      q3:'Where is the company located?', a3:'On Queen Rania Street, Amman, Jordan. Working hours or visitor times are not published here; please contact us to ask.',
+      q4:'How can I ask about the training programs?', a4:'Choose "Programs & diplomas" as the subject in the form, call us, or visit the Programs page.',
+      q5:'How can I ask about the business incubator?', a5:'Choose "Business incubator" as the subject in the form, contact us directly, or see the Business Incubator page.',
+      cta_title:'Your next step starts with a conversation', cta_text:'Get in touch with the MERSAH team to ask about services, programs and the incubator.', cta_btn1:'Send your inquiry',
+      foot_about:'Training programs, diplomas accredited by Jordanian universities, youth empowerment and business incubators.',
+      foot_links:'Site links', foot_more:'More', foot_contact:'Contact information',
+      rights:'All rights reserved', admin:'Admin login',
+      a11yOpen:'Accessibility settings', a11y_title:'Accessibility', a11y_font:'Font size',
+      a11y_smaller:'Decrease font size', a11y_bigger:'Increase font size', a11y_reset:'Default',
+      a11y_contrast:'High contrast', a11y_motion:'Reduce motion', a11y_dark:'Dark mode', a11y_light:'Light mode'
+    }
+  };
+
+  var KEY_LANG='mersah_lang', KEY_A11Y='mersah_a11y', KEY_THEME='mersah_theme';
+  var lang='ar', theme='light';
+  var a11y={ font:100, hc:false, rm:false };
+  var root=document.documentElement;
+  var errors={};
+  var statusState=null;
+  var lastMessage='';
+  var lastGmailUrl='';
+
+  function t(k){ return I18N[lang][k] !== undefined ? I18N[lang][k] : (I18N.ar[k] || ''); }
+  function $(id){ return document.getElementById(id); }
+  function loadJSON(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+  function saveJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function loadStr(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function saveStr(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+  function applyLang(l){
+    lang = (l==='en') ? 'en' : 'ar';
+    var dict = I18N[lang];
+    root.lang = lang;
+    root.dir = lang==='ar' ? 'rtl' : 'ltr';
+    document.title = dict.pageTitle;
+    document.querySelectorAll('[data-i18n]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n')]; if(v!==undefined) n.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n-aria')]; if(v!==undefined) n.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(n){
+      var v = dict[n.getAttribute('data-i18n-alt')]; if(v!==undefined) n.setAttribute('alt', v);
+    });
+    if($('langLabel')) $('langLabel').textContent = lang==='ar' ? 'English' : 'العربية';
+    if($('langBtn')) $('langBtn').setAttribute('aria-label', dict.langAria);
+    var desc = document.querySelector('meta[name="description"]');
+    if(desc) desc.setAttribute('content', dict.hero_lead);
+    buildTopics(); renderErrors(); renderStatus();
+    applyTheme(theme, true);
+    saveStr(KEY_LANG, lang);
+  }
+
+  function applyTheme(th, skipSave){
+    theme = (th==='dark') ? 'dark' : 'light';
+    if(theme==='dark'){ root.setAttribute('data-theme','dark'); } else { root.removeAttribute('data-theme'); }
+    var dict = I18N[lang], dark = theme==='dark';
+    if($('themeBtn')) $('themeBtn').setAttribute('aria-label', dark ? dict.themeToLight : dict.themeToDark);
+    if($('themeBtn2')) $('themeBtn2').setAttribute('aria-pressed', String(dark));
+    if($('themeLabel2')) $('themeLabel2').textContent = dark ? dict.a11y_light : dict.a11y_dark;
+    if(!skipSave) saveStr(KEY_THEME, theme);
+  }
+
+  function applyA11y(){
+    root.style.setProperty('--fs', a11y.font + '%');
+    document.body.classList.toggle('hc', a11y.hc);
+    document.body.classList.toggle('rm', a11y.rm);
+    if($('hcBtn')) $('hcBtn').setAttribute('aria-pressed', String(a11y.hc));
+    if($('rmBtn')) $('rmBtn').setAttribute('aria-pressed', String(a11y.rm));
+    saveJSON(KEY_A11Y, a11y);
+  }
+
+  function buildTopics(){
+    var sel=$('fTopic'); if(!sel) return;
+    var cur=sel.value;
+    sel.textContent='';
+    var ph=document.createElement('option'); ph.value=''; ph.textContent=t('topic_ph'); sel.appendChild(ph);
+    TOPICS.forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=t('topic_'+k); sel.appendChild(o); });
+    sel.value=cur;
+  }
+
+  function readData(){
+    return {
+      name:($('fName')?.value || '').trim(),
+      email:($('fEmail')?.value || '').trim(),
+      phone:($('fPhone')?.value || '').trim(),
+      topic:($('fTopic')?.value || '').trim(),
+      message:($('fMsg')?.value || '').trim()
+    };
+  }
+
+  function validate(d){
+    var e={};
+    if(d.name.length<2) e.name='err_name';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) e.email='err_email';
+    if(d.phone){ var digits=d.phone.replace(/\D/g,''); if(!/^[+\d\s()-]+$/.test(d.phone) || digits.length<7 || digits.length>15) e.phone='err_phone'; }
+    if(!d.topic) e.topic='err_topic';
+    if(d.message.length<10) e.message='err_msg';
+    return e;
+  }
+
+  var FIELD_MAP = { name:['fName','eName'], email:['fEmail','eEmail'], phone:['fPhone','ePhone'], topic:['fTopic','eTopic'], message:['fMsg','eMsg'] };
+
+  function renderErrors(){
+    Object.keys(FIELD_MAP).forEach(function(k){
+      var inp=$(FIELD_MAP[k][0]), out=$(FIELD_MAP[k][1]);
+      if(!inp || !out) return;
+      if(errors[k]){ out.textContent=t(errors[k]); inp.setAttribute('aria-invalid','true'); }
+      else { out.textContent=''; inp.removeAttribute('aria-invalid'); }
+    });
+    var s=$('errSummary');
+    if(!s) return;
+    var has=Object.keys(errors).length>0;
+    s.textContent = has ? t('err_summary') : '';
+    s.classList.toggle('show', has);
+  }
+
+  function buildMessage(d){
+    var lines=[ t('mail_name')+': '+d.name, t('mail_email')+': '+d.email ];
+    if(d.phone) lines.push(t('mail_phone')+': '+d.phone);
+    lines.push(t('mail_topic')+': '+t('topic_'+d.topic), '', t('mail_msg')+':', d.message);
+    return { subject: t('mail_subject')+' — '+t('topic_'+d.topic)+' — '+d.name, body: lines.join('\r\n') };
+  }
+
+  function submitInquiry(d){
+    var m=buildMessage(d);
+    lastMessage = m.subject+'\r\n\r\n'+m.body;
+    lastGmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(FORM_CONFIG.to)+'&su='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body);
+
+    if(FORM_CONFIG.mode==='api' && FORM_CONFIG.endpoint){
+      return fetch(FORM_CONFIG.endpoint,{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d) })
+        .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return { sent:true }; });
+    }
+
+    var href='mailto:'+FORM_CONFIG.to+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body);
+    try{ window.location.href = href; }catch(e){}
+    return Promise.resolve({ sent:false });
+  }
+
+  function renderStatus(){
+    var box=$('statusBox'); if(!box) return;
+    box.textContent='';
+    box.classList.toggle('show', !!statusState);
+    if(!statusState) return;
+
+    var title=document.createElement('strong'), p=document.createElement('p');
+    if(statusState==='prepared'){ title.textContent=t('st_prepared_t'); p.textContent=t('st_prepared_p'); }
+    else if(statusState==='sent'){ title.textContent=t('st_sent_t'); p.textContent=t('st_sent_p'); }
+    else { title.textContent=t('st_fail_t'); p.textContent=t('st_fail_p'); }
+    box.appendChild(title); box.appendChild(p);
+
+    if(statusState==='prepared'){
+      var actions=document.createElement('div');
+      actions.style.display='flex';
+      actions.style.flexWrap='wrap';
+      actions.style.gap='.6rem';
+
+      var gLink=document.createElement('a');
+      gLink.href=lastGmailUrl;
+      gLink.target='_blank';
+      gLink.rel='noopener noreferrer';
+      gLink.className='btn btn-primary';
+      gLink.style.padding='.45rem 1.1rem';
+      gLink.textContent=t('st_gmail_link');
+
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='btn btn-outline';
+      b.style.padding='.45rem 1.1rem';
+      b.textContent=t('st_copy');
+      b.addEventListener('click', function(){ copyText(lastMessage); });
+
+      actions.appendChild(gLink);
+      actions.appendChild(b);
+      box.appendChild(actions);
+    }
+  }
+
+  var formEl = $('inquiryForm');
+  if(formEl){
+    formEl.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var d=readData(); errors=validate(d); renderErrors();
+      if(Object.keys(errors).length){
+        statusState=null; renderStatus();
+        var first=Object.keys(FIELD_MAP).filter(function(k){ return errors[k]; })[0];
+        if(first && $(FIELD_MAP[first][0])) $(FIELD_MAP[first][0]).focus();
+        return;
+      }
+      submitInquiry(d).then(function(res){ statusState = res.sent ? 'sent' : 'prepared'; renderStatus(); })
+        .catch(function(){ statusState='failed'; renderStatus(); });
+    });
+  }
+
+  Object.keys(FIELD_MAP).forEach(function(k){
+    var inp=$(FIELD_MAP[k][0]);
+    if(!inp) return;
+    inp.addEventListener('input', function(){ if(errors[k]){ delete errors[k]; renderErrors(); } });
+    inp.addEventListener('change', function(){ if(errors[k]){ delete errors[k]; renderErrors(); } });
+  });
+
+  function copyText(text){
+    var live=$('copyLive');
+    function ok(){ if(live){ live.textContent=''; setTimeout(function(){ live.textContent=t('copied'); },30); } }
+    function fail(){ if(live){ live.textContent=''; setTimeout(function(){ live.textContent=t('copy_failed'); },30); } }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(ok, fail);
+    } else {
+      try{
+        var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select(); var done=document.execCommand('copy'); document.body.removeChild(ta);
+        done ? ok() : fail();
+      }catch(e){ fail(); }
+    }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){ copyText(b.getAttribute('data-copy')); });
+  });
+
+  var savedA11y = loadJSON(KEY_A11Y);
+  if(savedA11y && typeof savedA11y==='object'){
+    a11y.font = Math.min(150, Math.max(80, Number(savedA11y.font)||100));
+    a11y.hc = !!savedA11y.hc;
+    a11y.rm = !!savedA11y.rm;
+  }
+  theme = loadStr(KEY_THEME)==='dark' ? 'dark' : 'light';
+  applyLang(loadStr(KEY_LANG) || 'ar');
+  applyA11y();
+  if($('year')) $('year').textContent = new Date().getFullYear();
+
+  if($('langBtn')) $('langBtn').addEventListener('click', function(){ applyLang(lang==='ar' ? 'en' : 'ar'); });
+  function toggleTheme(){ applyTheme(theme==='dark' ? 'light' : 'dark'); }
+  if($('themeBtn')) $('themeBtn').addEventListener('click', toggleTheme);
+  if($('themeBtn2')) $('themeBtn2').addEventListener('click', toggleTheme);
+  if($('fontPlus')) $('fontPlus').addEventListener('click', function(){ a11y.font=Math.min(150,a11y.font+10); applyA11y(); });
+  if($('fontMinus')) $('fontMinus').addEventListener('click', function(){ a11y.font=Math.max(80,a11y.font-10); applyA11y(); });
+  if($('fontReset')) $('fontReset').addEventListener('click', function(){ a11y.font=100; applyA11y(); });
+  if($('hcBtn')) $('hcBtn').addEventListener('click', function(){ a11y.hc=!a11y.hc; applyA11y(); });
+  if($('rmBtn')) $('rmBtn').addEventListener('click', function(){ a11y.rm=!a11y.rm; applyA11y(); });
+
+  var navMenu=$('navMenu'), menuToggle=$('menuToggle');
+  var moreItem=$('moreItem'), moreBtn=$('moreBtn');
+  var fab=$('a11yFab'), panel=$('a11yPanel');
+  if(menuToggle && navMenu){
+    menuToggle.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = navMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+  }
+  if(moreBtn && moreItem){
+    moreBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = moreItem.classList.toggle('open');
+      moreBtn.setAttribute('aria-expanded', String(open));
+    });
+  }
+  if(fab && panel){
+    fab.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = panel.classList.toggle('open');
+      fab.setAttribute('aria-expanded', String(open));
+    });
+    panel.addEventListener('click', function(e){ e.stopPropagation(); });
+  }
+  function closeAll(){
+    if(moreItem && moreBtn){ moreItem.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false'); }
+    if(panel && fab){ panel.classList.remove('open'); fab.setAttribute('aria-expanded','false'); }
+  }
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      closeAll();
+      if(navMenu && menuToggle){ navMenu.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); }
+    }
+  });
+
+  var items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold:.05 });
+    items.forEach(function(n){ io.observe(n); });
+  } else {
+    items.forEach(function(n){ n.classList.add('in'); });
+  }
+
+  var bl=$('brandLogo');
+  if(bl){
+    var img=bl.querySelector('img');
+    if(img){
+      function fail(){ bl.classList.add('no-img'); }
+      img.addEventListener('error', fail);
+      if(img.complete && img.naturalWidth===0) fail();
+    }
+  }
+})();
+</script>
+<script src="js/a11y.js"></script>
+<script src="js/accessibility.js"></script>
+
+</body>
+</html>
